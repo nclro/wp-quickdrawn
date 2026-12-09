@@ -47,9 +47,8 @@ add_action(
 	'wp_footer',
 	function () {
 		foreach ( quickdrawn_page_walls() as $id ) {
-			// JSON_HEX_TAG: a text cannot close the script element.
 			wp_print_inline_script_tag(
-				wp_json_encode( quickdrawn_page_data( $id ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ),
+				wp_json_encode( quickdrawn_page_data( $id ), QUICKDRAWN_PAGE_JSON ),
 				array(
 					'type'                 => 'application/json',
 					'data-quickdrawn-data' => $id,
@@ -123,21 +122,15 @@ function quickdrawn_page_walls( $id = null ) {
 
 /**
  * What blocks/view.js draws a wall from: its name, the address of its image, its plan.json, and its routes
- * (null for none): what routes.json says of the lines, and its routes placed on their pitches. The page
- * compares no names: the routes are placed here, as when the file was checked, so that a route accepted is
- * a route drawn.
+ * (quickdrawn_page_routes). tools/preview.php writes the same for the example, without WordPress.
  */
 function quickdrawn_page_data( $id ) {
-	$data   = quickdrawn_wall_data( $id );
-	$plan   = quickdrawn_json( $data['plan'] );
-	$routes = null === $data['routes'] ? null : quickdrawn_read_routes( $data['routes'], $plan );
+	$data = quickdrawn_wall_data( $id );
+	$plan = quickdrawn_json( $data['plan'] );
 	return array(
 		'name'   => quickdrawn_walls()[ $id ]['name'],
 		'image'  => quickdrawn_folder( $id )['url'] . '/' . $data['image'],
 		'plan'   => $plan,
-		'routes' => null === ( $routes['placed'] ?? null ) ? null : array(
-			'lines'   => $routes['routes']->lines ?? new stdClass(),
-			'pitches' => $routes['placed'],
-		),
+		'routes' => quickdrawn_page_routes( $data['routes'], $plan ),
 	);
 }

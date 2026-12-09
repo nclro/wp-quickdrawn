@@ -57,10 +57,18 @@ git config --local core.hooksPath tools/git-hooks
   **L'extension ne peut pas y être supprimée** (Extensions > Supprimer) : son dossier est celui du dépôt,
   que WordPress effacerait. Une petite extension ajoutée par `blueprint.json` (`quickdrawn-keep.php`)
   arrête la suppression, après la désinstallation, qui efface les murs. La désactiver ne risque rien.
-- **Les contrôles** : `sh tools/check.sh` vérifie la syntaxe de chaque fichier PHP et lance les tests
-  (`tests/validate.php`), sous PHP 7.4 et sous la dernière version, par Docker. Il lance ensuite les tests
-  du JS des blocs (`tests/view.test.js`) : le dessin du plan, le compte des voies, la recherche, par Node.js, puis les essais des crochets git. Docker doit être
-  démarré.
+- **Les contrôles** : `sh tools/check.sh` vérifie la syntaxe de chaque fichier PHP, lance les tests
+  (`tests/validate.php`) et fabrique l'aperçu, sous PHP 7.4 et sous la dernière version, par Docker. Il lance
+  ensuite les tests du JS des blocs (`tests/view.test.js`) : le dessin du plan, le compte des voies, la
+  recherche, par Node.js, puis les essais des crochets git. Docker doit être démarré.
+- **L'aperçu** : `sh tools/preview.sh` fabrique dans `_site/` les deux pages publiées sur GitHub Pages, sans
+  WordPress : `index.html`, l'exemple tel qu'une page du site le montre avec les trois blocs, et
+  `variables.html`, les variables CSS (`docs/variables-css.md`). Leurs modèles sont dans `preview/`. Les voies
+  y sont placées par le PHP de l'extension, comme sur un site : par PHP s'il est installé, sinon par Docker.
+  Pour les voir : `python3 -m http.server -d _site --bind 127.0.0.1`, puis <http://127.0.0.1:8000>. Sans
+  `--bind 127.0.0.1`, le serveur s'ouvre à tout le réseau local. Elles s'affichent en
+  français ou en anglais, selon la langue du navigateur ; `?lang=fr` ou `?lang=en` dans l'adresse en impose
+  une. À refaire après toute modification des blocs (`quickdrawn/blocks/`) ou de `preview/`.
 - **L'essai du menu Quickdrawn** : `python3 tests/admin.py` remplit les formulaires du menu comme le ferait
   un navigateur. Il couvre l'envoi, l'aperçu, l'enregistrement, le nom et l'identifiant, la suppression d'un
   mur, un second compte qui enregistre le même mur, puis la désinstallation de l'extension. Il demande un
@@ -81,6 +89,9 @@ git config --local core.hooksPath tools/git-hooks
   `data2`) ; une fonction fait une chose.
 - **Concis** : pas de code mort, pas de couche ni d'option « au cas où », pas de commentaire qui répète le
   code ; un commentaire dit *pourquoi*, pas *quoi*.
+- **Explicite** : le code dit ce qu'il fait sans qu'on ait à le deviner, sans astuce ni raccourci obscur.
+  Entre deux façons d'écrire, on prend la plus concise qui reste facile à lire : un code court qu'il faut
+  déchiffrer n'est pas concis.
 - **Réutilisable** : aucune salle en dur (nombre de lignes, couleurs, image…). Les données restent séparées
   du code, et un site peut avoir plusieurs murs.
 - **Sur téléphone** : ce que voient les visiteurs doit être lisible et utilisable sur un écran de 390 px de

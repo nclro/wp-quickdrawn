@@ -1,7 +1,7 @@
 #!/bin/sh
-# Runs the checks of the extension: the syntax of each PHP file and the PHP tests, under PHP 7.4 (the
-# oldest the extension accepts) and the latest PHP, by Docker; then the tests of blocks/view.js, by Node,
-# and those of the git hooks.
+# Runs the checks of the extension: the syntax of each PHP file, the PHP tests and the making of the preview
+# (tools/preview.php), under PHP 7.4 (the oldest the extension accepts) and the latest PHP, by Docker; then
+# the tests of blocks/view.js, by Node, and those of the git hooks.
 # Usage: sh tools/check.sh
 cd "$(dirname "$0")/.." || exit 1
 if ! docker info >/dev/null 2>&1; then
@@ -13,7 +13,7 @@ for image in php:7.4-cli php:cli; do
   echo "== $image"
   docker run --rm -v "$PWD":/app:ro -w /app "$image" sh -c '
     for file in $(find quickdrawn tests -name "*.php"); do php -l "$file" >/dev/null || exit 1; done
-    php tests/validate.php' || failed=1
+    php tests/validate.php && php tools/preview.php /tmp/site >/dev/null' || failed=1
 done
 echo "== view.js"
 node --test --test-reporter=dot tests/*.test.js || failed=1

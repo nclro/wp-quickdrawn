@@ -1,0 +1,86 @@
+/*
+ * An example of what a theme can give the blocks of the extension (docs/variables-css.md): its colours, by
+ * the variables --quickdrawn-…, then its own look, by the classes. Loaded after blocks/view.css, its rules
+ * win over those of the same weight. The preview shows it with "Theme: example".
+ */
+
+/* The colours */
+:root {
+  color-scheme: light; /* a light theme: the page around the blocks too */
+  --quickdrawn-text: #22303c;
+  --quickdrawn-muted: #5b6b79;
+  --quickdrawn-accent: #2563eb;
+  --quickdrawn-link: #1d4ed8;
+  --quickdrawn-dark: #1f1f1f;
+  --quickdrawn-surface: #f3f6fa;
+  --quickdrawn-border: #dbe3ec;
+  --quickdrawn-highlight: #e8f0fe;
+  --quickdrawn-background: #fff;
+}
+
+/* The look: fixed sizes, labels in small capitals, grades on the colours of their route, instructions as badges */
+
+/* The tooltip of the plan */
+.quickdrawn-tip { font-size: 14px; }
+.quickdrawn-tip b { font-size: 15px; }
+
+/* The cards under the plan: the grade in a white box, a bar of the colours of the route, a tinted background */
+.quickdrawn-sheet__cards { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.quickdrawn-card {
+  grid-template-columns: minmax(64px, auto) 14px 1fr auto; /* the grade of a multi-pitch route, "5c → 6b+", on two lines */
+  align-items: stretch;
+  gap: 0;
+  min-height: 74px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: color-mix(in srgb, var(--quickdrawn-route) 30%, #fff);
+}
+.quickdrawn-card__colours { order: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; }
+.quickdrawn-card__grade { display: flex; align-items: center; justify-content: center; padding: 0 6px; background: #fff; font-size: 26px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; text-align: center; white-space: normal; }
+.quickdrawn-card__text { align-self: center; min-width: auto; padding: 8px 12px; font-size: 14px; }
+.quickdrawn-card__text .quickdrawn-name { font-size: 15px; }
+.quickdrawn-card .quickdrawn-profile { align-self: center; padding: 0 10px; }
+.quickdrawn-name { font-style: italic; font-weight: normal; }
+
+/* The instructions: badges */
+.quickdrawn-instructions { display: flex; flex-wrap: wrap; gap: 4px; }
+.quickdrawn-instruction { padding: 1px 6px; font-style: normal; border-radius: 3px; background: var(--quickdrawn-highlight); color: var(--quickdrawn-link); font-size: 12px; font-weight: 700; }
+
+/* The filters: labels in small capitals */
+.quickdrawn-filter__label { color: var(--quickdrawn-muted); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.quickdrawn-filter__value { color: var(--quickdrawn-text); letter-spacing: 0; text-transform: none; }
+.quickdrawn-button, .quickdrawn-count, .quickdrawn-selection, .quickdrawn-tools { font-size: 15px; }
+.quickdrawn-count { color: var(--quickdrawn-muted); }
+.quickdrawn-chip { font-size: 14px; }
+.quickdrawn-chip[aria-pressed="true"] { font-weight: 700; }
+.quickdrawn-chip[aria-pressed="true"] .quickdrawn-chip__count { color: var(--quickdrawn-link); }
+.quickdrawn-chip__count { color: var(--quickdrawn-muted); font-size: 12px; font-weight: 700; }
+.quickdrawn-slider__mark { color: var(--quickdrawn-muted); font-size: 11px; }
+.quickdrawn-slider__mark--named { font-weight: 700; }
+
+/* The table: titles in small capitals, grades on the colours of their route */
+.quickdrawn-table { font-size: 16px; }
+.quickdrawn-table th { color: var(--quickdrawn-muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.quickdrawn-table__line button { font-weight: 700; }
+.quickdrawn-table__grade { font-size: 18px; font-weight: 900; }
+.quickdrawn-table__date { color: var(--quickdrawn-muted); }
+.quickdrawn-grade {
+  align-items: stretch;
+  gap: 8px;
+  min-width: 3.6em;
+  padding-right: 10px;
+  overflow: hidden;
+  border-radius: 0 4px 4px 0;
+  background: color-mix(in srgb, var(--quickdrawn-route) 32%, #fff);
+  line-height: 1.6;
+}
+.quickdrawn-grade__colours { width: 7px; height: auto; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.quickdrawn-table small { font-size: 14px; }
+/* The name of the colour under the grade: hidden, for screen readers only. The extension writes it for those
+   who tell colours apart badly: a theme that hides it takes it away from them. */
+.quickdrawn-table__grade small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* White fields, and profiles drawn dark (without a theme: those of the page) */
+:is(.quickdrawn-filters, .quickdrawn-tools) :is(input[type="search"], select) { background: var(--quickdrawn-background); color: inherit; }
+.quickdrawn-profile__drawing { stroke: var(--quickdrawn-dark); }

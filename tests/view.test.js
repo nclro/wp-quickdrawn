@@ -7,7 +7,7 @@ const view = require('../quickdrawn/blocks/view.js');
 
 const example = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'example', file), 'utf8'));
 /**
- * The routes of the example as the extension gives them to the page (quickdrawn_page_data, tried in
+ * The routes of the example as the extension gives them to the page (quickdrawn_page_routes, tried in
  * tests/validate.php): the example writes the pitches and the colours exactly as the plan and the palette;
  * a colour given by its code has no name here.
  */

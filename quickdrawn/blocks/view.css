@@ -6,8 +6,9 @@
  * the variables --quickdrawn-… default to that colour, or to greys mixed from it. A theme gives them its
  * own colours, in its style.css for instance:
  *   :root { --quickdrawn-accent: var(--wp--preset--color--accent-1); }
- * and can restyle the classes. --quickdrawn-scale is not one of the variables: view.js sets it on each
- * plan, from the spacing of its lines; --quickdrawn-route neither: the colour of a route, on its grade.
+ * and can restyle the classes (docs/variables-css.md; preview/example-theme.css does both).
+ * --quickdrawn-scale is not one of the variables: view.js sets it on each plan, from the spacing of its
+ * lines; --quickdrawn-route neither: the colour of a route, on its grade.
  */
 
 :is(.wp-block-quickdrawn-plan, .wp-block-quickdrawn-filters, .wp-block-quickdrawn-table) {

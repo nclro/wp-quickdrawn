@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-fr="Quickdrawn pour WordPress : les variables CSS">Quickdrawn for WordPress: the CSS variables</title>
+<link rel="stylesheet" href="view.css">
+<link rel="stylesheet" href="preview.css">
+{{translation}}
+<script src="preview.js"></script>
+</head>
+<body>
+<header>
+  <nav class="choices">
+    <a href="?lang=en" lang="en">English</a> · <a href="?lang=fr" lang="fr">Français</a><br>
+    <span class="en">Theme:</span><span class="fr">Thème&nbsp;:</span>
+    <a href="?css="><span class="en">none</span><span class="fr">aucun</span></a> ·
+    <a href="?css=example-theme.css"><span class="en">example</span><span class="fr">exemple</span></a>
+  </nav>
+  <h1 class="en">The CSS variables</h1>
+  <h1 class="fr">Les variables CSS</h1>
+  <p class="en">A theme gives the extension its colours with nine variables, in its style.css or in the additional CSS
+    of the site, for instance:</p>
+  <p class="fr">Un thème donne ses couleurs à l’extension avec neuf variables, dans son style.css ou dans le CSS
+    additionnel du site, par exemple&nbsp;:</p>
+  <pre><code>:root {
+  --quickdrawn-accent: var(--wp--preset--color--accent-1);
+  --quickdrawn-highlight: #eef4ff;
+}</code></pre>
+  <p class="en">Without them, the extension takes the colour of the text of the page, and tints of it: it fits a light
+    theme as well as a dark one. Point at a variable, or touch it: what it colours blinks on the blocks. The numbers
+    show where each one is seen.</p>
+  <p class="fr">Sans elles, l’extension prend la couleur du texte de la page, et des teintes de cette couleur&nbsp;: elle
+    va sur un thème clair comme sur un thème sombre. Pointez une variable, ou touchez-la&nbsp;: ce qu’elle colore
+    clignote sur les blocs. Les numéros montrent où chacune se voit.</p>
+  <p class="en"><a href="index.html">The preview</a> ·
+    <a href="https://github.com/nclro/wp-quickdrawn/blob/main/docs/variables-css.md">How to set them</a> (in French)</p>
+  <p class="fr"><a href="index.html">L’aperçu</a> ·
+    <a href="https://github.com/nclro/wp-quickdrawn/blob/main/docs/variables-css.md">Comment les régler</a></p>
+</header>
+<div class="variables">
+  <table class="variables__list">
+    <thead><tr><th>#</th><th><span class="en">Variable and what it colours</span><span class="fr">Variable et ce qu’elle colore</span></th></tr></thead>
+    <tbody>
+      <tr tabindex="0" data-variable="--quickdrawn-text" data-marker=".quickdrawn-table tbody .quickdrawn-table__setter">
+        <td><span class="variables__number">1</span></td>
+        <td><code>--quickdrawn-text</code><br>
+          <span class="en">The texts. Without it: the colour of the text of the page.</span>
+          <span class="fr">Les textes. Sans elle&nbsp;: la couleur du texte de la page.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-muted" data-marker=".quickdrawn-card__text small">
+        <td><span class="variables__number">2</span></td>
+        <td><code>--quickdrawn-muted</code><br>
+          <span class="en">The secondary texts: the colour under a grade, the pitches of a route, the marks of the
+            slider. Without it: the text, lighter.</span>
+          <span class="fr">Les textes secondaires&nbsp;: la couleur sous une cotation, les longueurs d’une voie, les
+            repères de la réglette. Sans elle&nbsp;: le texte, plus clair.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-accent" data-marker=".quickdrawn-slider__track">
+        <td><span class="variables__number">3</span></td>
+        <td><code>--quickdrawn-accent</code><br>
+          <span class="en">The line pointed at or chosen on the plan, the slider, the boxes, the line under the titles
+            of the table, the border of a chosen profile. Without it: the text.</span>
+          <span class="fr">La ligne pointée ou choisie sur le plan, la réglette, les cases, le trait sous les titres du
+            tableau, le bord d’un profil choisi. Sans elle&nbsp;: le texte.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-link" data-marker=".quickdrawn-chip[aria-pressed='true']">
+        <td><span class="variables__number">4</span></td>
+        <td><code>--quickdrawn-link</code><br>
+          <span class="en">The text of a chosen profile, and of a button or a line number under the mouse. Without it:
+            the text.</span>
+          <span class="fr">Le texte d’un profil choisi, et d’un bouton ou d’un numéro de ligne sous la souris. Sans
+            elle&nbsp;: le texte.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-dark" data-marker=".quickdrawn-line--chosen .quickdrawn-disc__number">
+        <td><span class="variables__number">5</span></td>
+        <td><code>--quickdrawn-dark</code><br>
+          <span class="en">On the plan, over the image of the wall: the lines and the numbers of the discs. Without it:
+            a dark grey, whatever the page.</span>
+          <span class="fr">Sur le plan, par-dessus l’image du mur&nbsp;: les lignes et les numéros des disques. Sans
+            elle&nbsp;: un gris foncé, quelle que soit la page.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-surface" data-marker=".quickdrawn-filters">
+        <td><span class="variables__number">6</span></td>
+        <td><code>--quickdrawn-surface</code><br>
+          <span class="en">The background of the plan and of the filters. Without it: a light tint of the text.</span>
+          <span class="fr">Le fond du plan et des filtres. Sans elle&nbsp;: une teinte légère du texte.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-border" data-marker=".quickdrawn-plan__frame">
+        <td><span class="variables__number">7</span></td>
+        <td><code>--quickdrawn-border</code><br>
+          <span class="en">The borders, and the lines between the rows of the table. Without it: a tint of the
+            text.</span>
+          <span class="fr">Les bordures, et les traits entre les rangées du tableau. Sans elle&nbsp;: une teinte du
+            texte.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-highlight" data-marker=".quickdrawn-chip[aria-pressed='true']">
+        <td><span class="variables__number">8</span></td>
+        <td><code>--quickdrawn-highlight</code><br>
+          <span class="en">The background of a chosen profile, and of the row under the mouse. Without it: a light
+            tint of the text.</span>
+          <span class="fr">Le fond d’un profil choisi, et de la rangée sous la souris. Sans elle&nbsp;: une teinte
+            légère du texte.</span></td></tr>
+      <tr tabindex="0" data-variable="--quickdrawn-background" data-marker=".quickdrawn-card">
+        <td><span class="variables__number">9</span></td>
+        <td><code>--quickdrawn-background</code><br>
+          <span class="en">The background of the cards and of the buttons, and that of the tooltip, of the handles of
+            the slider and of the number of a chosen profile. Without it: none for the first; the background of the
+            browser for the others, with its text. To set with <code>--quickdrawn-text</code>, which the text of
+            these three takes.</span>
+          <span class="fr">Le fond des cartes et des boutons, et celui de l’infobulle, des poignées de la réglette et
+            du nombre d’un profil choisi. Sans elle&nbsp;: aucun pour les premiers&nbsp;; le fond du navigateur pour
+            les autres, avec son texte. À régler avec <code>--quickdrawn-text</code>, que prend le texte de ces
+            trois-là.</span></td></tr>
+    </tbody>
+  </table>
+  <div class="variables__render">
+    <div class="wp-block-quickdrawn-plan" data-quickdrawn-wall="example" data-quickdrawn-part="plan"></div>
+    <div class="wp-block-quickdrawn-filters" data-quickdrawn-wall="example" data-quickdrawn-part="filters"></div>
+    <div class="wp-block-quickdrawn-table" data-quickdrawn-wall="example" data-quickdrawn-part="table"></div>
+    <div class="variables__markers" aria-hidden="true"></div>
+  </div>
+</div>
+{{data}}
+<script src="view.js"></script>
+<script>
+// What a variable colours blinks while it is pointed at or touched: the variable is set on the blocks, then
+// not (it stays set, without motion, when the system asks for less of it). Its marker is on one of these
+// places, found again whenever the blocks change. After view.js, which draws the blocks once the page is read.
+document.addEventListener('DOMContentLoaded', () => {
+  const BLINK = '#d6007a';
+  const render = document.querySelector('.variables__render');
+  const layer = render.querySelector('.variables__markers');
+  const blocks = [...render.querySelectorAll('[data-quickdrawn-wall]')];
+  const rows = [...document.querySelectorAll('.variables__list tbody tr')];
+
+  // So that every variable is seen: a line chosen, its cards shown (line 6 of the example: a multi-pitch route
+  // and an instruction; else the first line), and a profile chosen. The address keeps no #ligne-…: a link to
+  // this page opens it at its top.
+  const lineChoice = render.querySelector('.quickdrawn-filters select');
+  lineChoice.value = '6';
+  if (lineChoice.value !== '6') lineChoice.selectedIndex = 1;
+  lineChoice.dispatchEvent(new Event('change'));
+  render.querySelector('.quickdrawn-chip:not([aria-disabled="true"])')?.click();
+  history.replaceState(null, '', location.pathname + location.search);
+  const markedBy = (row) => render.querySelector(row.dataset.marker);
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stop = () => {};
+  const blink = (variable) => {
+    stop();
+    const paint = (on) => blocks.forEach((block) => (on ? block.style.setProperty(variable, BLINK) : block.style.removeProperty(variable)));
+    let on = true;
+    paint(on);
+    const timer = calm ? null : setInterval(() => {
+      on = !on;
+      paint(on);
+    }, 400);
+    stop = () => {
+      clearInterval(timer);
+      paint(false);
+    };
+  };
+  for (const row of rows) {
+    row.addEventListener('pointerenter', () => blink(row.dataset.variable));
+    row.addEventListener('focus', () => {
+      blink(row.dataset.variable);
+      // On a narrow screen, the list is over the blocks: what blinks is brought on the screen.
+      const target = markedBy(row);
+      const rect = target?.getBoundingClientRect();
+      if (rect && (rect.top < 0 || rect.bottom > innerHeight)) target.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    });
+    // A finger leaves at once: the row touched blinks until another is.
+    row.addEventListener('pointerleave', (event) => event.pointerType === 'mouse' && stop());
+    row.addEventListener('blur', () => stop());
+  }
+
+  const place = () => {
+    const box = render.getBoundingClientRect();
+    const taken = [];
+    layer.replaceChildren(...rows.flatMap((row, index) => {
+      const rect = markedBy(row)?.getBoundingClientRect();
+      if (!rect?.width) return [];
+      let x = rect.left - box.left;
+      const y = rect.top - box.top;
+      // A place scrolled out of the plan, on a narrow screen: no marker beside the page.
+      if (x < 0 || x > box.width) return [];
+      // Two markers on the same place: side by side.
+      while (taken.some(([left, top]) => Math.abs(left - x) < 24 && Math.abs(top - y) < 24)) x += 24;
+      taken.push([x, y]);
+      const marker = Object.assign(document.createElement('span'), { className: 'variables__marker', textContent: index + 1 });
+      marker.style.left = x + 'px';
+      marker.style.top = y + 'px';
+      return [marker];
+    }));
+  };
+  // Once a frame at most, whatever happens in it.
+  let frame;
+  const later = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(place);
+  };
+  const watch = new MutationObserver(later);
+  blocks.forEach((block) => watch.observe(block, { childList: true, subtree: true }));
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  // The plan, which scrolls across on a narrow screen; the page moves the markers with the blocks.
+  render.addEventListener('scroll', later, true);
+  place();
+});
+</script>
+</body>
+</html>

@@ -219,5 +219,26 @@ $count = quickdrawn_route_count( 'not JSON', $plan );
 restore_error_handler();
 check( 'routes that do not pass: 0 routes, no warning', 0 === $count && array() === $warnings, $warnings );
 
+// The routes the page gets (quickdrawn_page_routes): none without routes.json, nor from a file that does not pass.
+check( 'routes for the page: none without routes.json', null === quickdrawn_page_routes( null, $plan ) );
+check( 'routes for the page: none from routes that do not pass', null === quickdrawn_page_routes( '{"format": "quickdrawn-routes",}', $plan ) );
+$page_routes = quickdrawn_page_routes( example( 'routes.json' ), $plan );
+check(
+	'routes for the page: the lines of the example and its 65 routes placed',
+	json_decode( example( 'routes.json' ) )->lines == $page_routes['lines'] && 65 === count( $page_routes['pitches'] ),
+	$page_routes
+);
+// Without lines, an object all the same: written {} in the page, as blocks/view.js reads them.
+$page_routes = quickdrawn_page_routes(
+	changed(
+		'routes.json',
+		function ( $routes ) {
+			unset( $routes->lines );
+		}
+	),
+	$plan
+);
+check( 'routes for the page: lines {} without lines', '{}' === json_encode( $page_routes['lines'] ) );
+
 echo "$passed passed, $failed failed\n";
 exit( $failed > 0 ? 1 : 0 );

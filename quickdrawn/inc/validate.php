@@ -26,6 +26,11 @@ define( 'QUICKDRAWN_ROUTES_VERSION', 1 );
 define( 'QUICKDRAWN_ROUTES_FIELDS', array( 'format', 'version', 'wall', 'colors', 'lines', 'pitches' ) );
 define( 'QUICKDRAWN_LINE_FIELDS', array( 'grade', 'instructions' ) );
 define( 'QUICKDRAWN_ROUTE_FIELDS', array( 'pitch', 'color', 'grade', 'name', 'setter', 'date', 'instructions' ) );
+/**
+ * How the data of a wall is written in a page (blocks.php, tools/preview.php): JSON_HEX_TAG, so that no text
+ * closes its script element.
+ */
+define( 'QUICKDRAWN_PAGE_JSON', JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG );
 
 /** A problem found in a file. */
 function quickdrawn_problem( $level, $code, $args = array() ) {
@@ -538,6 +543,22 @@ function quickdrawn_only_fields( $value, $known, $place, &$problems ) {
 			);
 		}
 	}
+}
+
+/**
+ * The routes of a wall as blocks/view.js draws them: what routes.json says of the lines, and its routes
+ * placed on their pitches; null for none. The page compares no names: the routes are placed here, as when
+ * the file was checked, so that a route accepted is a route drawn. $routes: the text of routes.json, or null.
+ */
+function quickdrawn_page_routes( $routes, $plan ) {
+	if ( null === $routes ) {
+		return null;
+	}
+	$read = quickdrawn_read_routes( $routes, $plan );
+	return null === $read['placed'] ? null : array(
+		'lines'   => $read['routes']->lines ?? new stdClass(),
+		'pitches' => $read['placed'],
+	);
 }
 
 /**

@@ -17,6 +17,7 @@ git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
 - L'étape 1, les données et l'administration, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 2, le bloc du plan, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 3, les filtres, le tableau et les codes courts, est terminée et dans `main` depuis le 09/12/2026.
+- L'étape 4, l'aperçu statique et les variables CSS, est en cours sur la branche `apercu`.
 - La version de l'extension part de **0.1.0**. Elle passera en 1.0.0 quand l'extension sera mise en service
   sur le site du club, à la place de l'extension actuelle.
 
@@ -97,6 +98,8 @@ Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie 
   - les dossiers en `_`, hors git, qu'on ne réorganise pas.
 - **Ce que l'extension affiche doit être lisible et utilisable sur téléphone.**
 - **Tout doit être réutilisable** : aucune salle en dur, données séparées du code, plusieurs murs possibles.
+- **Le code est clair, concis et explicite**, en favorisant la concision et la lisibilité : les règles sont dans
+  `docs/contribuer.md`, « Écrire le code ».
 - **Les règles de WordPress pour les extensions** sont dans `docs/bonnes-pratiques.md`.
 - **Le déroulé d'un développement** :
   1. une branche git par développement ;
