@@ -45,8 +45,9 @@ git config --local core.hooksPath tools/git-hooks
 ## Essayer l'extension
 
 - **Un WordPress d'essai** : `sh tools/playground.sh` (il faut Node.js), puis <http://127.0.0.1:9400>,
-  déjà connecté en administrateur. Il est préparé par `blueprint.json` : en français, avec l'extension,
-  deux murs tirés de l'exemple et la page « Topo », qui s'ouvre au démarrage. Pour chacun des deux murs,
+  déjà connecté en administrateur. Il est préparé par `blueprint.json` : en français, dates comprises
+  (« 9 décembre 2026 à 22:24 »), avec l'extension, deux murs tirés de l'exemple et la page « Topo », qui
+  s'ouvre au démarrage. Pour chacun des deux murs,
   elle montre une phrase avec ses codes courts, son plan, ses filtres et son tableau (les filtres du second
   au-dessus de son plan), et une légende sous le premier plan. Elle finit par un bloc dont le mur n'existe
   pas, après un code court sans mur : un message pour ceux qui peuvent modifier les murs (éditeurs et
@@ -60,23 +61,45 @@ git config --local core.hooksPath tools/git-hooks
   refuse aussi une mise à jour de l'extension, qui viderait ce dossier : WordPress en propose une dès que
   la dernière version publiée est plus récente que celle du dépôt.
 - **Les contrôles** : `sh tools/check.sh` vérifie la syntaxe de chaque fichier PHP, lance les tests
-  (`tests/validate.php`) et fabrique l'aperçu, sous PHP 7.4 et sous la dernière version, par Docker. Il lance
-  ensuite les tests du JS des blocs (`tests/view.test.js`) : le dessin du plan, le compte des voies, la
-  recherche, par Node.js, puis les essais des crochets git. Docker doit être démarré.
+  (`tests/validate.php`), fabrique l'aperçu et vérifie que les tableaux du guide sont à jour, sous PHP 7.4
+  et sous la dernière version, par Docker. Il vérifie ensuite, par Node.js, la syntaxe de
+  `tools/captures.mjs`, et lance les tests du JS des blocs (`tests/view.test.js`) : le dessin du plan, le
+  compte des voies, la recherche. Viennent enfin les essais des crochets git. Docker doit être démarré.
 - **L'aperçu** : `sh tools/preview.sh` fabrique dans `_site/` les deux pages publiées sur GitHub Pages, sans
   WordPress : `index.html`, l'exemple tel qu'une page du site le montre avec les trois blocs, et
   `variables.html`, les variables CSS (`docs/variables-css.md`). Leurs modèles sont dans `preview/`. Les voies
   y sont placées par le PHP de l'extension, comme sur un site : par PHP s'il est installé, sinon par Docker.
+  Il écrit ensuite les tableaux du guide (voir plus bas).
   Pour les voir : `python3 -m http.server -d _site --bind 127.0.0.1`, puis <http://127.0.0.1:8000>. Sans
   `--bind 127.0.0.1`, le serveur s'ouvre à tout le réseau local. Elles s'affichent en
   français ou en anglais, selon la langue du navigateur ; `?lang=fr` ou `?lang=en` dans l'adresse en impose
   une. À refaire après toute modification des blocs (`quickdrawn/blocks/`) ou de `preview/`.
 - **L'essai du menu Quickdrawn** : `python3 tests/admin.py` remplit les formulaires du menu comme le ferait
-  un navigateur. Il couvre l'envoi, l'aperçu, l'enregistrement, le nom et l'identifiant, la suppression d'un
-  mur, un second compte qui enregistre le même mur, puis la désinstallation de l'extension. Il demande un
-  WordPress d'essai neuf, au port 9401 : `sh tools/playground.sh --port=9401` dans un autre terminal. Il
-  finit sans aucun mur : pour le relancer, on arrête ce WordPress et on en démarre un neuf. À lancer après
-  toute modification du menu (`quickdrawn/inc/admin.php`) ou de l'enregistrement (`quickdrawn/inc/data.php`).
+  un navigateur. Il vérifie d'abord les codes courts de la page « Topo », puis couvre l'envoi, l'aperçu,
+  l'enregistrement, le nom et l'identifiant, la suppression d'un mur, un second compte qui enregistre le
+  même mur, puis la désinstallation de l'extension. Il demande un WordPress d'essai neuf, au port 9401 :
+  `sh tools/playground.sh --port=9401` dans un autre terminal. Il finit sans aucun mur : pour le relancer,
+  on arrête ce WordPress et on en démarre un neuf. À lancer après toute modification du menu
+  (`quickdrawn/inc/admin.php`), de l'enregistrement (`quickdrawn/inc/data.php`) ou des codes courts
+  (`quickdrawn/inc/shortcodes.php`).
+- **Le guide**, `docs/guide.fr.md` en français et `docs/guide.md` en anglais, a deux parties qui se font
+  toutes seules :
+  - **les tableaux des blocs et des codes courts**, entre les repères `<!-- tools/docs.php: … -->`, sont
+    écrits par `tools/docs.php`, que lance `sh tools/preview.sh`. Il les tire des `block.json`, et des
+    codes courts de `quickdrawn_shortcodes` (`inc/shortcodes.php`) : ce que donne chacun, et ce qu'il
+    affiche pour le mur d'exemple. Le guide en français prend leur traduction dans celle de l'extension.
+    La page d'un mur, dans le menu Quickdrawn, liste les mêmes codes courts : un code court nouveau
+    s'ajoute donc à un seul endroit. Ce que règle chaque paramètre des blocs est écrit dans
+    `tools/docs.php`, dans les deux langues : un paramètre nouveau l'arrête, tant qu'il n'y est pas
+    expliqué. `tools/check.sh`, et donc la CI, refusent un guide qui n'est plus à jour ;
+  - **les captures de l'administration** sont prises par `node tools/captures.mjs` (il faut Node.js et
+    Firefox) : il démarre un WordPress d'essai neuf, au port 9403, puis Firefox, sans fenêtre, qui
+    enregistre la liste des murs, la vérification d'un `routes.json`, la page d'un mur et un bloc dans
+    l'éditeur, en français puis en anglais. Il met les images dans `_site/captures/fr/` et
+    `_site/captures/en/`, ou dans le dossier donné. La CI les refait à chaque envoi sur `main` et les publie
+    avec l'aperçu, sur GitHub Pages, d'où le guide les affiche. On le lance soi-même pour voir les captures
+    d'un changement du menu ou des blocs ;
+  - **le texte**, écrit à la main, se modifie dans les deux fichiers à la fois.
 - **Les traductions** : `sh tools/translations.sh`, par Docker, met à jour la liste des textes à traduire
   (`quickdrawn/languages/quickdrawn.pot`) et la traduction française
   (`quickdrawn/languages/quickdrawn-fr_FR.po`). On traduit les textes nouveaux du `.po`, puis on le relance :
@@ -112,6 +135,9 @@ git config --local core.hooksPath tools/git-hooks
   `docs/`, avec un nom en minuscules, sauf `README.md`, `README.fr.md` et `CLAUDE.md`, à la racine.
 - **Sauf `README.md`, la traduction anglaise de `README.fr.md`** : c'est lui que GitHub montre sur la page
   du dépôt. Les deux sont courts, disent la même chose et se modifient ensemble, comme dans Quickdrawn.
+- **Sauf `docs/guide.md`, la traduction anglaise du guide `docs/guide.fr.md`**, nommés comme les README :
+  il s'adresse à toute personne qui installe l'extension. Les deux disent la même chose et se modifient
+  ensemble.
 - **Sauf `quickdrawn/readme.txt`, en anglais** : wordpress.org l'exige, et Plugin Check le vérifie. Son
   journal des versions, repris dans les releases, l'est aussi.
 - **Les messages de commit sont en français.**
@@ -200,7 +226,9 @@ git config --local core.hooksPath tools/git-hooks
   Actions du dépôt).
 
 Sur `main`, elle publie aussi l'aperçu sur GitHub Pages, <https://nclro.github.io/wp-quickdrawn/>, si le
-dépôt est public : avec le compte gratuit de GitHub, Pages ne sert pas un dépôt privé.
+dépôt est public : avec le compte gratuit de GitHub, Pages ne sert pas un dépôt privé. Elle y ajoute les
+captures du guide, refaites à chaque fois (`tools/captures.mjs`) : une capture qui échoue arrête la
+publication.
 
 **Quand une nouvelle version de WordPress sort**, Plugin Check échoue à chaque envoi (« Tested up to ») :
 l'aperçu et les versions ne sont plus publiés. Il faut essayer l'extension avec elle (le WordPress d'essai

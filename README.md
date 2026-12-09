@@ -10,6 +10,9 @@ which finds the quickdraws and the anchors on the picture of a wall.
 **[See the preview](https://nclro.github.io/wp-quickdrawn/)**: the topo of an example wall, as a page of
 the site shows it, and [what each CSS variable colours](https://nclro.github.io/wp-quickdrawn/variables.html).
 
+**[Read the guide](docs/guide.md)**: sending a wall, then showing it in a page with the blocks and the
+shortcodes, with screenshots.
+
 ## What it does
 
 - **Three blocks**, to place anywhere in a page:
@@ -35,6 +38,9 @@ It needs WordPress 6.8 and PHP 7.4, at least. The next versions are offered by W
 other plugins: when WordPress looks for updates, the site asks GitHub for the number of the last version.
 
 ## Documentation
+
+- [`docs/guide.md`](docs/guide.md): the guide of the plugin, with screenshots: the Quickdrawn menu,
+  the blocks and their parameters, the shortcodes.
 
 In French:
 

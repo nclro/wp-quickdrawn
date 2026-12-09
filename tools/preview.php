@@ -11,8 +11,13 @@
 
 define( 'ABSPATH', __DIR__ );
 
-/** What validate.php needs of WordPress: the example writes each name alike everywhere. */
+/** What validate.php and shortcodes.php need of WordPress: the example writes each name alike everywhere. */
 function remove_accents( $text ) {
+	return $text;
+}
+function add_shortcode() {
+}
+function __( $text ) {
 	return $text;
 }
 
@@ -26,6 +31,7 @@ set_error_handler(
 
 $root = dirname( __DIR__ );
 require $root . '/quickdrawn/inc/validate.php';
+require $root . '/quickdrawn/inc/shortcodes.php';
 
 $site        = $argv[1] ?? $root . '/_site';
 $plan_text   = file_get_contents( $root . '/example/plan.json' );
@@ -55,9 +61,11 @@ $french = json_decode( file_get_contents( $root . '/quickdrawn/languages/quickdr
 $fill   = array(
 	'{{data}}'        => $script( 'data-quickdrawn-data="example"', $data ),
 	'{{translation}}' => $script( 'id="quickdrawn-fr"', $french->locale_data->messages ),
-	'{{lines}}'       => count( $plan->lines ),
-	'{{routes}}'      => quickdrawn_route_count( $routes_text, $plan ),
 );
+// What the shortcodes show, {{lines}} and {{routes}}.
+foreach ( quickdrawn_shortcodes() as $name => $shortcode ) {
+	$fill[ '{{' . $name . '}}' ] = $shortcode['count']( $plan, $routes_text );
+}
 
 is_dir( $site ) || mkdir( $site, 0777, true );
 $files = array_merge( array( "$root/quickdrawn/blocks/view.js", "$root/quickdrawn/blocks/view.css", "$root/example/plan.webp" ), glob( "$root/preview/*" ) );

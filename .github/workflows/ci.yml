@@ -40,7 +40,8 @@ jobs:
           # else Plugin Check sees as an updater, which it cannot tell apart.
           ignore-codes: plugin_updater_detected
 
-  # The preview, on GitHub Pages: from main, and only for a public repository (GitHub Free).
+  # The preview, with the screenshots of the guide (docs/guide.md, docs/guide.fr.md), on GitHub Pages: from
+  # main, and only for a public repository (GitHub Free).
   deploy:
     if: github.ref == 'refs/heads/main' && !github.event.repository.private
     needs: [check, plugin-check]
@@ -54,7 +55,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - run: sh tools/preview.sh
+      # The screenshots of the guide, in a WordPress for trials, by the Firefox of the runner.
+      - run: node tools/captures.mjs
+        timeout-minutes: 10
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

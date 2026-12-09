@@ -93,6 +93,9 @@ Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie 
   - **sauf `README.md`, la traduction anglaise de `README.fr.md`**, que GitHub montre sur la page du dépôt,
     comme dans Quickdrawn (décidé le 09/12/2026). Les deux sont courts, disent la même chose et se modifient
     ensemble ;
+  - **sauf `docs/guide.md`, la traduction anglaise du guide `docs/guide.fr.md`**, nommés comme les README
+    (décidé le 09/12/2026). Les deux disent la même chose et se modifient ensemble ; leurs tableaux et leurs
+    captures se font tout seuls (`docs/contribuer.md`, « Essayer l'extension ») ;
   - **sauf `quickdrawn/readme.txt`, en anglais**, comme l'exigent wordpress.org et Plugin Check (décidé le
     09/12/2026). Son journal des versions, repris dans les releases, l'est aussi ;
   - **les messages de commit sont en français** ;

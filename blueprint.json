@@ -12,6 +12,13 @@
 			"language": "fr_FR"
 		},
 		{
+			"step": "setSiteOptions",
+			"options": {
+				"date_format": "j F Y",
+				"time_format": "H:i"
+			}
+		},
+		{
 			"step": "activatePlugin",
 			"pluginPath": "quickdrawn/quickdrawn.php"
 		},

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T16:24:07+00:00\n"
+"POT-Creation-Date: 2026-12-09T22:50:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: quickdrawn\n"
@@ -49,7 +49,7 @@ msgid "You are not allowed to change the walls."
 msgstr ""
 
 #: inc/admin.php:357
-#: inc/admin.php:568
+#: inc/admin.php:578
 msgid "Back to the walls"
 msgstr ""
 
@@ -160,7 +160,7 @@ msgid "Edit"
 msgstr ""
 
 #: inc/admin.php:435
-#: inc/admin.php:474
+#: inc/admin.php:469
 msgid "Download the routes (routes.json)"
 msgstr ""
 
@@ -170,58 +170,64 @@ msgstr ""
 msgid "Sent on %1$s at %2$s by %3$s, from “%4$s”."
 msgstr ""
 
-#: inc/admin.php:469
-msgid "In the text of a page, these shortcodes give its number of lines and its number of routes:"
-msgstr ""
-
-#: inc/admin.php:476
-#: inc/admin.php:620
+#: inc/admin.php:471
+#: inc/admin.php:630
 msgid "The plan of the wall"
 msgstr ""
 
-#: inc/admin.php:481
-#: inc/admin.php:653
+#: inc/admin.php:476
+#: inc/admin.php:663
 #: blocks/view.js:854
 msgid "Name"
 msgstr ""
 
-#: inc/admin.php:483
-#: inc/admin.php:491
+#: inc/admin.php:478
+#: inc/admin.php:486
 msgid "Rename"
 msgstr ""
 
-#: inc/admin.php:489
-#: inc/admin.php:599
+#: inc/admin.php:484
+#: inc/admin.php:609
 msgid "Identifier"
 msgstr ""
 
-#: inc/admin.php:491
+#: inc/admin.php:486
 msgid "Rename the identifier"
 msgstr ""
 
-#: inc/admin.php:495
-#: inc/admin.php:602
+#: inc/admin.php:490
+#: inc/admin.php:612
 msgid "Small letters, figures and hyphens. The blocks, the shortcodes and the addresses of the wall use it: those that use an identifier changed afterwards no longer find the wall."
 msgstr ""
 
-#. translators: %s: the name of a wall.
+#: inc/admin.php:491
+msgid "In the text of a page, these shortcodes give the numbers of the wall:"
+msgstr ""
+
+#. translators: 1: a shortcode, such as [quickdrawn lines wall="big-wall"], 2: what it gives.
 #: inc/admin.php:498
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: the name of a wall.
+#: inc/admin.php:508
 #, php-format
 msgid "Delete the wall “%s”, its plan and its routes?"
 msgstr ""
 
-#: inc/admin.php:500
+#: inc/admin.php:510
 msgid "Delete this wall"
 msgstr ""
 
 #. translators: 1: a number of lines, such as "22 lines", 2: a number of routes, such as "59 routes".
-#: inc/admin.php:520
+#: inc/admin.php:530
 #, php-format
 msgid "%1$s, %2$s."
 msgstr ""
 
 #. translators: %d: a number of lines.
-#: inc/admin.php:522
+#: inc/admin.php:532
 #, php-format
 msgid "%d line"
 msgid_plural "%d lines"
@@ -229,244 +235,254 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: a number of routes.
-#: inc/admin.php:524
+#: inc/admin.php:534
 #, php-format
 msgid "%d route"
 msgid_plural "%d routes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin.php:531
+#: inc/admin.php:541
 msgid "Send files of Quickdrawn"
 msgstr ""
 
-#: inc/admin.php:532
+#: inc/admin.php:542
 msgid "The archive that Quickdrawn exports (.zip), with plan.json, plan.webp and routes.json, or, to change only the routes of a wall, its routes.json. The file is checked and shown first: nothing changes on the site before you save it."
 msgstr ""
 
-#: inc/admin.php:539
+#: inc/admin.php:549
 msgid "For"
 msgstr ""
 
-#: inc/admin.php:541
+#: inc/admin.php:551
 msgid "A new wall"
 msgstr ""
 
 #. translators: %s: the name of a wall.
-#: inc/admin.php:546
+#: inc/admin.php:556
 #, php-format
 msgid "The wall “%s”, replaced"
 msgstr ""
 
-#: inc/admin.php:553
+#: inc/admin.php:563
 msgid "File"
 msgstr ""
 
-#: inc/admin.php:554
+#: inc/admin.php:564
 msgid "Check the file"
 msgstr ""
 
 #. translators: %s: the largest size of a file the site accepts, such as 8 MB.
-#: inc/admin.php:559
+#: inc/admin.php:569
 #, php-format
 msgid "Up to %s."
 msgstr ""
 
 #. translators: %s: the name of a file.
-#: inc/admin.php:570
+#: inc/admin.php:580
 #, php-format
 msgid "Check of “%s”"
 msgstr ""
 
-#: inc/admin.php:574
+#: inc/admin.php:584
 msgid "Nothing was saved. Correct the file, then send it again:"
 msgstr ""
 
-#: inc/admin.php:579
+#: inc/admin.php:589
 msgid "To look at (this does not keep you from saving):"
 msgstr ""
 
-#: inc/admin.php:595
+#: inc/admin.php:605
 msgid "Name of the new wall"
 msgstr ""
 
 #. translators: %s: the name of a wall.
-#: inc/admin.php:607
+#: inc/admin.php:617
 #, php-format
 msgid "These routes will replace those of the wall “%s”."
 msgstr ""
 
 #. translators: %s: the name of a wall.
-#: inc/admin.php:609
+#: inc/admin.php:619
 #, php-format
 msgid "These files will replace the plan and the routes of the wall “%s”."
 msgstr ""
 
-#: inc/admin.php:614
+#: inc/admin.php:624
 msgid "Save"
 msgstr ""
 
-#: inc/admin.php:650
+#: inc/admin.php:660
 msgid "Pitch"
 msgstr ""
 
-#: inc/admin.php:651
+#: inc/admin.php:661
 #: blocks/view.js:854
 msgid "Grade"
 msgstr ""
 
-#: inc/admin.php:652
+#: inc/admin.php:662
 msgid "Colour"
 msgstr ""
 
-#: inc/admin.php:654
+#: inc/admin.php:664
 #: blocks/view.js:854
 msgid "Setter"
 msgstr ""
 
-#: inc/admin.php:655
+#: inc/admin.php:665
 #: blocks/view.js:854
 msgid "Date"
 msgstr ""
 
-#: inc/admin.php:656
+#: inc/admin.php:666
 msgid "Instructions"
 msgstr ""
 
-#: inc/admin.php:691
+#: inc/admin.php:701
 msgid "This file is not a .zip archive that can be opened."
 msgstr ""
 
-#: inc/admin.php:693
+#: inc/admin.php:703
 msgid "The archive has no plan.json or no plan.webp: export it again from Quickdrawn."
 msgstr ""
 
 #. translators: 1: the name of a file, 2: the reason, in English, given by PHP.
-#: inc/admin.php:696
+#: inc/admin.php:706
 #, php-format
 msgid "%1$s is not written in valid JSON (%2$s)."
 msgstr ""
 
 #. translators: 1: the name of a file, 2: the name of a format, such as quickdrawn-plan.
-#: inc/admin.php:699
+#: inc/admin.php:709
 #, php-format
 msgid "%1$s is not a file of Quickdrawn: its format is not “%2$s”."
 msgstr ""
 
 #. translators: 1: the name of a file, 2 and 3: numbers of versions of its format.
-#: inc/admin.php:702
+#: inc/admin.php:712
 #, php-format
 msgid "%1$s is written in version %2$d of its format, and this extension reads version %3$d: update the extension."
 msgstr ""
 
 #. translators: 1: the name of a file, 2: a place in it, such as pitches[3].date (the date of the third route).
-#: inc/admin.php:705
+#: inc/admin.php:715
 #, php-format
 msgid "%1$s, at %2$s: the value is missing or wrong."
 msgstr ""
 
 #. translators: 1: the name of a field, 2: a place in routes.json, such as pitches[3] (the third route), 3: the names of the fields possible there.
-#: inc/admin.php:709
+#: inc/admin.php:719
 #, php-format
 msgid "routes.json: the field “%1$s” is not one of the format, at %2$s. The fields possible there are: %3$s."
 msgstr ""
 
-#: inc/admin.php:711
+#: inc/admin.php:721
 msgid "the top of the file"
 msgstr ""
 
 #. translators: %s: the name of a pitch, such as 6b.2.
-#: inc/admin.php:716
+#: inc/admin.php:726
 #, php-format
 msgid "plan.json: the pitch %s is on no line."
 msgstr ""
 
-#: inc/admin.php:718
+#: inc/admin.php:728
 msgid "plan.webp is not a WebP image."
 msgstr ""
 
 #. translators: 1 and 2: the width and the height of the image, 3 and 4: those that plan.json gives, in pixels.
-#: inc/admin.php:721
+#: inc/admin.php:731
 #, php-format
 msgid "plan.webp is %1$d × %2$d pixels, and plan.json expects %3$d × %4$d."
 msgstr ""
 
-#: inc/admin.php:723
+#: inc/admin.php:733
 msgid "There is no routes.json: the wall will be shown without routes."
 msgstr ""
 
-#: inc/admin.php:725
+#: inc/admin.php:735
 msgid "The archive has no routes.json: the routes of the wall are kept, and are checked here with its new plan."
 msgstr ""
 
 #. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
-#: inc/admin.php:728
+#: inc/admin.php:738
 #, php-format
 msgid "Route %1$d: the pitch %2$s is not on the plan."
 msgstr ""
 
 #. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
-#: inc/admin.php:731
+#: inc/admin.php:741
 #, php-format
 msgid "Route %1$d (pitch %2$s): its colour is still to choose."
 msgstr ""
 
 #. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2, 3: a colour as written.
-#: inc/admin.php:734
+#: inc/admin.php:744
 #, php-format
 msgid "Route %1$d (pitch %2$s): “%3$s” is neither a colour of the palette nor a colour code."
 msgstr ""
 
 #. translators: 1: the name of a pitch, such as 6b.2, 2: the ranks of the routes, such as "4, 7".
-#: inc/admin.php:737
+#: inc/admin.php:747
 #, php-format
 msgid "The pitch %1$s has two routes of the same colour (routes %2$s)."
 msgstr ""
 
 #. translators: %d: the number of a line.
-#: inc/admin.php:741
+#: inc/admin.php:751
 #, php-format
 msgid "Line %d"
 msgstr ""
 
 #. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
-#: inc/admin.php:743
+#: inc/admin.php:753
 #, php-format
 msgid "Route %1$d (pitch %2$s)"
 msgstr ""
 
 #. translators: 1: a line or a route, 2: a text between brackets.
-#: inc/admin.php:745
+#: inc/admin.php:755
 #, php-format
 msgid "%1$s: “%2$s” is an example of the template, between brackets: replace it or remove it."
 msgstr ""
 
 #. translators: %s: a colour code, such as #73339c.
-#: inc/admin.php:748
+#: inc/admin.php:758
 #, php-format
 msgid "The colour %s is not in the palette: add it there, with its name."
 msgstr ""
 
 #. translators: %s: the name of a pitch, such as 6b.2.
-#: inc/admin.php:751
+#: inc/admin.php:761
 #, php-format
 msgid "The pitch %s has no route."
 msgstr ""
 
 #. translators: %s: the title of a block, such as "Plan of a wall".
-#: inc/blocks.php:95
+#: inc/blocks.php:96
 #, php-format
 msgid "%s: choose a wall in the settings of the block."
 msgstr ""
 
 #. translators: %s: the title of a block, such as "Plan of a wall".
-#: inc/blocks.php:97
+#: inc/blocks.php:98
 #, php-format
 msgid "%s: this wall does not exist any more. Choose another in the settings of the block."
 msgstr ""
 
-#: inc/shortcodes.php:24
-msgid "[Quickdrawn: write [quickdrawn lines] or [quickdrawn routes], with wall=\"…\" and the identifier of a wall of the Quickdrawn menu.]"
+#. translators: %s: the shortcodes, such as "[quickdrawn lines], [quickdrawn routes]".
+#: inc/shortcodes.php:34
+#, php-format
+msgid "[Quickdrawn: write one of the shortcodes %s, with wall=\"…\" and the identifier of a wall of the Quickdrawn menu.]"
+msgstr ""
+
+#: inc/shortcodes.php:48
+msgid "the number of lines of the wall"
+msgstr ""
+
+#: inc/shortcodes.php:54
+msgid "the number of routes of the wall, counted as a climber does: a multi-pitch route counts once"
 msgstr ""
 
 #. translators: %s: the name of a wall.

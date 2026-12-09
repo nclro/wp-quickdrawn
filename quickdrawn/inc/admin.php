@@ -465,11 +465,6 @@ function quickdrawn_wall_page( $id, $wall ) {
 		);
 		?>
 	</p>
-	<p>
-		<?php esc_html_e( 'In the text of a page, these shortcodes give its number of lines and its number of routes:', 'quickdrawn' ); ?><br>
-		<code style="user-select: all;">[quickdrawn lines wall="<?php echo esc_html( $id ); ?>"]</code>
-		<code style="user-select: all;">[quickdrawn routes wall="<?php echo esc_html( $id ); ?>"]</code>
-	</p>
 	<?php if ( null !== $data['routes'] ) : ?>
 		<p><a class="button" href="<?php echo esc_url( quickdrawn_download_url( $id ) ); ?>"><?php esc_html_e( 'Download the routes (routes.json)', 'quickdrawn' ); ?></a></p>
 	<?php endif; ?>
@@ -493,6 +488,21 @@ function quickdrawn_wall_page( $id, $wall ) {
 		</form>
 	</div>
 	<p class="description" id="quickdrawn-id-description"><?php esc_html_e( 'Small letters, figures and hyphens. The blocks, the shortcodes and the addresses of the wall use it: those that use an identifier changed afterwards no longer find the wall.', 'quickdrawn' ); ?></p>
+	<p><?php esc_html_e( 'In the text of a page, these shortcodes give the numbers of the wall:', 'quickdrawn' ); ?></p>
+	<ul>
+		<?php foreach ( quickdrawn_shortcodes() as $name => $shortcode ) : ?>
+			<li>
+				<?php
+				printf(
+					/* translators: 1: a shortcode, such as [quickdrawn lines wall="big-wall"], 2: what it gives. */
+					esc_html__( '%1$s: %2$s', 'quickdrawn' ),
+					'<code style="user-select: all;">' . esc_html( "[quickdrawn $name wall=\"$id\"]" ) . '</code>',
+					esc_html( $shortcode['gives'] )
+				);
+				?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 	<?php quickdrawn_send_form( $id ); ?>
 	<hr>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( sprintf( /* translators: %s: the name of a wall. */ __( 'Delete the wall “%s”, its plan and its routes?', 'quickdrawn' ), $wall['name'] ) ) ); ?>)">

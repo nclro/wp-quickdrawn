@@ -1,5 +1,6 @@
-"""Tries the Quickdrawn menu in a new WordPress for trials, like a browser filling its forms, then deletes
-the extension there: its uninstall.php must have erased everything, and the deletion must be refused.
+"""Tries the shortcodes of the page of the topo, then the Quickdrawn menu, in a new WordPress for trials,
+like a browser filling its forms, then deletes the extension there: its uninstall.php must have erased
+everything, and the deletion must be refused.
 It ends without walls: start a new WordPress to run it again. The texts checked are the French ones.
 Usage: sh tools/playground.sh --port=9401, then, in another terminal: python3 tests/admin.py
 """
@@ -90,6 +91,16 @@ check('menu named Quickdrawn', '{"label":"Quickdrawn","url":"' + BASE + '/wp-adm
 names = re.findall(r'<strong><a href="[^"]*wall=[^"]*">([^<]*)</a>', topo)
 check('walls sorted by name', len(names) >= 2 and names == sorted(names, key=str.lower), str(names))
 check('unknown wall', 'Ce mur n’existe pas' in page_text(get('/wp-admin/admin.php?page=quickdrawn&wall=inconnu')[0].decode()))
+
+# The shortcodes of the page of the topo (blueprint.json): the numbers, then, for a shortcode without its
+# wall on a site with two, how to write it to an administrator, and nothing to a visitor.
+topo_page = get('/?pagename=topo')[0].decode()
+check('shortcodes: the numbers', 'Le grand mur a 22 lignes et 59 voies.' in topo_page)
+check('shortcode without wall: the shortcodes told', '[quickdrawn lines], [quickdrawn routes], avec wall=' in html.unescape(topo_page))
+visitor = urllib.request.Request(BASE + '/?pagename=topo', headers={'Cookie': 'playground_auto_login_already_happened=1'})
+with urllib.request.urlopen(visitor) as response:
+    visitor_page = response.read().decode()
+check('shortcode without wall: nothing for a visitor', 'voies ici' in visitor_page and '[quickdrawn' not in visitor_page)
 
 # Download: the routes.json sent, byte for byte.
 check('download: the routes.json sent', get(download_link(topo, 'mur-au-toit'))[0] == example('routes.json'))

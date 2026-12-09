@@ -10,6 +10,9 @@ repère les dégaines et les relais sur l'image d'un mur.
 **[Voir l'aperçu](https://nclro.github.io/wp-quickdrawn/)** : le topo d'un mur d'exemple, tel qu'une page du
 site le montre, et [ce que colore chaque variable CSS](https://nclro.github.io/wp-quickdrawn/variables.html).
 
+**[Lire le guide](docs/guide.fr.md)** : envoyer un mur, puis le montrer dans une page avec les blocs et les
+codes courts, captures à l'appui.
+
 ## Ce qu'elle fait
 
 - **Trois blocs**, à placer où l'on veut dans une page :
@@ -38,6 +41,8 @@ de la dernière version.
 
 ## Documentation
 
+- [`docs/guide.fr.md`](docs/guide.fr.md) : le guide de l'extension, avec des captures : le menu Quickdrawn, les
+  blocs et leurs paramètres, les codes courts ;
 - `docs/variables-css.md` : donner aux blocs les couleurs du thème du site ;
 - `docs/contribuer.md` : travailler sur l'extension (essais, contrôles, écriture du code, versions, ce qui
   ne se publie jamais) ;
