@@ -1,0 +1,23 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/admin.php?page=quickdrawn",
+	"steps": [
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/quickdrawn-keep.php",
+			"data": "<?php\n// The extension here is the folder of the repository, mounted: deleting it would delete the code.\nadd_action(\n\t'delete_plugin',\n\tfunction ( $file ) {\n\t\tif ( 'quickdrawn/quickdrawn.php' === $file ) {\n\t\t\twp_die( 'Not deleted: in this WordPress for trials, the folder of the extension is that of its repository. Deactivate it instead.' );\n\t\t}\n\t}\n);\n"
+		},
+		{
+			"step": "setSiteLanguage",
+			"language": "fr_FR"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "quickdrawn/quickdrawn.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\n// Two walls made from example/, to try the extension with several walls.\nrequire '/wordpress/wp-load.php';\nwp_set_current_user( 1 );\nforeach ( array( 'mur-au-toit' => 'Mur au toit', 'grand-mur' => 'Grand mur' ) as $id => $name ) {\n\t$image = get_temp_dir() . $id . '.webp';\n\tcopy( '/quickdrawn-example/plan.webp', $image );\n\tquickdrawn_save_wall( $id, $name, 'example', file_get_contents( '/quickdrawn-example/plan.json' ), file_get_contents( '/quickdrawn-example/routes.json' ), $image );\n}\n"
+		}
+	]
+}

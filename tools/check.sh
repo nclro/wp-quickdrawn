@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs the checks of the extension: the syntax of each PHP file and the PHP tests, under PHP 7.4 (the
+# oldest the extension accepts) and the latest PHP, by Docker; then the tests of the git hooks.
+# Usage: sh tools/check.sh
+cd "$(dirname "$0")/.." || exit 1
+if ! docker info >/dev/null 2>&1; then
+  echo "check: Docker does not answer: start it first." >&2
+  exit 1
+fi
+failed=0
+for image in php:7.4-cli php:cli; do
+  echo "== $image"
+  docker run --rm -v "$PWD":/app:ro -w /app "$image" sh -c '
+    for file in $(find quickdrawn tests -name "*.php"); do php -l "$file" >/dev/null || exit 1; done
+    php tests/validate.php' || failed=1
+done
+echo "== git hooks"
+result=$(sh tests/git-hooks.sh) || { echo "$result"; failed=1; }
+echo "$result" | tail -1
+exit $failed

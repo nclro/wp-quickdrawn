@@ -26,7 +26,7 @@ suit les règles : ce sont celles d'une extension sûre et propre, et la porte r
   - `0.2.0` pour des nouveautés ;
   - `1.0.0` pour la première version en service.
 - **Une licence compatible avec la GPL**, comme WordPress : ici la GPL version 3 ou ultérieure, comme
-  QuickDrawn (texte dans `LICENSE`).
+  Quickdrawn (texte dans `LICENSE`).
 
 ## Un préfixe partout
 
@@ -61,7 +61,7 @@ de WordPress, il ne fait rien.
   WebP, aux dimensions annoncées). De l'archive, seuls les fichiers attendus sont lus (`plan.json`,
   `plan.webp`, `routes.json`), jamais un chemin qui sortirait du dossier. Le dossier temporaire est
   supprimé ensuite.
-- **Les données venues d'un fichier sont revérifiées** par l'extension, même si QuickDrawn les a déjà
+- **Les données venues d'un fichier sont revérifiées** par l'extension, même si Quickdrawn les a déjà
   vérifiées : `routes.json` peut avoir été modifié à la main.
 - **Rien n'est envoyé à un autre site** sans raison. Seule la recherche des mises à jour interroge GitHub,
   au plus deux fois par jour.

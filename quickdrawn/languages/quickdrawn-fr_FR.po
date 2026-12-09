@@ -1,0 +1,443 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Quickdrawn 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/nclro/wp-quickdrawn/issues\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T10:37:29+00:00\n"
+"PO-Revision-Date: 2026-12-09T10:37:29+00:00\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: quickdrawn\n"
+
+#. Plugin Name of the plugin
+#: quickdrawn.php
+msgid "Quickdrawn"
+msgstr "Quickdrawn"
+
+#. Plugin URI of the plugin
+#: quickdrawn.php
+msgid "https://github.com/nclro/wp-quickdrawn"
+msgstr "https://github.com/nclro/wp-quickdrawn"
+
+#. Author of the plugin
+#: quickdrawn.php
+msgid "nclro"
+msgstr "nclro"
+
+#. Author URI of the plugin
+#: quickdrawn.php
+msgid "https://github.com/nclro"
+msgstr "https://github.com/nclro"
+
+#: inc/admin.php:52
+msgid "You are not allowed to change the walls."
+msgstr "Vous n’avez pas le droit de modifier les murs."
+
+#: inc/admin.php:378
+msgid "The wall is saved."
+msgstr "Le mur est enregistré."
+
+#: inc/admin.php:379
+msgid "The wall is renamed."
+msgstr "Le mur est renommé."
+
+#: inc/admin.php:381
+msgid "The wall is deleted."
+msgstr "Le mur est supprimé."
+
+#: inc/admin.php:382
+msgid "The check is no longer available (after an hour, or because of errors): send the file again."
+msgstr "La vérification n’est plus disponible (au bout d’une heure, ou à cause d’erreurs) : envoyez de nouveau le fichier."
+
+#: inc/admin.php:383
+msgid "Nothing was saved: another file was checked since this preview (in another tab?). Here is the preview of the last file checked."
+msgstr "Rien n’a été enregistré : un autre fichier a été vérifié depuis cet aperçu (dans un autre onglet ?). Voici l’aperçu du dernier fichier vérifié."
+
+#: inc/admin.php:385
+msgid "No file was received: choose the file, then send it."
+msgstr "Aucun fichier n’a été reçu : choisissez le fichier, puis envoyez-le."
+
+#. translators: %s: the largest size of a file the site accepts, such as 8 MB.
+#: inc/admin.php:387
+#, php-format
+msgid "This file is too big: the site accepts files up to %s."
+msgstr "Ce fichier est trop gros : le site accepte les fichiers jusqu’à %s."
+
+#: inc/admin.php:388
+msgid "The file could not be received (a cut, a problem of the server): try again."
+msgstr "Le fichier n’a pas pu être reçu (une coupure, un problème du serveur) : réessayez."
+
+#: inc/admin.php:390
+msgid "This site does not let WordPress write files: ask its host."
+msgstr "Ce site ne laisse pas WordPress écrire de fichiers : demandez à son hébergeur."
+
+#: inc/admin.php:391
+msgid "The image could not be written in the folder of the uploads: nothing was saved."
+msgstr "L’image n’a pas pu être écrite dans le dossier des téléversements : rien n’a été enregistré."
+
+#: inc/admin.php:392
+msgid "This wall does not exist."
+msgstr "Ce mur n’existe pas."
+
+#: inc/admin.php:393
+msgid "This wall has no routes to download."
+msgstr "Ce mur n’a pas de voies à télécharger."
+
+#: inc/admin.php:394
+msgid "Give the wall a name."
+msgstr "Donnez un nom au mur."
+
+#: inc/admin.php:395
+msgid "The identifier is made of small letters, figures and hyphens, such as big-wall, with 40 characters at most."
+msgstr "L’identifiant est fait de minuscules, de chiffres et de tirets, comme grand-mur, en 40 caractères au plus."
+
+#. translators: %s: the identifier of a wall, such as big-wall.
+#: inc/admin.php:397
+#, php-format
+msgid "The identifier %s is already that of another wall: choose another."
+msgstr "L’identifiant %s est déjà celui d’un autre mur : choisissez-en un autre."
+
+#: inc/admin.php:406
+msgid "The walls"
+msgstr "Les murs"
+
+#. translators: 1: a date, 2: a time, 3: the name of a user, 4: the name of a file.
+#: inc/admin.php:459
+#, php-format
+msgid "Sent on %1$s at %2$s by %3$s, from “%4$s”."
+msgstr "Envoyé le %1$s à %2$s par %3$s, depuis « %4$s »."
+
+#: inc/admin.php:476
+#: inc/admin.php:648
+msgid "Name"
+msgstr "Nom"
+
+#: inc/admin.php:478
+#: inc/admin.php:486
+msgid "Rename"
+msgstr "Renommer"
+
+#: inc/admin.php:486
+msgid "Rename the identifier"
+msgstr "Renommer l’identifiant"
+
+#: inc/admin.php:434
+#: inc/admin.php:469
+msgid "Download the routes (routes.json)"
+msgstr "Télécharger les voies (routes.json)"
+
+#. translators: %s: the name of a wall.
+#: inc/admin.php:493
+#, php-format
+msgid "Delete the wall “%s”, its plan and its routes?"
+msgstr "Supprimer le mur « %s », son plan et ses voies ?"
+
+#: inc/admin.php:495
+msgid "Delete this wall"
+msgstr "Supprimer ce mur"
+
+#. translators: 1: a number of lines, such as "22 lines", 2: a number of routes, such as "59 routes".
+#: inc/admin.php:515
+#, php-format
+msgid "%1$s, %2$s."
+msgstr "%1$s, %2$s."
+
+#. translators: %d: a number of lines.
+#: inc/admin.php:517
+#, php-format
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d ligne"
+msgstr[1] "%d lignes"
+
+#. translators: %d: a number of routes.
+#: inc/admin.php:519
+#, php-format
+msgid "%d route"
+msgid_plural "%d routes"
+msgstr[0] "%d voie"
+msgstr[1] "%d voies"
+
+#: inc/admin.php:534
+msgid "For"
+msgstr "Pour"
+
+#: inc/admin.php:536
+msgid "A new wall"
+msgstr "Un nouveau mur"
+
+#. translators: %s: the name of a wall.
+#: inc/admin.php:541
+#, php-format
+msgid "The wall “%s”, replaced"
+msgstr "Le mur « %s », remplacé"
+
+#. translators: %s: the largest size of a file the site accepts, such as 8 MB.
+#: inc/admin.php:554
+#, php-format
+msgid "Up to %s."
+msgstr "Jusqu’à %s."
+
+#: inc/admin.php:357
+#: inc/admin.php:563
+msgid "Back to the walls"
+msgstr "Revenir aux murs"
+
+#. translators: %s: the name of a file.
+#: inc/admin.php:565
+#, php-format
+msgid "Check of “%s”"
+msgstr "Vérification de « %s »"
+
+#: inc/admin.php:569
+msgid "Nothing was saved. Correct the file, then send it again:"
+msgstr "Rien n’a été enregistré. Corrigez le fichier, puis envoyez-le de nouveau :"
+
+#: inc/admin.php:574
+msgid "To look at (this does not keep you from saving):"
+msgstr "À regarder (cela n’empêche pas d’enregistrer) :"
+
+#: inc/admin.php:590
+msgid "Name of the new wall"
+msgstr "Nom du nouveau mur"
+
+#: inc/admin.php:484
+#: inc/admin.php:594
+msgid "Identifier"
+msgstr "Identifiant"
+
+#: inc/admin.php:490
+#: inc/admin.php:597
+msgid "Small letters, figures and hyphens. The blocks, the shortcodes and the addresses of the wall use it: those that use an identifier changed afterwards no longer find the wall."
+msgstr "Des minuscules, des chiffres et des tirets. Les blocs, les codes courts et les adresses du mur s’en servent : si on le change ensuite, ceux qui utilisent l’ancien ne trouvent plus le mur."
+
+#. translators: %s: the name of a wall.
+#: inc/admin.php:602
+#, php-format
+msgid "These routes will replace those of the wall “%s”."
+msgstr "Ces voies remplaceront celles du mur « %s »."
+
+#. translators: %s: the name of a wall.
+#: inc/admin.php:604
+#, php-format
+msgid "These files will replace the plan and the routes of the wall “%s”."
+msgstr "Ces fichiers remplaceront le plan et les voies du mur « %s »."
+
+#: inc/admin.php:609
+msgid "Save"
+msgstr "Enregistrer"
+
+#: inc/admin.php:471
+#: inc/admin.php:615
+msgid "The plan of the wall"
+msgstr "Le plan du mur"
+
+#: inc/admin.php:645
+msgid "Pitch"
+msgstr "Longueur"
+
+#: inc/admin.php:646
+msgid "Grade"
+msgstr "Cotation"
+
+#: inc/admin.php:647
+msgid "Colour"
+msgstr "Couleur"
+
+#: inc/admin.php:649
+msgid "Setter"
+msgstr "Ouvreur"
+
+#: inc/admin.php:650
+msgid "Date"
+msgstr "Date"
+
+#: inc/admin.php:651
+msgid "Instructions"
+msgstr "Consignes"
+
+#: inc/admin.php:686
+msgid "This file is not a .zip archive that can be opened."
+msgstr "Ce fichier n’est pas une archive .zip qui s’ouvre."
+
+#: inc/admin.php:688
+msgid "The archive has no plan.json or no plan.webp: export it again from Quickdrawn."
+msgstr "L’archive n’a pas de plan.json ou pas de plan.webp : exportez-la de nouveau depuis Quickdrawn."
+
+#. translators: 1: the name of a file, 2: the reason, in English, given by PHP.
+#: inc/admin.php:691
+#, php-format
+msgid "%1$s is not written in valid JSON (%2$s)."
+msgstr "%1$s n’est pas écrit en JSON valide (%2$s)."
+
+#. translators: 1: the name of a file, 2: the name of a format, such as quickdrawn-plan.
+#: inc/admin.php:694
+#, php-format
+msgid "%1$s is not a file of Quickdrawn: its format is not “%2$s”."
+msgstr "%1$s n’est pas un fichier de Quickdrawn : son format n’est pas « %2$s »."
+
+#. translators: 1: the name of a file, 2 and 3: numbers of versions of its format.
+#: inc/admin.php:697
+#, php-format
+msgid "%1$s is written in version %2$d of its format, and this extension reads version %3$d: update the extension."
+msgstr "%1$s est écrit dans la version %2$d de son format, et cette extension lit la version %3$d : mettez l’extension à jour."
+
+#. translators: 1: the name of a file, 2: a place in it, such as pitches[3].date (the date of the third route).
+#: inc/admin.php:700
+#, php-format
+msgid "%1$s, at %2$s: the value is missing or wrong."
+msgstr "%1$s, à %2$s : la valeur manque ou n’est pas bonne."
+
+#. translators: 1: the name of a field, 2: a place in routes.json, such as pitches[3] (the third route), 3: the names of the fields possible there.
+#: inc/admin.php:704
+#, php-format
+msgid "routes.json: the field “%1$s” is not one of the format, at %2$s. The fields possible there are: %3$s."
+msgstr "routes.json : le champ « %1$s » n’est pas du format, à %2$s. Les champs possibles à cet endroit sont : %3$s."
+
+#: inc/admin.php:706
+msgid "the top of the file"
+msgstr "l’en-tête du fichier"
+
+#. translators: %s: the name of a pitch, such as 6b.2.
+#: inc/admin.php:711
+#, php-format
+msgid "plan.json: the pitch %s is on no line."
+msgstr "plan.json : la longueur %s n’est sur aucune ligne."
+
+#: inc/admin.php:713
+msgid "plan.webp is not a WebP image."
+msgstr "plan.webp n’est pas une image WebP."
+
+#. translators: 1 and 2: the width and the height of the image, 3 and 4: those that plan.json gives, in pixels.
+#: inc/admin.php:716
+#, php-format
+msgid "plan.webp is %1$d × %2$d pixels, and plan.json expects %3$d × %4$d."
+msgstr "plan.webp mesure %1$d × %2$d pixels, et plan.json attend %3$d × %4$d."
+
+#: inc/admin.php:718
+msgid "There is no routes.json: the wall will be shown without routes."
+msgstr "Il n’y a pas de routes.json : le mur sera affiché sans voies."
+
+#: inc/admin.php:720
+msgid "The archive has no routes.json: the routes of the wall are kept, and are checked here with its new plan."
+msgstr "L’archive n’a pas de routes.json : les voies du mur sont gardées, et vérifiées ici avec son nouveau plan."
+
+#. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
+#: inc/admin.php:723
+#, php-format
+msgid "Route %1$d: the pitch %2$s is not on the plan."
+msgstr "Voie %1$d : la longueur %2$s n’est pas sur le plan."
+
+#. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
+#: inc/admin.php:726
+#, php-format
+msgid "Route %1$d (pitch %2$s): its colour is still to choose."
+msgstr "Voie %1$d (longueur %2$s) : sa couleur reste à choisir."
+
+#. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2, 3: a colour as written.
+#: inc/admin.php:729
+#, php-format
+msgid "Route %1$d (pitch %2$s): “%3$s” is neither a colour of the palette nor a colour code."
+msgstr "Voie %1$d (longueur %2$s) : « %3$s » n’est ni une couleur de la palette ni un code de couleur."
+
+#. translators: 1: the name of a pitch, such as 6b.2, 2: the ranks of the routes, such as "4, 7".
+#: inc/admin.php:732
+#, php-format
+msgid "The pitch %1$s has two routes of the same colour (routes %2$s)."
+msgstr "La longueur %1$s a deux voies de la même couleur (voies %2$s)."
+
+#. translators: %d: the number of a line.
+#: inc/admin.php:736
+#, php-format
+msgid "Line %d"
+msgstr "Ligne %d"
+
+#. translators: 1: the rank of a route in routes.json, 2: the name of its pitch, such as 6b.2.
+#: inc/admin.php:738
+#, php-format
+msgid "Route %1$d (pitch %2$s)"
+msgstr "Voie %1$d (longueur %2$s)"
+
+#. translators: 1: a line or a route, 2: a text between brackets.
+#: inc/admin.php:740
+#, php-format
+msgid "%1$s: “%2$s” is an example of the template, between brackets: replace it or remove it."
+msgstr "%1$s : « %2$s » est un exemple du modèle, entre crochets : remplacez-le ou supprimez-le."
+
+#. translators: %s: a colour code, such as #73339c.
+#: inc/admin.php:743
+#, php-format
+msgid "The colour %s is not in the palette: add it there, with its name."
+msgstr "La couleur %s n’est pas dans la palette : ajoutez-la, avec son nom."
+
+#. translators: %s: the name of a pitch, such as 6b.2.
+#: inc/admin.php:746
+#, php-format
+msgid "The pitch %s has no route."
+msgstr "La longueur %s n’a pas de voie."
+
+#. Description of the plugin
+#: quickdrawn.php
+msgid "Shows the topo of climbing walls drawn with Quickdrawn: send the archive it exports in the Quickdrawn menu."
+msgstr "Affiche le topo de murs d’escalade dessinés avec Quickdrawn : envoyez l’archive qu’il exporte dans le menu Quickdrawn."
+
+#: inc/admin.php:19
+#: inc/admin.php:360
+msgid "Quickdrawn: the walls"
+msgstr "Quickdrawn : les murs"
+
+#: inc/admin.php:389
+msgid "This file cannot be sent here: send the archive that Quickdrawn exports (.zip), or, for a wall that exists, its routes.json."
+msgstr "Ce fichier ne convient pas : envoyez l’archive qu’exporte Quickdrawn (.zip), ou, pour un mur qui existe, son routes.json."
+
+#: inc/admin.php:408
+msgid "No wall yet: send the archive of one, exported by Quickdrawn."
+msgstr "Aucun mur pour l’instant : envoyez l’archive d’un mur, exportée par Quickdrawn."
+
+#: inc/admin.php:415
+msgid "Wall"
+msgstr "Mur"
+
+#: inc/admin.php:416
+msgid "Lines"
+msgstr "Lignes"
+
+#: inc/admin.php:417
+msgid "Routes"
+msgstr "Voies"
+
+#: inc/admin.php:418
+msgid "Last sent"
+msgstr "Dernier envoi"
+
+#: inc/admin.php:432
+msgid "Edit"
+msgstr "Modifier"
+
+#: inc/admin.php:526
+msgid "Send files of Quickdrawn"
+msgstr "Envoyer des fichiers de Quickdrawn"
+
+#: inc/admin.php:527
+msgid "The archive that Quickdrawn exports (.zip), with plan.json, plan.webp and routes.json, or, to change only the routes of a wall, its routes.json. The file is checked and shown first: nothing changes on the site before you save it."
+msgstr "L’archive qu’exporte Quickdrawn (.zip), avec plan.json, plan.webp et routes.json, ou, pour ne changer que les voies d’un mur, son routes.json. Le fichier est d’abord vérifié et montré : rien ne change sur le site avant que vous l’enregistriez."
+
+#: inc/admin.php:548
+msgid "File"
+msgstr "Fichier"
+
+#: inc/admin.php:549
+msgid "Check the file"
+msgstr "Vérifier le fichier"
+
+#: inc/admin.php:380
+msgid "The identifier of the wall is changed."
+msgstr "L’identifiant du mur est changé."
+
+#: inc/admin.php:384
+msgid "Nothing was saved: the wall changed since this check (saved by another person, or in another tab). Send the file again."
+msgstr "Rien n’a été enregistré : le mur a changé depuis cette vérification (enregistré par une autre personne, ou dans un autre onglet). Envoyez de nouveau le fichier."
