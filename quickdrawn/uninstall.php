@@ -18,6 +18,7 @@ $quickdrawn_like = array(
 );
 $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $quickdrawn_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no API deletes options by a part of their name
 delete_option( 'quickdrawn_walls' );
+delete_option( 'quickdrawn_version' );
 $quickdrawn_filesystem = quickdrawn_filesystem();
 if ( $quickdrawn_filesystem ) {
 	$quickdrawn_filesystem->delete( quickdrawn_folder()['dir'], true );

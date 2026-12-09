@@ -365,8 +365,10 @@ function quickdrawn_is_example( $text ) {
 }
 
 /**
- * Reads routes.json, written by hand, against the plan it goes with: returns the routes, as objects, and
- * their problems; the routes are null when there is an error.
+ * Reads routes.json, written by hand, against the plan it goes with: returns the routes, as objects, the
+ * same placed on the plan (placed: each route as an array, with the id of its pitch in the plan and its
+ * colours as quickdrawn_route_colours() gives them), and their problems; the routes and the placed
+ * routes are null when there is an error.
  */
 function quickdrawn_read_routes( $text, $plan ) {
 	$problems = array();
@@ -437,6 +439,7 @@ function quickdrawn_read_routes( $text, $plan ) {
 	$palette  = quickdrawn_palette( $routes );
 	$named    = array();
 	$by_pitch = array();
+	$placed   = array();
 	$unnamed  = array();
 	$examples = array();
 	foreach ( (array) $lines as $number => $line ) {
@@ -474,6 +477,10 @@ function quickdrawn_read_routes( $text, $plan ) {
 		if ( null !== $pitch && ! in_array( null, $codes, true ) ) {
 			$by_pitch[ $pitch ][ implode( '+', $codes ) ][] = $rank;
 		}
+		$placed[] = array(
+			'pitch'   => $pitch,
+			'colours' => $colours,
+		) + get_object_vars( $route );
 		foreach ( array_merge( array( $route->grade ?? null, $route->name ?? null, $route->setter ?? null ), $route->instructions ?? array() ) as $text ) {
 			$examples[] = $about + array( 'text' => $text );
 		}
@@ -506,8 +513,10 @@ function quickdrawn_read_routes( $text, $plan ) {
 		}
 	}
 
+	$is_wrong = quickdrawn_has_error( $problems );
 	return array(
-		'routes'   => quickdrawn_has_error( $problems ) ? null : $routes,
+		'routes'   => $is_wrong ? null : $routes,
+		'placed'   => $is_wrong ? null : $placed,
 		'problems' => $problems,
 	);
 }

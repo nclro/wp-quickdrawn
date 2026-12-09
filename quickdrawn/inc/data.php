@@ -164,8 +164,9 @@ function quickdrawn_delete_wall( $id ) {
 }
 
 /**
- * Tells that a wall changed: the pages that show it are to be made again. The cache of WP Fastest Cache is
- * emptied (nothing happens without it); another cache can do the same on the action quickdrawn_updated.
+ * Tells that a wall changed ('' for all of them): the pages that show it are to be made again. The cache
+ * of WP Fastest Cache is emptied (nothing happens without it); another cache can do the same on the
+ * action quickdrawn_updated.
  */
 function quickdrawn_changed( $id ) {
 	do_action( 'wpfc_clear_all_cache' );

@@ -45,17 +45,20 @@ git config --local core.hooksPath tools/git-hooks
 ## Essayer l'extension
 
 - **Un WordPress d'essai** : `sh tools/playground.sh` (il faut Node.js), puis <http://127.0.0.1:9400>,
-  déjà connecté en administrateur. Il est préparé par `blueprint.json` : en français, avec l'extension et
-  deux murs tirés de l'exemple. Rien n'y est gardé : chaque lancement repart d'un WordPress neuf. On
-  l'arrête par Ctrl+C. Les messages « Error downloading translations » du démarrage sont sans gravité :
-  ces traductions n'existent pas sur wordpress.org.
+  déjà connecté en administrateur. Il est préparé par `blueprint.json` : en français, avec l'extension,
+  deux murs tirés de l'exemple et la page « Topo », qui s'ouvre au démarrage. Elle montre le plan des deux
+  murs, une légende sous le premier, et un bloc dont le mur n'existe pas : un message pour ceux qui
+  peuvent modifier les murs (éditeurs et administrateurs), rien pour les visiteurs. Rien n'y est gardé :
+  chaque lancement repart d'un WordPress neuf. On l'arrête par Ctrl+C. Les messages « Error downloading
+  translations » du démarrage sont sans gravité : ces traductions n'existent pas sur wordpress.org.
 
   **L'extension ne peut pas y être supprimée** (Extensions > Supprimer) : son dossier est celui du dépôt,
   que WordPress effacerait. Une petite extension ajoutée par `blueprint.json` (`quickdrawn-keep.php`)
   arrête la suppression, après la désinstallation, qui efface les murs. La désactiver ne risque rien.
 - **Les contrôles** : `sh tools/check.sh` vérifie la syntaxe de chaque fichier PHP et lance les tests
-  (`tests/validate.php`), sous PHP 7.4 et sous la dernière version, par Docker, puis les essais des
-  crochets git. Docker doit être démarré.
+  (`tests/validate.php`), sous PHP 7.4 et sous la dernière version, par Docker. Il lance ensuite les tests
+  du dessin du plan (`tests/view.test.js`), par Node.js, puis les essais des crochets git. Docker doit être
+  démarré.
 - **L'essai du menu Quickdrawn** : `python3 tests/admin.py` remplit les formulaires du menu comme le ferait
   un navigateur. Il couvre l'envoi, l'aperçu, l'enregistrement, le nom et l'identifiant, la suppression d'un
   mur, un second compte qui enregistre le même mur, puis la désinstallation de l'extension. Il demande un
@@ -65,7 +68,8 @@ git config --local core.hooksPath tools/git-hooks
 - **Les traductions** : `sh tools/translations.sh`, par Docker, met à jour la liste des textes à traduire
   (`quickdrawn/languages/quickdrawn.pot`) et la traduction française
   (`quickdrawn/languages/quickdrawn-fr_FR.po`). On traduit les textes nouveaux du `.po`, puis on le relance :
-  il fabrique les fichiers que lit WordPress (`.mo` et `.l10n.php`).
+  il fabrique les fichiers que lit WordPress : `.mo` et `.l10n.php` pour le PHP, et un `.json` par script
+  (le dessin du plan, le bloc dans l'éditeur).
 - **Les données d'essai** sont dans `example/` : l'exemple publié de Quickdrawn (`output/`, un mur
   inventé), copié tel quel depuis son commit `40500b0` du 07/12/2026.
 

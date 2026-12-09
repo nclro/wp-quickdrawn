@@ -174,6 +174,22 @@ $problems = quickdrawn_read_routes(
 )['problems'];
 check( 'same colour on a pitch named with a space', array( 'same_colour' ) === codes( $problems ) && '1 bis' === $problems[0]['args']['pitch'], $problems );
 
+// The routes placed for the page: the pitch as the plan names it, the colours found in the palette.
+$placed = quickdrawn_read_routes(
+	changed(
+		'routes.json',
+		function ( $routes ) {
+			$routes->pitches[0]->pitch = 1;
+			$routes->pitches[0]->color = 'JAUNE';
+		}
+	),
+	$plan
+)['placed'];
+check(
+	'routes placed with the id of their pitch and their colours',
+	'1' === $placed[0]['pitch'] && array( array( 'name' => 'jaune', 'hex' => '#fbc02d' ) ) === $placed[0]['colours'] && '4c' === $placed[0]['grade'],
+	$placed[0]
+);
 // A wall without routes has none to count.
 check( 'no routes: 0 routes', 0 === quickdrawn_route_count( quickdrawn_json( null ) ) );
 

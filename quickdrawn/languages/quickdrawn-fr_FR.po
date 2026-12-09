@@ -399,6 +399,8 @@ msgid "No wall yet: send the archive of one, exported by Quickdrawn."
 msgstr "Aucun mur pour l’instant : envoyez l’archive d’un mur, exportée par Quickdrawn."
 
 #: inc/admin.php:415
+#: blocks/editor.js:41
+#: blocks/editor.js:43
 msgid "Wall"
 msgstr "Mur"
 
@@ -441,3 +443,128 @@ msgstr "L’identifiant du mur est changé."
 #: inc/admin.php:384
 msgid "Nothing was saved: the wall changed since this check (saved by another person, or in another tab). Send the file again."
 msgstr "Rien n’a été enregistré : le mur a changé depuis cette vérification (enregistré par une autre personne, ou dans un autre onglet). Envoyez de nouveau le fichier."
+
+#: blocks/plan/render.php:17
+msgid "Plan of a wall: this wall does not exist any more. Choose another in the settings of the block."
+msgstr "Plan d’un mur : ce mur n’existe plus. Choisissez-en un autre dans les réglages du bloc."
+
+#. translators: %s: the name of a wall.
+#: blocks/editor.js:17
+#, js-format
+msgid "The plan of the wall “%s” shows here on the site."
+msgstr "Le plan du mur « %s » s’affiche ici, sur le site."
+
+#: blocks/editor.js:19
+msgid "No wall yet: send one in the Quickdrawn menu."
+msgstr "Aucun mur pour l’instant : envoyez-en un dans le menu Quickdrawn."
+
+#. translators: %s: the identifier of a wall, such as big-wall.
+#: blocks/editor.js:22
+#, js-format
+msgid "The wall %s does not exist any more (deleted, or its identifier changed): choose another on the right. Visitors see nothing here."
+msgstr "Le mur %s n’existe plus (supprimé, ou son identifiant a changé) : choisissez-en un autre à droite. Les visiteurs ne voient rien ici."
+
+#: blocks/editor.js:24
+msgid "Choose a wall on the right."
+msgstr "Choisissez un mur à droite."
+
+#: blocks/editor.js:47
+msgid "Choose a wall"
+msgstr "Choisir un mur"
+
+#: blocks/editor.js:54
+msgid "Plan of a wall"
+msgstr "Plan d’un mur"
+
+#: blocks/view.js:226
+msgid "not yet graded"
+msgstr "pas encore cotée"
+
+#. translators: %s: the profiles of a route, from the bottom up, such as "vertical → overhang".
+#: blocks/view.js:321
+#, js-format
+msgid "Profile, from the bottom up: %s"
+msgstr "Profil, du bas vers le haut : %s"
+
+#. translators: %s: the number of a line of a wall, such as 12.
+#: blocks/view.js:353
+#, js-format
+msgid "Line %s"
+msgstr "Ligne %s"
+
+#. translators: %s: the number of a line of a wall, such as 12.
+#: blocks/view.js:359
+#, js-format
+msgid "Line %s: no routes"
+msgstr "Ligne %s : aucune voie"
+
+#. translators: 1: the number of a line of a wall, such as 12, 2: its routes, such as "5c yellow, 6a blue".
+#: blocks/view.js:363
+#, js-format
+msgid "Line %1$s: %2$s"
+msgstr "Ligne %1$s : %2$s"
+
+#. translators: %s: the name of a wall.
+#: blocks/view.js:380
+#, js-format
+msgid "Plan of the wall “%s”: choose a line to see its routes."
+msgstr "Plan du mur « %s » : choisissez une ligne pour voir ses voies."
+
+#: blocks/view.js:388
+msgid "Show the whole wall"
+msgstr "Voir tout le mur"
+
+#: blocks/view.js:475
+msgid "No routes on this line yet."
+msgstr "Pas encore de voie sur cette ligne."
+
+#: blocks/plan/block.json
+msgctxt "block title"
+msgid "Plan of a wall"
+msgstr "Plan d’un mur"
+
+#: blocks/plan/block.json
+msgctxt "block description"
+msgid "The plan of a wall sent in the Quickdrawn menu: a click on a line shows its routes."
+msgstr "Le plan d’un mur envoyé dans le menu Quickdrawn : un clic sur une ligne montre ses voies."
+
+#: blocks/plan/block.json
+msgctxt "block keyword"
+msgid "quickdrawn"
+msgstr "quickdrawn"
+
+#: blocks/plan/block.json
+msgctxt "block keyword"
+msgid "topo"
+msgstr "topo"
+
+#: blocks/plan/block.json
+msgctxt "block keyword"
+msgid "climbing"
+msgstr "escalade"
+
+#: blocks/plan/block.json
+msgctxt "block keyword"
+msgid "routes"
+msgstr "voies"
+
+#: blocks/plan/block.json
+msgctxt "block keyword"
+msgid "wall"
+msgstr "mur"
+
+#. translators: 1: the name of a pitch, such as 5.2, 2: its grade, such as 6a.
+#: blocks/view.js:347
+#, js-format
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#. translators: %s: the name of a route.
+#: blocks/view.js:432
+#, js-format
+msgid "“%s”"
+msgstr "« %s »"
+
+#: blocks/plan/render.php:16
+msgid "Plan of a wall: choose a wall in the settings of the block."
+msgstr "Plan d’un mur : choisissez un mur dans les réglages du bloc."

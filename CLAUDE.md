@@ -14,7 +14,8 @@ git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
   `docs/a-faire.md`.
 - L'étape 0, la mise en place (configuration git, documents), est terminée et dans `main` depuis le
   09/12/2026.
-- L'étape 1, les données et l'administration, est en cours sur la branche `donnees-admin`.
+- L'étape 1, les données et l'administration, est terminée et dans `main` depuis le 09/12/2026.
+- L'étape 2, le bloc du plan, est en cours sur la branche `bloc-plan`.
 - La version de l'extension part de **0.1.0**. Elle passera en 1.0.0 quand l'extension sera mise en service
   sur le site du club, à la place de l'extension actuelle.
 

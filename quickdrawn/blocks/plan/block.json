@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quickdrawn/plan",
+	"title": "Plan of a wall",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "The plan of a wall sent in the Quickdrawn menu: a click on a line shows its routes.",
+	"keywords": [ "quickdrawn", "topo", "climbing", "routes", "wall" ],
+	"textdomain": "quickdrawn",
+	"attributes": {
+		"wall": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "quickdrawn-editor",
+	"viewScript": "quickdrawn-view",
+	"viewStyle": "quickdrawn-view",
+	"render": "file:./render.php"
+}

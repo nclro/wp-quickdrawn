@@ -26,6 +26,7 @@ define( 'QUICKDRAWN_CAPABILITY', 'edit_pages' );
 
 require_once __DIR__ . '/inc/validate.php';
 require_once __DIR__ . '/inc/data.php';
+require_once __DIR__ . '/inc/blocks.php';
 if ( is_admin() ) {
 	require_once __DIR__ . '/inc/admin.php';
 }

@@ -15,34 +15,11 @@ Le plan a été validé le 09/12/2026. Chaque étape suit le même déroulé :
 
 Rien n'entre dans `main` sans son accord.
 
-### Étape 1 : les données et l'administration (en cours, branche `donnees-admin`)
-
-- **Le fichier principal `quickdrawn/quickdrawn.php`** : version 0.1.0, avec l'en-tête Update URI.
-- **La lecture et la vérification de l'archive de Quickdrawn** : `format` et `version` de chaque fichier
-  JSON, cohérence du plan, image WebP, règles du fichier des voies. Chaque problème est classé en erreur
-  ou en alerte.
-- **Plusieurs murs par site.** Chaque mur a un nom et un identifiant court (`grand-mur`), proposé d'après
-  le nom. Les deux se changent sur la page du mur ; un changement d'identifiant est signalé comme risqué,
-  car les blocs, les codes courts et les adresses qui utilisent l'ancien ne trouvent plus le mur.
-- **Le menu « Quickdrawn »** :
-  - la liste des murs, en tableau, rangée par nom ;
-  - « Envoyer des fichiers de Quickdrawn » : l'archive, pour un nouveau mur ou pour remplacer un mur, ou
-    seulement le `routes.json` d'un mur ;
-  - une page par mur : « Télécharger les voies » (le `routes.json` d'origine), son plan, son nom et son
-    identifiant à changer, l'envoi de fichiers pour ce mur et la suppression.
-
-  L'envoi se fait en trois temps : vérification, aperçu, enregistrement.
-- **La désinstallation.**
-- **Le WordPress d'essai** : Playground CLI avec `blueprint.json`.
-- **Les tests PHP**, lancés par Docker sous PHP 7.4 et sous la dernière version.
-- **Les traductions**, par WP-CLI dans Docker.
-- **L'exemple** : `example/`, copié de l'export publié de Quickdrawn.
-
-### Étape 2 : le bloc du plan
+### Étape 2 : le bloc du plan (en cours, branche `bloc-plan`)
 
 - **Le bloc `quickdrawn/plan`**, avec son réglage « Mur ». Un bloc dont le mur n'existe plus (supprimé,
   ou identifiant changé) le dit dans l'éditeur, et n'affiche rien aux visiteurs.
-- **Les données d'un mur posées dans la page**, en JSON, avec les crochets des textes échappés.
+- **Les données d'un mur posées une fois en fin de page**, en JSON.
 - **Le dessin** :
   - les voies côte à côte, longueur par longueur (repris de Quickdrawn) ;
   - les disques entourés des couleurs des voies, les moulinettes, les voies bicolores ;
@@ -58,13 +35,18 @@ Rien n'entre dans `main` sans son accord.
 - **Le tableau** : une rangée par voie, une seule pour une grande voie.
 - **Les codes courts** `[quickdrawn lines]` et `[quickdrawn routes]`, avec `wall="…"` quand le site a
   plusieurs murs. La page de chaque mur, dans le menu Quickdrawn, les donne, prêts à copier.
+- **Le même compte des voies partout.** Aujourd'hui, le PHP compte les couleurs telles qu'elles sont
+  écrites, et le plan les compte par leur code : « noir » sur une longueur et « #000000 » sur la suivante
+  font 2 voies dans le menu Quickdrawn et 1 sur le plan. Les voies placées que reçoit la page ont leurs
+  codes : compter avec eux dans le PHP, et vérifier par un test que le PHP et le JS trouvent le même nombre.
 - **Une page d'essai** dans le WordPress d'essai : un titre, une phrase avec les codes courts, le plan, une
   légende, les filtres, puis le tableau.
 
 ### Étape 4 : l'aperçu statique et les variables CSS
 
 - **L'aperçu statique** (`preview/`) : ce que voient les visiteurs, avec le mur d'exemple, sans
-  WordPress.
+  WordPress. Ses données sont préparées par le PHP de l'extension (`quickdrawn_page_data`), qui place les
+  voies sur leurs longueurs : par Docker en local, la CI ayant PHP.
 - **La page des variables CSS** : chaque variable, avec des repères sur le rendu.
 - **`docs/variables-css.md`** : comment régler les couleurs dans un thème.
 
@@ -80,7 +62,9 @@ Rien n'entre dans `main` sans son accord.
 - **Sur `main`** : publication de l'aperçu sur GitHub Pages.
 - **Pour une étiquette `vX.Y.Z`** : une release avec `quickdrawn.zip` et le journal de la version.
 - **`tools/version.sh`**, pour changer le numéro de version.
-- **Les mises à jour automatiques** des sites depuis les releases GitHub.
+- **Les mises à jour automatiques** des sites depuis les releases GitHub. Après une mise à jour, vider le
+  cache des pages tout de suite (crochet `upgrader_process_complete`) : aujourd'hui, il ne l'est qu'à la
+  première visite de l'administration, et les pages gardent jusque-là l'ancienne version des scripts.
 - **`README.md`**, avec un lien vers l'aperçu, et **`readme.txt`**.
 - **`docs/contribuer.md`** : comment faire une release.
 

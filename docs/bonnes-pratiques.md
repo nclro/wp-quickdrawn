@@ -89,8 +89,11 @@ de WordPress, il ne fait rien.
 - **Chargés seulement là où il faut** : un bloc déclare ses fichiers dans son `block.json`, et WordPress
   ne les charge que sur les pages où le bloc est placé.
 - **Aucun fichier pris sur un autre site** (CDN) : tout est dans l'extension.
-- **Les données sont posées dans la page en JSON**, et c'est le JS qui dessine. Les crochets `[` et `]` des
-  textes sont échappés, sinon WordPress prendrait un nom de voie entre crochets pour un code court.
+- **Les données sont posées dans la page en JSON**, et c'est le JS qui dessine. Elles sont écrites en fin
+  de page, hors du contenu : WordPress n'y cherche pas de codes courts, et un nom de voie entre crochets
+  reste tel quel. Les `<` et `>` des textes y sont échappés, pour qu'aucun ne ferme la balise `script`.
+  Les voies y sont déjà placées sur leurs longueurs, avec leurs couleurs, par le même code PHP qui vérifie
+  le fichier : le JS ne compare aucun nom, et une voie acceptée à l'envoi est toujours dessinée.
 
 ## Les blocs
 
