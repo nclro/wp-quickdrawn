@@ -2,20 +2,6 @@
 
 Les travaux prévus, et pas encore faits. Ce qui est fait sort de la liste.
 
-## Avant de rendre le dépôt public
-
-- **Juste avant le premier envoi sur GitHub**, vérifier tout l'historique, pas seulement les fichiers du
-  moment :
-  - le contenu de chaque commit ;
-  - les messages ;
-  - les noms et adresses des auteurs ;
-  - les noms des branches ;
-  - chaque image et chaque archive.
-
-  Un fichier envoyé une fois reste visible dans l'historique du dépôt public.
-- **Création du dépôt sur GitHub**, avec une description et des sujets (WordPress, escalade), puis le
-  premier envoi. Activer ensuite GitHub Pages, servi par la CI.
-
 ## Plus tard
 
 - **La mise en service sur le site du club**, à la place de l'extension actuelle, en version 1.0.0 :

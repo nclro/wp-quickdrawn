@@ -152,9 +152,10 @@ git config --local core.hooksPath tools/git-hooks
   Code) ; chacun exclut les autres chez soi, dans `.git/info/exclude`.
 - **Les consignes de Claude Code** : celles qui valent pour tous vont dans `CLAUDE.md`, publié ; celles
   d'un poste ou d'une personne dans `CLAUDE.local.md`, ignoré par git.
-- **Avant le premier envoi sur GitHub**, il faut vérifier tout l'historique, pas seulement les fichiers du
-  moment : le contenu de chaque commit, les messages, les noms et adresses des auteurs, les noms des
-  branches. Un fichier envoyé une fois reste visible dans l'historique d'un dépôt public.
+- **Un fichier envoyé une fois reste visible** dans l'historique du dépôt public. Tout l'historique a été
+  vérifié avant le premier envoi sur GitHub, le 09/12/2026 : le contenu de chaque commit, les messages,
+  les noms et adresses des auteurs, les noms des branches, chaque image. Depuis, le crochet `pre-push`
+  contrôle chaque commit envoyé.
 
 ## Git
 

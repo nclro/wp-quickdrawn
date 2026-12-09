@@ -4,8 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **wp-quickdrawn** est le dépôt de l'extension WordPress **quickdrawn**. Elle affiche sur un site le topo d'un
 ou de plusieurs murs d'escalade : le plan cliquable, les filtres et le tableau des voies, à partir de
-l'archive exportée par Quickdrawn. Le projet a été créé le 08/12/2026, et **le dépôt sera public sur
-GitHub**, comme Quickdrawn. Ce fichier est donc publié : les consignes locales et privées (dossiers hors
+l'archive exportée par Quickdrawn. Le projet a été créé le 08/12/2026, et **le dépôt est public sur
+GitHub** depuis le 09/12/2026 (`nclro/wp-quickdrawn`), comme Quickdrawn. Ce fichier est donc publié : les consignes locales et privées (dossiers hors
 git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
 
 ## Où en est le projet
