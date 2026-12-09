@@ -15,20 +15,6 @@ Le plan a été validé le 09/12/2026. Chaque étape suit le même déroulé :
 
 Rien n'entre dans `main` sans son accord.
 
-### Étape 3 : les filtres, le tableau et les codes courts (en cours, branche `filtres-tableau`)
-
-- **Les blocs `quickdrawn/filters` et `quickdrawn/table`.** Ils marchent avec le plan du même mur,
-  n'importe où dans la page, ou seuls.
-- **Le tableau** : une rangée par voie, une seule pour une grande voie.
-- **Les codes courts** `[quickdrawn lines]` et `[quickdrawn routes]`, avec `wall="…"` quand le site a
-  plusieurs murs. La page de chaque mur, dans le menu Quickdrawn, les donne, prêts à copier.
-- **Le même compte des voies partout.** Aujourd'hui, le PHP compte les couleurs telles qu'elles sont
-  écrites, et le plan les compte par leur code : « noir » sur une longueur et « #000000 » sur la suivante
-  font 2 voies dans le menu Quickdrawn et 1 sur le plan. Les voies placées que reçoit la page ont leurs
-  codes : compter avec eux dans le PHP, et vérifier par un test que le PHP et le JS trouvent le même nombre.
-- **Une page d'essai** dans le WordPress d'essai : un titre, une phrase avec les codes courts, le plan, une
-  légende, les filtres, puis le tableau.
-
 ### Étape 4 : l'aperçu statique et les variables CSS
 
 - **L'aperçu statique** (`preview/`) : ce que voient les visiteurs, avec le mur d'exemple, sans
