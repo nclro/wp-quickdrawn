@@ -1,0 +1,14 @@
+# Folders whose name starts with "_", at any depth: local work, never in git
+# (private data, copied code, test files, the built preview)
+_*/
+# Editor backups
+*~
+# Node.js dependencies
+node_modules/
+# IntelliJ IDEA settings
+/.idea/
+# Private, local instructions for Claude Code
+CLAUDE.local.md
+# Archives: the check for forbidden words cannot look inside them
+*.zip
+*.quickdrawn

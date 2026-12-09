@@ -1,0 +1,139 @@
+# Contribuer
+
+Ce qu'il faut savoir pour reprendre l'extension ou y travailler : comment s'installer, comment écrire le
+code et la documentation, et ce qui ne doit jamais être publié. Ces règles valent pour tout le monde, qu'on
+écrive le code soi-même ou avec un assistant de code.
+
+## Avant de commencer
+
+Lire, dans cet ordre :
+
+- `docs/a-faire.md` : où en est le développement, et ce qui reste à faire ;
+- `docs/bonnes-pratiques.md` : les règles de WordPress pour une extension, et comment elles s'appliquent
+  ici ;
+- les deux formats de QuickDrawn, que l'extension lit, et qui font foi :
+  - [`format-plan.md`](https://github.com/nclro/quickdrawn/blob/main/docs/format-plan.md) : le plan et ses
+    lignes ;
+  - [`format-voies.md`](https://github.com/nclro/quickdrawn/blob/main/docs/format-voies.md) : les voies.
+
+## S'installer
+
+Après avoir cloné le dépôt, trois réglages, faits une fois, dans le dépôt seulement (sans `--global`) :
+
+```sh
+git config --local user.name "<votre identifiant GitHub>"
+git config --local user.email "<votre identifiant>@users.noreply.github.com"
+git config --local core.hooksPath tools/git-hooks
+```
+
+- **Le nom et l'adresse** sont publiés dans l'historique. Le nom est votre identifiant GitHub, pas votre
+  vrai nom ; l'adresse est celle que GitHub fournit pour ne pas publier la vôtre. Elle figure dans les
+  réglages du compte GitHub, rubrique « Emails ».
+- **Le dernier réglage active les contrôles de `tools/git-hooks/`** :
+  - `pre-commit`, avant chaque commit, vérifie les adresses de l'auteur et du committer, puis cherche les
+    mots à ne jamais publier dans le contenu et dans le nom des fichiers (voir plus bas) ;
+  - `commit-msg` vérifie la forme du message, et qu'il ne contient aucun de ces mots ;
+  - `pre-push`, avant chaque envoi sur GitHub, refait tout cela pour chaque commit envoyé, et vérifie le
+    nom des branches et des étiquettes. Il rattrape ce qui est entré dans l'historique sans passer par
+    les deux autres : cherry-pick, rebase, fusion, `--no-verify`.
+
+  Un commit ou un envoi qui ne passe pas est refusé, avec la raison.
+- **Les crochets s'essaient** avec `sh tests/git-hooks.sh`, à relancer après toute modification de
+  `tools/git-hooks/`. Le script crée des dépôts jetables, avec des mots interdits inventés, et vérifie
+  que chaque cas est accepté ou refusé pour la bonne raison.
+
+Les autres outils d'essai (WordPress local, tests, traductions) seront décrits ici quand ils existeront (voir
+`docs/a-faire.md`).
+
+## Écrire le code
+
+- **Clair** : des noms complets qui disent ce qu'ils désignent (`wallId`, `routesOfLine`, jamais `w`, `tmp`,
+  `data2`) ; une fonction fait une chose.
+- **Concis** : pas de code mort, pas de couche ni d'option « au cas où », pas de commentaire qui répète le
+  code ; un commentaire dit *pourquoi*, pas *quoi*.
+- **Réutilisable** : aucune salle en dur (nombre de lignes, couleurs, image…). Les données restent séparées
+  du code, et un site peut avoir plusieurs murs.
+- **Sur téléphone** : ce que voient les visiteurs doit être lisible et utilisable sur un écran de 390 px de
+  large. Le vérifier à chaque changement visible.
+- **Les règles de WordPress** : préfixe, sécurité, données, traductions… Elles sont détaillées dans
+  `docs/bonnes-pratiques.md`.
+
+## Les langues
+
+- **Le code est en anglais** : les identifiants, les commentaires, les noms des fichiers et des dossiers de
+  code, et les messages des scripts.
+- **Les textes affichés par l'extension** sont écrits en anglais, et leur traduction française est
+  fournie dans l'extension. WordPress choisit la langue du site.
+- **La documentation est en français** : le nom et le texte des fichiers `.md`, `README.md` et
+  `readme.txt`. Elle est rédigée pour une personne non développeuse qui maintient un site. Tous les fichiers
+  `.md` vont dans `docs/`, avec un nom en minuscules, sauf `README.md` et `CLAUDE.md`, à la racine.
+- **Les messages de commit sont en français.**
+- Pas d'écriture inclusive : « ouvreur », jamais « ouvreur·se ».
+
+## Ce qui ne se publie jamais
+
+- **Tout dossier hors git a un nom qui commence par `_`** (règle `_*/` du `.gitignore`). Seuls les dossiers
+  dont un outil impose le nom (`.idea/`…) y échappent.
+- **Aucune information sur un club ni sur sa salle** dans un fichier suivi par git :
+  - ni son nom, ni celui de la salle, ni celui du constructeur du plan ;
+  - ni l'adresse de son site ;
+  - ni de vrais noms de voies ou d'ouvreurs ;
+  - ni le plan de la salle.
+
+  On écrit « le club », « le site du club », et des noms inventés dans les exemples (« Grand mur »). Les
+  données d'essai viennent de l'exemple publié de QuickDrawn, ou sont inventées.
+- **Les mots à ne jamais publier** sont listés, un par ligne, dans `_exemples/mots-interdits.txt`, une
+  liste elle-même hors git. Avant chaque commit, ces commandes ne doivent rien trouver :
+
+  ```sh
+  git grep -i -E --cached -f _exemples/mots-interdits.txt
+  git grep -i -E --untracked -f _exemples/mots-interdits.txt
+  git ls-files --cached --others --exclude-standard | grep -i -E -f _exemples/mots-interdits.txt
+  ```
+
+  Les deux premières cherchent dans le contenu des fichiers : ceux qui sont prêts à être commités, puis
+  tous les autres, fichiers binaires compris (le texte caché dans une image ou un PDF). La troisième
+  cherche dans leurs noms. Les crochets les lancent tout seuls. Sans la liste, ils le signalent et
+  laissent passer. Une liste qui fausserait la recherche bloque tout : une liste vide, une ligne qui
+  trouve n'importe quel texte (une ligne vide, `.*`, `mot|`), une expression mal écrite, ou des fins de
+  ligne Windows.
+- **Ce que ces commandes ne voient pas** se vérifie à la main :
+  - ce que montrent les images : on regarde chacune ;
+  - le contenu des archives : `*.zip` et `*.quickdrawn` sont exclus par le `.gitignore`.
+- **Les fichiers propres à un poste ou à un outil personnel** restent hors de git. Le `.gitignore` publié
+  exclut les plus courants (réglages d'IntelliJ IDEA, sauvegardes d'éditeur, consignes privées de Claude
+  Code) ; chacun exclut les autres chez soi, dans `.git/info/exclude`.
+- **Les consignes de Claude Code** : celles qui valent pour tous vont dans `CLAUDE.md`, publié ; celles
+  d'un poste ou d'une personne dans `CLAUDE.local.md`, ignoré par git.
+- **Avant le premier envoi sur GitHub**, il faut vérifier tout l'historique, pas seulement les fichiers du
+  moment : le contenu de chaque commit, les messages, les noms et adresses des auteurs, les noms des
+  branches. Un fichier envoyé une fois reste visible dans l'historique d'un dépôt public.
+
+## Git
+
+- **Une branche par développement.** La personne qui tient le projet regarde le résultat, puis une revue
+  du code est proposée, avant le commit. Rien n'entre dans `main` sans son accord.
+- **Les messages de commit** sont en français, sous la forme « [nature] Partie : ce qui change », par
+  exemple « [affichage] Tableau des voies : tri par cotation sur téléphone ». Ils ne nomment pas l'outil
+  qui a aidé à écrire le code : pas de ligne « Co-Authored-By » ou « Generated with ».
+- **La nature** dit ce que le commit modifie. Quand il y en a plusieurs, elles sont reliées par `+`, dans
+  l'ordre de cette liste (par exemple `[données+admin]`) :
+  - `données` : la lecture et la vérification de l'archive de QuickDrawn, l'enregistrement des murs, les
+    mises à jour, la désinstallation et le fichier principal (`quickdrawn/quickdrawn.php`,
+    `quickdrawn/uninstall.php`, `quickdrawn/inc/validate.php`, `quickdrawn/inc/data.php`,
+    `quickdrawn/inc/updates.php`) ;
+  - `admin` : le menu « Topo » de l'administration WordPress : envoi des archives et des voies,
+    téléchargement des voies, liste des murs (`quickdrawn/inc/admin.php`) ;
+  - `affichage` : ce que voient les visiteurs, et les blocs dans l'éditeur : les trois blocs (plan,
+    filtres, tableau), leur JS et leur CSS, les codes courts (`quickdrawn/blocks/`,
+    `quickdrawn/inc/shortcodes.php`) ;
+  - `doc` : `docs/`, `CLAUDE.md`, `README.md`, `readme.txt`, la licence, l'exemple `example/` et l'aperçu
+    `preview/` ;
+  - `tests` : `tests/` ;
+  - `outils` : `tools/` (dont les crochets git), la CI (`.github/`), le `.gitignore` et le WordPress d'essai
+    (`blueprint.json`).
+
+  Les tests, la documentation et les traductions qui accompagnent un changement du code vont dans le même
+  commit, sans s'ajouter à la nature.
+- **L'identité git** (`user.name`, `user.email`) se règle dans le dépôt, sans `--global`, avec l'adresse
+  noreply de GitHub.

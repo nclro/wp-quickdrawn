@@ -1,0 +1,12 @@
+#!/bin/sh
+# Checks a commit message against docs/contribuer.md (check_message in common.sh).
+# Enabled once per clone with: git config --local core.hooksPath tools/git-hooks
+
+. "$(dirname "$0")/common.sh"
+
+# The message as git will record it: cut at the scissors line of "git commit -v", then cleaned by
+# git itself. Git strips the comment lines only when it opened an editor; it tells hooks it did not
+# (git commit -m) with GIT_EDITOR=:.
+strip=
+[ "$GIT_EDITOR" = : ] || strip=--strip-comments
+check_message "$(sed '/^# -* >8 -*$/,$d' "$1" | git stripspace $strip)"

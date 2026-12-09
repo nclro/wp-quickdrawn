@@ -1,0 +1,31 @@
+#!/bin/sh
+# Refuses a commit that could publish what must stay private (docs/contribuer.md,
+# "Ce qui ne se publie jamais"): an author or committer address that is not GitHub's noreply one,
+# or a forbidden word in the content or the name of a file. Git runs it from the top of the
+# working tree.
+# Enabled once per clone with: git config --local core.hooksPath tools/git-hooks
+
+. "$(dirname "$0")/common.sh"
+failed=0
+
+# The identities the commit will record, which "--author", "--amend" and the GIT_* variables
+# change, unlike the configuration.
+for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  email=$(git var "$ident" | sed -n 's/.*<\(.*\)>.*/\1/p')
+  if ! is_noreply "$email"; then
+    echo "$HOOK: $ident is not a GitHub noreply address: $email" >&2
+    failed=1
+  fi
+done
+
+if [ -f "$FORBIDDEN" ]; then
+  # Binary files too: a word can hide in the metadata of an image or a PDF.
+  git grep -n -i -E --cached -f "$FORBIDDEN" >&2
+  found_nothing $? "the files to commit" || failed=1
+  git grep -n -i -E --untracked -f "$FORBIDDEN" >&2
+  found_nothing $? "the working files" || failed=1
+  git -c core.quotePath=false ls-files --cached --others --exclude-standard | grep -i -E -f "$FORBIDDEN" >&2
+  found_nothing $? "file names" || failed=1
+fi
+
+exit $failed
