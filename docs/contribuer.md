@@ -8,7 +8,7 @@ code et la documentation, et ce qui ne doit jamais être publié. Ces règles va
 
 Lire, dans cet ordre :
 
-- `docs/a-faire.md` : où en est le développement, et ce qui reste à faire ;
+- `docs/a-faire.md` : ce qui reste à faire ;
 - `docs/bonnes-pratiques.md` : les règles de WordPress pour une extension, et comment elles s'appliquent
   ici ;
 - les deux formats de Quickdrawn, que l'extension lit, et qui font foi :
@@ -107,9 +107,11 @@ git config --local core.hooksPath tools/git-hooks
   code, et les messages des scripts.
 - **Les textes affichés par l'extension** sont écrits en anglais, et leur traduction française est
   fournie dans l'extension. WordPress choisit la langue du site.
-- **La documentation est en français** : le nom et le texte des fichiers `.md` et de `README.md`. Elle est
-  rédigée pour une personne non développeuse qui maintient un site. Tous les fichiers `.md` vont dans
-  `docs/`, avec un nom en minuscules, sauf `README.md` et `CLAUDE.md`, à la racine.
+- **La documentation est en français** : le nom et le texte des fichiers `.md`, dont `README.fr.md`. Elle
+  est rédigée pour une personne non développeuse qui maintient un site. Tous les fichiers `.md` vont dans
+  `docs/`, avec un nom en minuscules, sauf `README.md`, `README.fr.md` et `CLAUDE.md`, à la racine.
+- **Sauf `README.md`, la traduction anglaise de `README.fr.md`** : c'est lui que GitHub montre sur la page
+  du dépôt. Les deux sont courts, disent la même chose et se modifient ensemble, comme dans Quickdrawn.
 - **Sauf `quickdrawn/readme.txt`, en anglais** : wordpress.org l'exige, et Plugin Check le vérifie. Son
   journal des versions, repris dans les releases, l'est aussi.
 - **Les messages de commit sont en français.**
@@ -172,7 +174,7 @@ git config --local core.hooksPath tools/git-hooks
   - `affichage` : ce que voient les visiteurs, et les blocs dans l'éditeur : les trois blocs (plan,
     filtres, tableau), leur JS et leur CSS, les codes courts (`quickdrawn/blocks/`,
     `quickdrawn/inc/shortcodes.php`) ;
-  - `doc` : `docs/`, `CLAUDE.md`, `README.md`, `readme.txt`, la licence, l'exemple `example/` et l'aperçu
+  - `doc` : `docs/`, `CLAUDE.md`, `README.md`, `README.fr.md`, `readme.txt`, la licence, l'exemple `example/` et l'aperçu
     `preview/` ;
   - `tests` : `tests/` ;
   - `outils` : `tools/` (dont les crochets git), la CI (`.github/`), le `.gitignore` et le WordPress d'essai

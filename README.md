@@ -1,48 +1,49 @@
-# Quickdrawn pour WordPress
+# Quickdrawn for WordPress
 
-Une extension WordPress qui affiche sur un site le topo d'un ou de plusieurs murs d'escalade : le plan
-cliquable, les filtres et le tableau des voies. Elle lit l'archive exportée par
-[Quickdrawn](https://nclro.github.io/quickdrawn/) ([son dépôt](https://github.com/nclro/quickdrawn)), qui
-repère les dégaines et les relais sur l'image d'un mur.
+**English** | [Français](README.fr.md)
 
-**[Voir l'aperçu](https://nclro.github.io/wp-quickdrawn/)** : le topo d'un mur d'exemple, tel qu'une page du
-site le montre, et [ce que colore chaque variable CSS](https://nclro.github.io/wp-quickdrawn/variables.html).
+A WordPress plugin that shows on a site the topo of one or more climbing walls: the plan to click, the
+filters and the table of the routes. It reads the archive exported by
+[Quickdrawn](https://nclro.github.io/quickdrawn/) ([its repository](https://github.com/nclro/quickdrawn)),
+which finds the quickdraws and the anchors on the picture of a wall.
 
-## Ce qu'elle fait
+**[See the preview](https://nclro.github.io/wp-quickdrawn/)**: the topo of an example wall, as a page of
+the site shows it, and [what each CSS variable colours](https://nclro.github.io/wp-quickdrawn/variables.html).
 
-- **Trois blocs**, à placer où l'on veut dans une page :
-  - **Plan d'un mur** : l'image du mur, avec ses lignes et leurs voies. Une ligne se choisit d'un clic, ou
-    par l'adresse de la page (`#ligne-12`), ce qui permet de la donner en lien ou en QR code ;
-  - **Filtres des voies** : une recherche, la ligne, une réglette des cotations et le profil des voies ;
-  - **Tableau des voies** : une rangée par voie, triable, en cartes sur téléphone.
-- **Deux codes courts**, pour les nombres du mur dans un texte : `[quickdrawn lines]` et
+## What it does
+
+- **Three blocks**, to place anywhere in a page:
+  - **Plan of a wall**: the picture of the wall, with its lines and their routes. A line is chosen with a
+    click, or by the address of the page (`#ligne-12`), so that it can be given as a link or a QR code;
+  - **Route filters**: a search, the line, a slider for the grades, and the profile of the routes;
+  - **Route table**: a row per route, sortable, as cards on a phone.
+- **Two shortcodes**, for the numbers of the wall in a text: `[quickdrawn lines]` and
   `[quickdrawn routes]`.
-- **Plusieurs murs** par site, chacun avec ses blocs.
-- **Le menu Quickdrawn** de l'administration : on y envoie l'archive de Quickdrawn, ou `routes.json` seul
-  quand seules les voies changent. Tout est vérifié et montré avant d'être enregistré.
-- **En anglais et en français**, selon la langue du site, et lisible sur téléphone.
+- **Several walls** per site, each with its blocks.
+- **The Quickdrawn menu** of the administration: the archive of Quickdrawn is sent there, or `routes.json`
+  alone when only the routes change. Everything is checked and shown before it is saved.
+- **In English and in French**, in the language of the site, and readable on a phone.
 
-## Installer
+## Install
 
-1. Télécharger `quickdrawn.zip` depuis [la dernière version](https://github.com/nclro/wp-quickdrawn/releases/latest).
-2. Dans WordPress : Extensions > Ajouter une extension > Téléverser une extension, choisir le fichier, puis
-   activer l'extension.
-3. Dans le menu Quickdrawn, envoyer l'archive exportée par Quickdrawn.
-4. Dans une page, ajouter les blocs du mur.
+1. Download `quickdrawn.zip` from [the last version](https://github.com/nclro/wp-quickdrawn/releases/latest).
+2. In WordPress: Plugins > Add New Plugin > Upload Plugin, choose the file, then activate the plugin.
+3. In the Quickdrawn menu, send the archive exported by Quickdrawn.
+4. In a page, add the blocks of the wall.
 
-Il faut WordPress 6.8 et PHP 7.4, au moins. Les versions suivantes sont proposées par WordPress, comme
-celles des autres extensions : quand WordPress cherche les mises à jour, le site demande à GitHub le numéro
-de la dernière version.
+It needs WordPress 6.8 and PHP 7.4, at least. The next versions are offered by WordPress, as those of the
+other plugins: when WordPress looks for updates, the site asks GitHub for the number of the last version.
 
 ## Documentation
 
-- `docs/variables-css.md` : donner aux blocs les couleurs du thème du site ;
-- `docs/contribuer.md` : travailler sur l'extension (essais, contrôles, écriture du code, versions, ce qui
-  ne se publie jamais) ;
-- `docs/bonnes-pratiques.md` : les règles de WordPress pour une extension, et comment elles s'appliquent
-  ici ;
-- `docs/a-faire.md` : ce qui reste à faire.
+In French:
 
-## Licence
+- `docs/variables-css.md`: giving the blocks the colours of the theme of the site;
+- `docs/contribuer.md`: working on the plugin (trials, checks, writing the code, versions, what is never
+  published);
+- `docs/bonnes-pratiques.md`: the rules of WordPress for a plugin, and how they apply here;
+- `docs/a-faire.md`: what is left to do.
 
-GNU GPL, version 3 ou toute version ultérieure : le texte de la version 3 est dans `LICENSE`.
+## License
+
+GNU GPL, version 3 or any later version: the text of version 3 is in `LICENSE`.
