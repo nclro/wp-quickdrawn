@@ -15,14 +15,6 @@ Le plan a été validé le 09/12/2026. Chaque étape suit le même déroulé :
 
 Rien n'entre dans `main` sans son accord.
 
-### Étape 4 : l'aperçu statique et les variables CSS (en cours, branche `apercu`)
-
-- **L'aperçu statique** (`preview/`) : ce que voient les visiteurs, avec le mur d'exemple, sans
-  WordPress. Ses données sont préparées par le PHP de l'extension (`quickdrawn_page_routes`), qui place les
-  voies sur leurs longueurs : par Docker en local, la CI ayant PHP.
-- **La page des variables CSS** : chaque variable, avec des repères sur le rendu.
-- **`docs/variables-css.md`** : comment régler les couleurs dans un thème.
-
 ### Étape 5 : la CI, GitHub Pages et les releases
 
 - **À chaque envoi** :
