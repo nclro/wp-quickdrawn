@@ -98,8 +98,13 @@ de WordPress, il ne fait rien.
 ## Les blocs
 
 - **Un fichier `block.json` par bloc** (`apiVersion` 3) : nom, titre, réglages, scripts et styles.
-- **Un rendu fait par le PHP à chaque affichage** (`render`), sans HTML enregistré dans la page : une
-  nouvelle version de l'extension change l'affichage de toutes les pages d'un coup.
+- **Un rendu fait par le PHP à chaque affichage** (`render_callback`), sans HTML enregistré dans la
+  page : une nouvelle version de l'extension change l'affichage de toutes les pages d'un coup.
+- **Les blocs d'un même mur fonctionnent ensemble**, où qu'ils soient dans la page, et deux murs restent
+  indépendants. Le plan, les filtres et le tableau ne sont que des places dans la page
+  (`data-quickdrawn-wall`, `data-quickdrawn-part`) : le JS les relie par leur mur.
+- **Les codes courts renvoient un texte échappé** (`esc_html`), et rien aux visiteurs quand ils sont mal
+  écrits.
 
 ## Les traductions
 

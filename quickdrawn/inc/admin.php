@@ -422,6 +422,7 @@ function quickdrawn_wall_table( $walls ) {
 		<?php
 		foreach ( $walls as $id => $wall ) :
 			$data = quickdrawn_wall_data( $id );
+			$plan = quickdrawn_json( $data['plan'] );
 			$page = quickdrawn_url( array( 'wall' => $id ) );
 			?>
 			<tr>
@@ -435,8 +436,8 @@ function quickdrawn_wall_table( $walls ) {
 						<?php endif; ?>
 					</div>
 				</td>
-				<td><?php echo esc_html( count( quickdrawn_json( $data['plan'] )->lines ) ); ?></td>
-				<td><?php echo esc_html( quickdrawn_route_count( quickdrawn_json( $data['routes'] ) ) ); ?></td>
+				<td><?php echo esc_html( count( $plan->lines ) ); ?></td>
+				<td><?php echo esc_html( quickdrawn_route_count( $data['routes'], $plan ) ); ?></td>
 				<td><?php echo esc_html( wp_date( get_option( 'date_format' ), $wall['date'] ) ); ?><br><?php echo esc_html( $wall['by'] ); ?></td>
 			</tr>
 		<?php endforeach; ?>
@@ -447,12 +448,11 @@ function quickdrawn_wall_table( $walls ) {
 
 /** The page of a wall: what it has, its name, the files to send for it, and its deletion. */
 function quickdrawn_wall_page( $id, $wall ) {
-	$data   = quickdrawn_wall_data( $id );
-	$routes = quickdrawn_json( $data['routes'] );
+	$data = quickdrawn_wall_data( $id );
 	?>
 	<p>
 		<?php
-		echo esc_html( quickdrawn_counts( quickdrawn_json( $data['plan'] ), $routes ) ) . '<br>';
+		echo esc_html( quickdrawn_counts( quickdrawn_json( $data['plan'] ), $data['routes'] ) ) . '<br>';
 		echo esc_html(
 			sprintf(
 				/* translators: 1: a date, 2: a time, 3: the name of a user, 4: the name of a file. */
@@ -465,7 +465,12 @@ function quickdrawn_wall_page( $id, $wall ) {
 		);
 		?>
 	</p>
-	<?php if ( null !== $routes ) : ?>
+	<p>
+		<?php esc_html_e( 'In the text of a page, these shortcodes give its number of lines and its number of routes:', 'quickdrawn' ); ?><br>
+		<code style="user-select: all;">[quickdrawn lines wall="<?php echo esc_html( $id ); ?>"]</code>
+		<code style="user-select: all;">[quickdrawn routes wall="<?php echo esc_html( $id ); ?>"]</code>
+	</p>
+	<?php if ( null !== $data['routes'] ) : ?>
 		<p><a class="button" href="<?php echo esc_url( quickdrawn_download_url( $id ) ); ?>"><?php esc_html_e( 'Download the routes (routes.json)', 'quickdrawn' ); ?></a></p>
 	<?php endif; ?>
 	<p><img src="<?php echo esc_url( quickdrawn_folder( $id )['url'] . '/' . $data['image'] ); ?>" alt="<?php esc_attr_e( 'The plan of the wall', 'quickdrawn' ); ?>" style="max-width: min(100%, 40rem); height: auto;"></p>
@@ -506,10 +511,10 @@ function quickdrawn_hidden_fields( $action, $wall = '' ) {
 	wp_nonce_field( $action );
 }
 
-/** "22 lines, 59 routes": what a plan and its routes have; the routes can be null. */
+/** "22 lines, 59 routes": what a plan and its routes have; $routes: the text of routes.json, or null. */
 function quickdrawn_counts( $plan, $routes ) {
 	$lines  = count( $plan->lines );
-	$number = quickdrawn_route_count( $routes );
+	$number = quickdrawn_route_count( $routes, $plan );
 	return sprintf(
 		/* translators: 1: a number of lines, such as "22 lines", 2: a number of routes, such as "59 routes". */
 		__( '%1$s, %2$s.', 'quickdrawn' ),
@@ -574,7 +579,7 @@ function quickdrawn_preview( $check ) {
 		quickdrawn_problem_list( 'warning', __( 'To look at (this does not keep you from saving):', 'quickdrawn' ), $warnings );
 	}
 	$routes = quickdrawn_json( $check['routes'] );
-	echo '<p>' . esc_html( quickdrawn_counts( quickdrawn_json( $check['plan'] ), $routes ) ) . '</p>';
+	echo '<p>' . esc_html( quickdrawn_counts( quickdrawn_json( $check['plan'] ), $check['routes'] ) ) . '</p>';
 	?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<?php quickdrawn_hidden_fields( 'quickdrawn_save' ); ?>

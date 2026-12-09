@@ -17,6 +17,5 @@
 	},
 	"editorScript": "quickdrawn-editor",
 	"viewScript": "quickdrawn-view",
-	"viewStyle": "quickdrawn-view",
-	"render": "file:./render.php"
+	"viewStyle": "quickdrawn-view"
 }

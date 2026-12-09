@@ -69,7 +69,24 @@ $problems = quickdrawn_check_image( __DIR__ . '/../example/plan.webp', $plan );
 check( 'example image', array() === $problems, $problems );
 $read = quickdrawn_read_routes( example( 'routes.json' ), $plan );
 check( 'example routes', null !== $read['routes'] && array() === $read['problems'], $read['problems'] );
-check( 'example routes: 59 routes, as Quickdrawn counts them', 59 === quickdrawn_route_count( $read['routes'] ), quickdrawn_route_count( $read['routes'] ) );
+// As tests/view.test.js counts them in the page.
+$count = quickdrawn_route_count( example( 'routes.json' ), $plan );
+check( 'example routes: 59 routes, as blocks/view.js counts them (wallRoutes)', 59 === $count, $count );
+// A multi-pitch route told by its colour on a pitch, and by its code on the next, is one route.
+$count = quickdrawn_route_count(
+	changed(
+		'routes.json',
+		function ( $routes ) {
+			foreach ( $routes->pitches as $route ) {
+				if ( '5.2' === $route->pitch ) {
+					$route->color = $routes->colors->{$route->color};
+				}
+			}
+		}
+	),
+	$plan
+);
+check( 'a colour by its name, then by its code: one route', 59 === $count, $count );
 $read = quickdrawn_read_routes( "\xEF\xBB\xBF" . example( 'routes.json' ), $plan );
 check( 'a byte order mark first', array() === $read['problems'], $read['problems'] );
 
@@ -191,7 +208,16 @@ check(
 	$placed[0]
 );
 // A wall without routes has none to count.
-check( 'no routes: 0 routes', 0 === quickdrawn_route_count( quickdrawn_json( null ) ) );
+check( 'no routes: 0 routes', 0 === quickdrawn_route_count( null, $plan ) );
+// Routes stored that no longer pass the checks: 0, without a warning.
+$warnings = array();
+set_error_handler( function ( $level, $message ) use ( &$warnings ) {
+	$warnings[] = $message;
+	return true;
+} );
+$count = quickdrawn_route_count( 'not JSON', $plan );
+restore_error_handler();
+check( 'routes that do not pass: 0 routes, no warning', 0 === $count && array() === $warnings, $warnings );
 
 echo "$passed passed, $failed failed\n";
 exit( $failed > 0 ? 1 : 0 );

@@ -1,7 +1,7 @@
 /**
- * The blocks of the extension in the editor: a box with the name of their wall, chosen in the panel on
- * the right; the plan itself shows on the site only. The walls come from inc/blocks.php
- * (window.quickdrawnWalls, by name). Written without a build step: no JSX.
+ * The blocks of the extension in the editor, the plan, the filters and the table of a wall: a box with
+ * the name of their wall, chosen in the panel on the right; what they show is on the site only. The walls
+ * come from inc/blocks.php (window.quickdrawnWalls, by name). Written without a build step: no JSX.
  */
 (function (blocks, element, blockEditor, components, i18n) {
   'use strict';
@@ -9,13 +9,20 @@
   const { __, sprintf } = i18n;
   const walls = window.quickdrawnWalls || [];
 
-  /** What the box says: the wall shown, or what to do. */
-  function message(wallId) {
+  /** What each block shows on the site, for the name of its wall. */
+  const shows = {
+    /* translators: %s: the name of a wall. */
+    'quickdrawn/plan': (name) => sprintf(__('The plan of the wall “%s” shows here on the site.', 'quickdrawn'), name),
+    /* translators: %s: the name of a wall. */
+    'quickdrawn/filters': (name) => sprintf(__('The filters of the routes of the wall “%s” show here on the site.', 'quickdrawn'), name),
+    /* translators: %s: the name of a wall. */
+    'quickdrawn/table': (name) => sprintf(__('The table of the routes of the wall “%s” shows here on the site.', 'quickdrawn'), name),
+  };
+
+  /** What the box of a block says: its wall, or what to do. */
+  function message(block, wallId) {
     const wall = walls.find(({ id }) => id === wallId);
-    if (wall) {
-      /* translators: %s: the name of a wall. */
-      return sprintf(__('The plan of the wall “%s” shows here on the site.', 'quickdrawn'), wall.name);
-    }
+    if (wall) return shows[block](wall.name);
     if (walls.length === 0) return __('No wall yet: send one in the Quickdrawn menu.', 'quickdrawn');
     if (wallId) {
       /* translators: %s: the identifier of a wall, such as big-wall. */
@@ -24,7 +31,7 @@
     return __('Choose a wall on the right.', 'quickdrawn');
   }
 
-  blocks.registerBlockType('quickdrawn/plan', {
+  Object.keys(shows).forEach((block) => blocks.registerBlockType(block, {
     edit({ attributes, setAttributes }) {
       // A site with one wall: it is chosen at once, and stays the wall of the block when others come.
       element.useEffect(() => {
@@ -51,10 +58,10 @@
             }),
           ),
         ),
-        el('div', blockEditor.useBlockProps(), el(components.Placeholder, { label: __('Plan of a wall', 'quickdrawn'), instructions: message(attributes.wall) })),
+        el('div', blockEditor.useBlockProps(), el(components.Placeholder, { label: blocks.getBlockType(block).title, instructions: message(block, attributes.wall) })),
       );
     },
-    // Shown by blocks/plan/render.php: nothing is saved in the page but the wall.
+    // Shown by quickdrawn_render_block (inc/blocks.php): nothing is saved in the page but the wall.
     save: () => null,
-  });
+  }));
 })(window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components, window.wp.i18n);

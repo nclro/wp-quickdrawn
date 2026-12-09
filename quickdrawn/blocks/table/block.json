@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quickdrawn/table",
+	"title": "Route table",
+	"category": "widgets",
+	"icon": "editor-table",
+	"description": "The table of the routes of a wall sent in the Quickdrawn menu: a row for each route, sorted by a click on a title.",
+	"keywords": [ "quickdrawn", "topo", "climbing", "routes", "wall" ],
+	"textdomain": "quickdrawn",
+	"attributes": {
+		"wall": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "quickdrawn-editor",
+	"viewScript": "quickdrawn-view",
+	"viewStyle": "quickdrawn-view"
+}

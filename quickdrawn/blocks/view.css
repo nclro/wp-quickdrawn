@@ -1,22 +1,28 @@
 /*
- * The plan of a wall (blocks/view.js draws it). Every class starts with quickdrawn-.
+ * The plan, the filters and the table of the routes of a wall (blocks/view.js makes them). Every class
+ * starts with quickdrawn-.
  *
- * Its colours are the variables --quickdrawn-…, each with a neutral value when the theme gives none. A
- * theme gives them its own colours, in its style.css for instance:
+ * Without a theme that sets them, they take the font, the sizes and the colour of the text of the page:
+ * the variables --quickdrawn-… default to that colour, or to greys mixed from it. A theme gives them its
+ * own colours, in its style.css for instance:
  *   :root { --quickdrawn-accent: var(--wp--preset--color--accent-1); }
- * --quickdrawn-scale is not one of them: view.js sets it on each plan, from the spacing of its lines.
+ * and can restyle the classes. --quickdrawn-scale is not one of the variables: view.js sets it on each
+ * plan, from the spacing of its lines; --quickdrawn-route neither: the colour of a route, on its grade.
  */
 
-.wp-block-quickdrawn-plan {
+:is(.wp-block-quickdrawn-plan, .wp-block-quickdrawn-filters, .wp-block-quickdrawn-table) {
   --quickdrawn-text-colour: var(--quickdrawn-text, currentColor);
-  --quickdrawn-muted-colour: var(--quickdrawn-muted, #6b6b6b);
-  --quickdrawn-accent-colour: var(--quickdrawn-accent, #e8590c);
-  --quickdrawn-link-colour: var(--quickdrawn-link, #b4440a);
-  --quickdrawn-dark-colour: var(--quickdrawn-dark, #1f1f1f);
-  --quickdrawn-surface-colour: var(--quickdrawn-surface, #f5f5f3);
-  --quickdrawn-border-colour: var(--quickdrawn-border, #e2e2de);
-  --quickdrawn-highlight-colour: var(--quickdrawn-highlight, #fff1e6);
-  --quickdrawn-background-colour: var(--quickdrawn-background, #fff);
+  --quickdrawn-muted-colour: var(--quickdrawn-muted, color-mix(in srgb, currentColor 65%, transparent));
+  --quickdrawn-accent-colour: var(--quickdrawn-accent, currentColor);
+  --quickdrawn-link-colour: var(--quickdrawn-link, currentColor);
+  --quickdrawn-dark-colour: var(--quickdrawn-dark, #1f1f1f); /* on the plan, over the image of the wall */
+  --quickdrawn-surface-colour: var(--quickdrawn-surface, color-mix(in srgb, currentColor 5%, transparent));
+  --quickdrawn-border-colour: var(--quickdrawn-border, color-mix(in srgb, currentColor 20%, transparent));
+  --quickdrawn-highlight-colour: var(--quickdrawn-highlight, color-mix(in srgb, currentColor 8%, transparent));
+  /* None: the background of the page shows, whatever it is. What needs one (opaque) takes Canvas, with CanvasText on it. */
+  --quickdrawn-background-colour: var(--quickdrawn-background, transparent);
+  --quickdrawn-opaque-colour: var(--quickdrawn-background, Canvas);
+  --quickdrawn-on-opaque-colour: var(--quickdrawn-text, CanvasText);
   color: var(--quickdrawn-text-colour);
 }
 
@@ -46,11 +52,13 @@
 .quickdrawn-line__hit { stroke: transparent; stroke-width: calc(30 * var(--quickdrawn-scale)); }
 .quickdrawn-line__path { stroke: var(--quickdrawn-dark-colour); stroke-width: calc(2 * var(--quickdrawn-scale)); opacity: .35; }
 .quickdrawn-line__path--top-rope { stroke-dasharray: calc(6 * var(--quickdrawn-scale)); }
-.quickdrawn-line:is(:hover, :focus-visible) .quickdrawn-line__path { stroke: var(--quickdrawn-accent-colour); stroke-width: calc(4 * var(--quickdrawn-scale)); opacity: .75; }
+/* Hovered here, or in the table. */
+.quickdrawn-line:is(:hover, :focus-visible, .quickdrawn-line--hovered) .quickdrawn-line__path { stroke: var(--quickdrawn-accent-colour); stroke-width: calc(4 * var(--quickdrawn-scale)); opacity: .75; }
 
-/* The traits of the routes: only those of the line chosen. */
+/* The traits of the routes: those of the line chosen, and those of the routes selected in the table. */
 .quickdrawn-line__routes { display: none; opacity: .85; }
-.quickdrawn-line--chosen .quickdrawn-line__routes { display: inline; }
+.quickdrawn-line:is(.quickdrawn-line--chosen, .quickdrawn-line--selected) .quickdrawn-line__routes { display: inline; }
+.quickdrawn-line--selected:not(.quickdrawn-line--chosen) .quickdrawn-line__routes > :not(.quickdrawn-trait--selected) { display: none; }
 .quickdrawn-line polyline.quickdrawn-trait__colour, .quickdrawn-line polyline.quickdrawn-trait__edge { stroke-linecap: butt; }
 .quickdrawn-trait__edge { stroke: rgba(0, 0, 0, .55); }
 /* The paths the traits replace; that of a pitch without routes stays. */
@@ -61,10 +69,11 @@
 .quickdrawn-disc__centre { fill: #fff; }
 .quickdrawn-disc__number { font-family: system-ui, sans-serif; font-weight: 700; fill: var(--quickdrawn-dark-colour); text-anchor: middle; dominant-baseline: central; }
 .quickdrawn-disc__ring { fill: none; stroke: var(--quickdrawn-accent-colour); stroke-width: calc(3.5 * var(--quickdrawn-scale)); opacity: 0; }
-.quickdrawn-line:is(:hover, :focus-visible, .quickdrawn-line--chosen) .quickdrawn-disc { transform: scale(1.18); }
+.quickdrawn-line:is(:hover, :focus-visible, .quickdrawn-line--hovered, .quickdrawn-line--chosen, .quickdrawn-line--selected) .quickdrawn-disc { transform: scale(1.18); }
 .quickdrawn-line:is(:focus-visible, .quickdrawn-line--chosen) .quickdrawn-disc__ring { opacity: 1; }
-/* A line chosen: the others fade. */
-.quickdrawn-plan__drawing--chosen .quickdrawn-line:not(.quickdrawn-line--chosen, :hover, :focus-visible) { opacity: .45; }
+/* A line chosen, or routes selected: the other lines fade; so do those the filters keep no route of. */
+.quickdrawn-plan__drawing--chosen .quickdrawn-line:not(.quickdrawn-line--chosen, .quickdrawn-line--selected, .quickdrawn-line--hovered, :hover, :focus-visible) { opacity: .45; }
+.quickdrawn-plan__drawing .quickdrawn-line--filtered-out:not(.quickdrawn-line--chosen, .quickdrawn-line--selected, .quickdrawn-line--hovered, :hover, :focus-visible) { opacity: .3; }
 
 @media (prefers-reduced-motion: reduce) {
   .quickdrawn-disc { transition: none; }
@@ -79,67 +88,55 @@
   padding: 8px 12px;
   border: 1px solid var(--quickdrawn-border-colour);
   border-radius: 6px;
-  background: var(--quickdrawn-background-colour);
+  background: var(--quickdrawn-opaque-colour); /* over the image of the wall */
+  color: var(--quickdrawn-on-opaque-colour);
   box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
-  font-size: 14px;
+  font-size: .875em;
   line-height: 1.4;
   pointer-events: none;
 }
 .quickdrawn-tip[hidden] { display: none; }
-.quickdrawn-tip b { font-size: 15px; }
 .quickdrawn-tip ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.quickdrawn-tip li { display: flex; align-items: baseline; gap: 6px; margin: 3px 0; }
+.quickdrawn-tip li { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+/* The colours of a route: a round swatch, two halves for two colours. */
 .quickdrawn-swatch {
   display: inline-block;
   flex: none;
-  position: relative;
-  top: 2px;
-  width: 14px;
-  height: 14px;
+  width: .875em;
+  height: .875em;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); /* a black or a white route shows on any page */
 }
 
 /* ---------- The sheet of the line chosen, under the plan ---------- */
 
-.quickdrawn-sheet { margin-top: 16px; }
+/* The title of the line and its instructions side by side, its cards under them. */
+.quickdrawn-sheet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 16px; }
 .quickdrawn-sheet[hidden] { display: none; }
 .quickdrawn-sheet__title { margin: 0; font-size: 1.3em; }
-.quickdrawn-sheet__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.quickdrawn-sheet__cards { flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
 .quickdrawn-sheet__cards > .quickdrawn-button { align-self: center; justify-self: start; }
 .quickdrawn-card {
   display: grid;
-  grid-template-columns: 64px 14px 1fr auto; /* grade, colours, text, profile */
-  align-items: stretch;
-  min-height: 74px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--quickdrawn-route) 30%, var(--quickdrawn-background-colour));
-}
-.quickdrawn-card__grade {
-  display: flex;
+  grid-template-columns: auto auto 1fr auto; /* colours, grade, text, profile */
   align-items: center;
-  justify-content: center;
+  gap: 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--quickdrawn-border-colour);
+  border-radius: 6px;
   background: var(--quickdrawn-background-colour);
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: -.02em;
 }
-.quickdrawn-card__text { align-self: center; padding: 8px 12px; font-size: 14px; line-height: 1.35; }
-.quickdrawn-card__text i { display: block; font-size: 15px; }
+.quickdrawn-card__colours { order: -1; }
+.quickdrawn-card__grade { font-size: 1.25em; font-weight: 600; white-space: nowrap; }
+.quickdrawn-card__text { min-width: 0; padding-left: 4px; font-size: .875em; line-height: 1.35; }
+.quickdrawn-card__text .quickdrawn-name { display: block; }
 .quickdrawn-card__text small { color: var(--quickdrawn-muted-colour); }
 .quickdrawn-card__pitches { display: block; color: var(--quickdrawn-muted-colour); }
-.quickdrawn-instructions { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
-.quickdrawn-instruction {
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: var(--quickdrawn-highlight-colour);
-  color: var(--quickdrawn-link-colour);
-  font-size: 12px;
-  font-weight: 700;
-}
-.quickdrawn-profile { display: flex; align-items: center; padding: 0 10px; }
-.quickdrawn-profile__drawing { width: 22px; height: 34px; fill: none; stroke: var(--quickdrawn-dark-colour); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* The instructions of a route, one a line, in italics; those of its line have quickdrawn-instruction--line too. */
+.quickdrawn-card .quickdrawn-instructions { margin-bottom: 4px; }
+.quickdrawn-instruction { display: block; font-style: italic; }
+.quickdrawn-profile { display: flex; align-items: center; }
+.quickdrawn-profile__drawing { width: 22px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .quickdrawn-profile__ground { stroke: var(--quickdrawn-muted-colour); stroke-width: 1.2; }
 
 .quickdrawn-button {
@@ -149,7 +146,6 @@
   background: var(--quickdrawn-background-colour);
   color: inherit;
   font: inherit;
-  font-size: 15px;
   cursor: pointer;
 }
 .quickdrawn-button:hover { border-color: var(--quickdrawn-accent-colour); color: var(--quickdrawn-link-colour); }
@@ -157,3 +153,207 @@
 
 /* Read by screen readers, not shown. */
 .quickdrawn-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- The filters ---------- */
+
+/* The filters and the table change on a narrow block (@container), whatever the width of the screen. */
+:is(.wp-block-quickdrawn-filters, .wp-block-quickdrawn-table) { container-type: inline-size; }
+
+.quickdrawn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 24px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--quickdrawn-surface-colour);
+}
+.quickdrawn-filter { display: flex; flex-direction: column; gap: 4px; }
+:is(.quickdrawn-filters, .quickdrawn-tools) :is(input[type="search"], select) {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--quickdrawn-border-colour);
+  border-radius: 4px;
+  font: inherit; /* their colours: those of the theme, or of the browser */
+}
+.quickdrawn-filters input[type="search"] { width: 210px; max-width: 100%; }
+.quickdrawn-count { margin: 10px 0 0; }
+
+/* The profiles: a button for each, on (aria-pressed) or off, with its drawing and the number of routes it would keep. */
+.quickdrawn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.quickdrawn-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 8px; border-radius: 999px; font-size: .875em; }
+/* A drawing in a square: that of a roof, flat, stays small. */
+.quickdrawn-chip .quickdrawn-profile__drawing { width: 18px; height: 18px; }
+.quickdrawn-chip[aria-pressed="true"] { border-color: var(--quickdrawn-accent-colour); background: var(--quickdrawn-highlight-colour); color: var(--quickdrawn-link-colour); }
+.quickdrawn-chip[aria-disabled="true"] { border-color: var(--quickdrawn-border-colour); color: inherit; cursor: default; opacity: .45; }
+.quickdrawn-chip__count { min-width: 1.6em; padding: 0 5px; border-radius: 999px; background: var(--quickdrawn-surface-colour); font-size: .85em; text-align: center; }
+.quickdrawn-chip[aria-pressed="true"] .quickdrawn-chip__count { background: var(--quickdrawn-opaque-colour); color: var(--quickdrawn-on-opaque-colour); }
+
+/*
+ * The grades: a slider of two handles, two range inputs one over the other, between --quickdrawn-low and
+ * --quickdrawn-high (from 0 to 1). The track goes from the centre of a handle to the other, at 15px from the
+ * top, the middle of the inputs; the handles are larger under a finger.
+ */
+.quickdrawn-slider {
+  --quickdrawn-low: 0;
+  --quickdrawn-high: 1;
+  --quickdrawn-handle: 22px;
+  --quickdrawn-half: calc(var(--quickdrawn-handle) / 2);
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  height: calc(35px + var(--quickdrawn-half));
+}
+@media (pointer: coarse) {
+  .quickdrawn-slider { --quickdrawn-handle: 30px; }
+}
+.quickdrawn-slider__track {
+  position: absolute;
+  top: 12px;
+  right: var(--quickdrawn-half);
+  left: var(--quickdrawn-half);
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right,
+    var(--quickdrawn-border-colour) calc(var(--quickdrawn-low) * 100%), var(--quickdrawn-accent-colour) calc(var(--quickdrawn-low) * 100%),
+    var(--quickdrawn-accent-colour) calc(var(--quickdrawn-high) * 100%), var(--quickdrawn-border-colour) calc(var(--quickdrawn-high) * 100%));
+}
+.quickdrawn-slider input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none; /* only the handles take the finger or the mouse */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.quickdrawn-slider input[type="range"]::-webkit-slider-runnable-track { height: 30px; border: 0; background: none; }
+.quickdrawn-slider input[type="range"]::-moz-range-track { border: 0; background: none; }
+.quickdrawn-slider input[type="range"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--quickdrawn-handle);
+  height: var(--quickdrawn-handle);
+  margin-top: calc(15px - var(--quickdrawn-half));
+  border: 2px solid var(--quickdrawn-accent-colour);
+  border-radius: 50%;
+  background: var(--quickdrawn-opaque-colour);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  cursor: grab;
+  pointer-events: auto;
+  -webkit-appearance: none;
+}
+.quickdrawn-slider input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--quickdrawn-handle);
+  height: var(--quickdrawn-handle);
+  border: 2px solid var(--quickdrawn-accent-colour);
+  border-radius: 50%;
+  background: var(--quickdrawn-opaque-colour);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  cursor: grab;
+  pointer-events: auto;
+}
+.quickdrawn-slider input[type="range"]:focus-visible { outline: none; }
+.quickdrawn-slider input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--quickdrawn-link-colour); outline-offset: 2px; }
+.quickdrawn-slider input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--quickdrawn-link-colour); outline-offset: 2px; }
+/* Under the slider, a small mark for each grade, a longer one with the name of 5a, 6a, 7a… */
+.quickdrawn-slider__marks { position: absolute; top: calc(17px + var(--quickdrawn-half)); right: var(--quickdrawn-half); left: var(--quickdrawn-half); height: 18px; pointer-events: none; }
+.quickdrawn-slider__mark {
+  position: absolute;
+  top: 0;
+  left: calc(var(--quickdrawn-at) * 100%);
+  padding-top: 8px;
+  font-size: .7em;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+.quickdrawn-slider__mark::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 4px; background: var(--quickdrawn-border-colour); }
+.quickdrawn-slider__mark--named::before { height: 6px; background: var(--quickdrawn-muted-colour); }
+
+/* ---------- The table ---------- */
+
+/* The routes selected: "3 routes selected · See on the plan · Clear the selection". */
+.quickdrawn-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.quickdrawn-selection[hidden] { display: none; }
+/* Only on a narrow block, where the titles of the table are hidden: the box for all, and the order. */
+.quickdrawn-tools { display: none; }
+
+.quickdrawn-table { width: 100%; border-collapse: collapse; }
+.quickdrawn-table th { padding: 0; border-bottom: 2px solid var(--quickdrawn-accent-colour); text-align: left; white-space: nowrap; }
+.quickdrawn-table th button { all: unset; display: block; padding: 8px 10px; cursor: pointer; }
+/* \FE0E: an arrow of text, not the emoji some fonts draw for ↕. */
+.quickdrawn-table th button::after { content: " ↕\FE0E"; opacity: .35; }
+.quickdrawn-table th[aria-sort] button::after { color: var(--quickdrawn-accent-colour); opacity: 1; }
+.quickdrawn-table th[aria-sort="ascending"] button::after { content: " ↑"; }
+.quickdrawn-table th[aria-sort="descending"] button::after { content: " ↓"; }
+.quickdrawn-table :is(th, .quickdrawn-table__line) button:focus-visible { outline: 2px solid var(--quickdrawn-accent-colour); }
+.quickdrawn-table td { padding: 8px 10px; border-bottom: 1px solid var(--quickdrawn-border-colour); vertical-align: middle; }
+/* A mouse only: under a finger, the row touched would stay lit. */
+@media (hover: hover) {
+  .quickdrawn-table tbody tr:hover { background: var(--quickdrawn-highlight-colour); }
+}
+.quickdrawn-table .quickdrawn-table__check { width: 1%; padding: 0; }
+.quickdrawn-table__check label { display: block; padding: 8px 4px 8px 8px; line-height: 0; cursor: pointer; }
+.quickdrawn-check { width: 20px; height: 20px; margin: 0; accent-color: var(--quickdrawn-accent-colour); vertical-align: middle; cursor: pointer; }
+
+/* The line: as narrow as its title; its number shows it on the plan. */
+.quickdrawn-table :is(.quickdrawn-table__line, .quickdrawn-table__profile) { width: 1%; }
+.quickdrawn-table td.quickdrawn-table__line { padding-right: 4px; padding-left: 4px; text-align: center; }
+.quickdrawn-table__line button { all: unset; padding: 2px 4px; border-radius: 3px; cursor: pointer; }
+.quickdrawn-table__line button:hover { color: var(--quickdrawn-link-colour); text-decoration: underline; }
+
+/* The grade after the swatch of its route. */
+.quickdrawn-table__grade { white-space: nowrap; }
+.quickdrawn-grade { display: inline-flex; align-items: center; gap: .4em; }
+.quickdrawn-table td.quickdrawn-table__name:empty::before { content: "—"; color: var(--quickdrawn-muted-colour); }
+/* Under the grade its colours, under the name the pitches. */
+.quickdrawn-table small { display: block; color: var(--quickdrawn-muted-colour); white-space: normal; }
+.quickdrawn-table__name :is(.quickdrawn-name, small) + .quickdrawn-instructions { margin-top: 2px; }
+.quickdrawn-table__profile .quickdrawn-profile__drawing { width: 22px; height: 28px; }
+.quickdrawn-table__date { white-space: nowrap; }
+.quickdrawn-table .quickdrawn-table__nothing { padding: 24px; color: var(--quickdrawn-muted-colour); text-align: center; }
+
+/* ---------- A narrow block: a phone, or a column ---------- */
+
+@container (max-width: 600px) {
+  .quickdrawn-filter--grade { flex: 1 1 100%; }
+  .quickdrawn-slider { width: 100%; }
+
+  .quickdrawn-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0 0 4px;
+    padding: 8px 0 8px 4px;
+    border-bottom: 2px solid var(--quickdrawn-accent-colour);
+  }
+  .quickdrawn-tools label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .quickdrawn-tools__sort { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Each route is a card: its box and its line, then its grade and its profile, and under them the rest. */
+  .quickdrawn-table thead { display: none; }
+  .quickdrawn-table, .quickdrawn-table tbody { display: block; }
+  .quickdrawn-table tr {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    align-items: center;
+    gap: 2px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--quickdrawn-border-colour);
+  }
+  .quickdrawn-table td { padding: 0; border: 0; }
+  .quickdrawn-table :is(.quickdrawn-table__line, .quickdrawn-table__profile) { width: auto; }
+  .quickdrawn-table .quickdrawn-table__check { grid-row: 1 / span 4; grid-column: 1; }
+  .quickdrawn-table td.quickdrawn-table__line { grid-row: 1 / span 4; grid-column: 2; }
+  .quickdrawn-table__grade { grid-row: 1; grid-column: 3; }
+  .quickdrawn-table__profile { grid-row: 1; grid-column: 4; }
+  .quickdrawn-table :is(.quickdrawn-table__name, .quickdrawn-table__setter, .quickdrawn-table__date) { grid-column: 3 / span 2; }
+  .quickdrawn-table td:empty { display: none; }
+  .quickdrawn-table .quickdrawn-table__nothing { grid-column: 1 / -1; }
+}

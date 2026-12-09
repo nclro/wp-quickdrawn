@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quickdrawn/filters",
+	"title": "Route filters",
+	"category": "widgets",
+	"icon": "filter",
+	"description": "The filters of the routes of a wall sent in the Quickdrawn menu: a search, a line, grades, profiles. They work with the plan and the table of the same wall.",
+	"keywords": [ "quickdrawn", "topo", "climbing", "routes", "wall" ],
+	"textdomain": "quickdrawn",
+	"attributes": {
+		"wall": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "quickdrawn-editor",
+	"viewScript": "quickdrawn-view",
+	"viewStyle": "quickdrawn-view"
+}

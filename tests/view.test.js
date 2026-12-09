@@ -8,10 +8,12 @@ const view = require('../quickdrawn/blocks/view.js');
 const example = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'example', file), 'utf8'));
 /**
  * The routes of the example as the extension gives them to the page (quickdrawn_page_data, tried in
- * tests/validate.php): the example writes the pitches and the colours exactly as the plan and the palette.
+ * tests/validate.php): the example writes the pitches and the colours exactly as the plan and the palette;
+ * a colour given by its code has no name here.
  */
 function placedRoutes({ lines, colors, pitches }) {
-  return { lines, pitches: pitches.map((route) => ({ ...route, pitch: String(route.pitch), colours: [].concat(route.color).map((name) => ({ name, hex: colors[name] })) })) };
+  const colour = (written) => (written in colors ? { name: written, hex: colors[written] } : { name: null, hex: written });
+  return { lines, pitches: pitches.map((route) => ({ ...route, pitch: String(route.pitch), colours: [].concat(route.color).map(colour) })) };
 }
 const wall = view.wallOf(example('plan.json'), placedRoutes(example('routes.json')));
 const lineOf = (number) => wall.lines.find((line) => line.number === number);
@@ -46,6 +48,10 @@ test('the routes of a line: a multi-pitch route once, with the grade of its line
   assert.deepEqual(view.routesOfLine(lineOf(6)).map(({ pitches }) => pitches.map(({ pitch }) => pitch.name)), [['6.1', '6.2'], ['6.1', '6b.2'], ['6.1']]);
   assert.deepEqual(view.routesOfLine(lineOf(16)).find(({ colours }) => colours.length === 2).colours.map(({ name }) => name), ['noir', 'blanc']);
   assert.equal(view.routesOfLine(lineOf(22)).find(({ colours }) => colours.length === 2).grade, '5a');
+  // Without a grade for its line, a multi-pitch route has those of its pitches, and its hardest to sort.
+  const [straight] = view.wallRoutes(wall).filter(({ line }) => line.number === 6);
+  assert.equal(straight.grade, '5c → 6b+');
+  assert.equal(straight.value, view.gradeValue('6b+'));
 });
 
 test('the profile of a route: one part for the stretches of a profile one after the other', () => {
@@ -106,4 +112,54 @@ test('a plan without routes: its lines, and no route', () => {
   assert.equal(bare.lines.length, 22);
   assert.equal(bare.placed.length, 0);
   assert.deepEqual(view.routesOfLine(bare.lines[0]), []);
+});
+
+test('the routes of the table: 59 in the example, as the extension counts them (tests/validate.php)', () => {
+  const routes = view.wallRoutes(wall);
+  assert.equal(routes.length, 59);
+  assert.equal(new Set(routes.map(({ key }) => key)).size, 59);
+  // A multi-pitch route told by its colour on a pitch, and by its code on the next, is one route.
+  const written = example('routes.json');
+  const byCode = { ...written, pitches: written.pitches.map((route) => (route.pitch === '5.2' ? { ...route, color: written.colors[route.color] } : route)) };
+  assert.equal(view.wallRoutes(view.wallOf(example('plan.json'), placedRoutes(byCode))).length, 59);
+});
+
+test('the steepest profile of a route, and the value of its grade', () => {
+  const [route] = view.wallRoutes(wall).filter(({ line }) => line.number === 1);
+  assert.equal(route.steepest, route.profiles.reduce((steepest, profile) => (profile.id > steepest.id ? profile : steepest)));
+  assert.equal(route.value, view.gradeValue(route.grade));
+  assert.ok(view.gradeValue('4c') < view.gradeValue('5a') && view.gradeValue('5a') < view.gradeValue('5a+') && view.gradeValue('5a+') < view.gradeValue('5b'));
+  assert.equal(view.gradeValue('6A+'), view.gradeValue('6a+'));
+  assert.equal(view.gradeValue(null), null);
+  assert.equal(view.gradeValue('6a/b'), null);
+  // A grade without a letter, as those of easy routes, and a grade with spaces around it.
+  assert.equal(view.gradeValue('4'), view.gradeValue('4a'));
+  assert.equal(view.gradeValue('4+'), view.gradeValue('4c'));
+  assert.equal(view.gradeValue(' 5c '), view.gradeValue('5c'));
+  assert.equal(view.gradeOfValue(view.gradeValue('5c+')), '5c+');
+});
+
+test('a search: its text, plain, and the grades it allows', () => {
+  const grades = (typed) => {
+    const { text, min, max } = view.readSearch(typed);
+    return [text, Number.isFinite(min) ? view.gradeOfValue(min) : null, Number.isFinite(max) ? view.gradeOfValue(max) : null];
+  };
+  assert.deepEqual(grades('Émile'), ['emile', null, null]);
+  assert.deepEqual(grades('> 5c'), ['', '5c+', null]);
+  assert.deepEqual(grades('>= 5c'), ['', '5c', null]);
+  assert.deepEqual(grades('5c-6b'), ['', '5c', '6b']);
+  assert.deepEqual(grades('5c to 6b'), ['', '5c', '6b']);
+  assert.deepEqual(grades('Dalle 5c < 6b'), ['dalle', '5c+', '6a+']);
+  assert.deepEqual(grades('5c <= toutes <= 6b'), ['', '5c', '6b']);
+  assert.deepEqual(grades('> 5c < 6b'), ['', '5c+', '6a+']);
+  // A sign alone is not a word to look for; the words keep one space between them.
+  assert.deepEqual(grades('Emile - Pro'), ['emile pro', null, null]);
+  assert.deepEqual(grades('Jean-Pierre'), ['jean-pierre', null, null]);
+  assert.deepEqual(grades('>'), ['', null, null]);
+  assert.deepEqual(grades('La > 5c bascule'), ['la bascule', '5c+', null]);
+  // A route has all the words searched, in any order, side by side or not.
+  const searched = 'plat du jour morgan 5c rouge dalle';
+  assert.ok(view.hasWords(searched, view.readSearch('Morgan dalle').text));
+  assert.ok(view.hasWords(searched, view.readSearch('').text));
+  assert.ok(!view.hasWords(searched, view.readSearch('Morgan 6a').text));
 });

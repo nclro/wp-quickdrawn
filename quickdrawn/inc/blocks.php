@@ -1,7 +1,8 @@
 <?php
 /**
- * The blocks: their scripts and their style, the list of the walls for the editor, and the data of the
- * walls of a page, written once at its end for blocks/view.js.
+ * The blocks, the plan, the filters and the table of a wall: their scripts and their style, the list of
+ * the walls for the editor, what each shows on the site, and the data of the walls of a page, written once
+ * at its end for blocks/view.js.
  *
  * @package Quickdrawn
  */
@@ -18,7 +19,9 @@ add_action(
 		wp_register_script( 'quickdrawn-editor', plugins_url( 'blocks/editor.js', __DIR__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), QUICKDRAWN_VERSION, array( 'in_footer' => true ) );
 		wp_set_script_translations( 'quickdrawn-view', 'quickdrawn', dirname( __DIR__ ) . '/languages' );
 		wp_set_script_translations( 'quickdrawn-editor', 'quickdrawn', dirname( __DIR__ ) . '/languages' );
-		register_block_type( dirname( __DIR__ ) . '/blocks/plan' );
+		foreach ( array( 'plan', 'filters', 'table' ) as $part ) {
+			register_block_type( dirname( __DIR__ ) . '/blocks/' . $part, array( 'render_callback' => 'quickdrawn_render_block' ) );
+		}
 	}
 );
 
@@ -69,8 +72,35 @@ add_action(
 );
 
 /**
- * The wall of a block: the one chosen, or, on a site with one wall, that one; '' when it does not exist.
- * A wall is saved with its data before it is listed: the test of its data is only a safety net, for
+ * A block on the site: the place where blocks/view.js shows its part of its wall. A block without a wall
+ * shows nothing to visitors, and what to do to those who can change the walls.
+ */
+function quickdrawn_render_block( $attributes, $content, $block ) {
+	$part = substr( $block->name, strlen( 'quickdrawn/' ) );
+	$wall = quickdrawn_block_wall( $attributes );
+	if ( '' !== $wall ) {
+		quickdrawn_page_walls( $wall );
+		return '<div ' . get_block_wrapper_attributes(
+			array(
+				'data-quickdrawn-wall' => $wall,
+				'data-quickdrawn-part' => $part,
+			)
+		) . '></div>';
+	}
+	if ( ! current_user_can( QUICKDRAWN_CAPABILITY ) ) {
+		return '';
+	}
+	$message = empty( $attributes['wall'] )
+		/* translators: %s: the title of a block, such as "Plan of a wall". */
+		? __( '%s: choose a wall in the settings of the block.', 'quickdrawn' )
+		/* translators: %s: the title of a block, such as "Plan of a wall". */
+		: __( '%s: this wall does not exist any more. Choose another in the settings of the block.', 'quickdrawn' );
+	return '<p ' . get_block_wrapper_attributes() . '>' . esc_html( sprintf( $message, $block->block_type->title ) ) . '</p>';
+}
+
+/**
+ * The wall of a block, or of a shortcode: the one chosen, or, on a site with one wall, that one; '' when it does not exist.
+ * A wall is saved with its data before it is listed: the test of its plan is only a safety net, for
  * data damaged in the database.
  */
 function quickdrawn_block_wall( $attributes ) {
@@ -79,7 +109,7 @@ function quickdrawn_block_wall( $attributes ) {
 	if ( '' === $id && 1 === count( $walls ) ) {
 		$id = (string) array_key_first( $walls );
 	}
-	return isset( $walls[ $id ] ) && null !== quickdrawn_wall_data( $id ) ? $id : '';
+	return isset( $walls[ $id ] ) && is_object( quickdrawn_json( quickdrawn_wall_data( $id )['plan'] ?? null ) ) ? $id : '';
 }
 
 /** The walls the page shows; $id adds one. */

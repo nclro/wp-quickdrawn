@@ -377,6 +377,7 @@ function quickdrawn_read_routes( $text, $plan ) {
 	if ( null === $routes ) {
 		return array(
 			'routes'   => null,
+			'placed'   => null,
 			'problems' => $problems,
 		);
 	}
@@ -427,6 +428,7 @@ function quickdrawn_read_routes( $text, $plan ) {
 	if ( quickdrawn_has_error( $problems ) ) {
 		return array(
 			'routes'   => null,
+			'placed'   => null,
 			'problems' => $problems,
 		);
 	}
@@ -539,16 +541,23 @@ function quickdrawn_only_fields( $value, $known, $place, &$problems ) {
 }
 
 /**
- * How many routes the routes give, as Quickdrawn counts them (wallRoutes.ts, routeCount): a multi-pitch
- * route has an entry on each of its pitches, so a route is told by its line, the number its pitch name
- * starts with, and its colours as written.
+ * How many routes a wall has, as a climber counts them, and as blocks/view.js lists them (wallRoutes): a
+ * multi-pitch route has an entry on each of its pitches, so a route is told by its line and the codes of
+ * its colours ("noir" on a pitch and "#231f20" on the next make one route). $routes: the text of
+ * routes.json, or null.
  */
-function quickdrawn_route_count( $routes ) {
+function quickdrawn_route_count( $routes, $plan ) {
+	$line_of = array();
+	foreach ( $plan->lines as $line ) {
+		foreach ( $line->pitches as $pitch ) {
+			$line_of[ $pitch ] = $line->id;
+		}
+	}
 	$routes_seen = array();
-	foreach ( $routes->pitches ?? array() as $route ) {
-		$pitch = quickdrawn_plain_name( quickdrawn_pitch_name( $route->pitch ) );
-		$line  = preg_match( '/^\d+/', $pitch, $match ) ? $match[0] : $pitch;
-		$routes_seen[ $line . ' ' . implode( '+', array_map( 'quickdrawn_plain_name', quickdrawn_written_colours( $route->color ) ) ) ] = true;
+	foreach ( null === $routes ? array() : (array) quickdrawn_read_routes( $routes, $plan )['placed'] as $route ) {
+		if ( isset( $line_of[ $route['pitch'] ] ) ) {
+			$routes_seen[ $line_of[ $route['pitch'] ] . ' ' . implode( '+', array_column( $route['colours'], 'hex' ) ) ] = true;
+		}
 	}
 	return count( $routes_seen );
 }

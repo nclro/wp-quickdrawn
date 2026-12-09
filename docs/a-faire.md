@@ -15,20 +15,7 @@ Le plan a été validé le 09/12/2026. Chaque étape suit le même déroulé :
 
 Rien n'entre dans `main` sans son accord.
 
-### Étape 2 : le bloc du plan (en cours, branche `bloc-plan`)
-
-- **Le bloc `quickdrawn/plan`**, avec son réglage « Mur ». Un bloc dont le mur n'existe plus (supprimé,
-  ou identifiant changé) le dit dans l'éditeur, et n'affiche rien aux visiteurs.
-- **Les données d'un mur posées une fois en fin de page**, en JSON.
-- **Le dessin** :
-  - les voies côte à côte, longueur par longueur (repris de Quickdrawn) ;
-  - les disques entourés des couleurs des voies, les moulinettes, les voies bicolores ;
-  - l'infobulle et la fiche de la ligne choisie ;
-  - les adresses `#ligne-12` et `#<mur>-ligne-12`.
-- **Les variables CSS `--quickdrawn-…`**, que chaque thème règle à sa façon.
-- **L'essai** sur grand écran et sur téléphone.
-
-### Étape 3 : les filtres, le tableau et les codes courts
+### Étape 3 : les filtres, le tableau et les codes courts (en cours, branche `filtres-tableau`)
 
 - **Les blocs `quickdrawn/filters` et `quickdrawn/table`.** Ils marchent avec le plan du même mur,
   n'importe où dans la page, ou seuls.

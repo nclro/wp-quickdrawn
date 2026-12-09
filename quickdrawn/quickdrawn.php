@@ -24,16 +24,18 @@ define( 'QUICKDRAWN_VERSION', '0.1.0' );
 /** Who can send, rename and delete the walls: the editors and the administrators. */
 define( 'QUICKDRAWN_CAPABILITY', 'edit_pages' );
 
-require_once __DIR__ . '/inc/validate.php';
-require_once __DIR__ . '/inc/data.php';
-require_once __DIR__ . '/inc/blocks.php';
-if ( is_admin() ) {
-	require_once __DIR__ . '/inc/admin.php';
-}
-
+// Before the blocks: their titles are translated when they are registered, on init too.
 add_action(
 	'init',
 	function () {
 		load_plugin_textdomain( 'quickdrawn', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 );
+
+require_once __DIR__ . '/inc/validate.php';
+require_once __DIR__ . '/inc/data.php';
+require_once __DIR__ . '/inc/blocks.php';
+require_once __DIR__ . '/inc/shortcodes.php';
+if ( is_admin() ) {
+	require_once __DIR__ . '/inc/admin.php';
+}
