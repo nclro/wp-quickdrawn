@@ -169,6 +169,6 @@ function quickdrawn_delete_wall( $id ) {
  * action quickdrawn_updated.
  */
 function quickdrawn_changed( $id ) {
-	do_action( 'wpfc_clear_all_cache' );
+	do_action( 'wpfc_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the action of WP Fastest Cache
 	do_action( 'quickdrawn_updated', $id );
 }

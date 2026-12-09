@@ -64,7 +64,8 @@ de WordPress, il ne fait rien.
 - **Les données venues d'un fichier sont revérifiées** par l'extension, même si Quickdrawn les a déjà
   vérifiées : `routes.json` peut avoir été modifié à la main.
 - **Rien n'est envoyé à un autre site** sans raison. Seule la recherche des mises à jour interroge GitHub,
-  au plus deux fois par jour.
+  quand WordPress cherche les mises à jour (deux fois par jour, et à l'ouverture des pages Extensions et Mises
+  à jour), sans lui donner l'adresse du site (`quickdrawn/inc/updates.php`). La section « External services » de `readme.txt` le dit.
 
 ## Les données
 
@@ -117,10 +118,10 @@ de WordPress, il ne fait rien.
 
 ## Les contrôles
 
-- **Plugin Check**, l'outil officiel de WordPress, avant chaque version. La CI de GitHub le lancera à chaque
+- **Plugin Check**, l'outil officiel de WordPress, avant chaque version. La CI de GitHub le lance à chaque
   envoi.
-- **`readme.txt` au format de WordPress** : Requires at least, Tested up to, Requires PHP, Stable tag,
-  License, puis les sections Description, Installation, Changelog.
+- **`readme.txt` au format de WordPress, en anglais** : Requires at least, Tested up to, Requires PHP,
+  Stable tag, License, puis les sections Description, Installation, Changelog.
 - **L'accessibilité** : tout se fait au clavier, les boutons ont un nom lisible par les lecteurs d'écran,
   les couleurs ne sont jamais la seule information (la couleur d'une voie est aussi écrite).
 - **Les plus anciennes versions annoncées** : les tests tournent avec la plus ancienne version de PHP

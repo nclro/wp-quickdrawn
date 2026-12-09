@@ -146,7 +146,7 @@ function quickdrawn_show_check( $check ) {
  */
 function quickdrawn_check() {
 	quickdrawn_authorize( 'quickdrawn_check' );
-	$wall      = isset( $_POST['wall'] ) && '' !== $_POST['wall'] ? quickdrawn_requested_wall() : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only compared with ''
+	$wall      = isset( $_POST['wall'] ) && '' !== $_POST['wall'] ? quickdrawn_requested_wall() : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- checked by quickdrawn_authorize(); only compared with ''
 	$upload    = quickdrawn_uploaded( $wall );
 	$extension = strtolower( pathinfo( $upload['name'], PATHINFO_EXTENSION ) );
 	if ( 'zip' === $extension ) {
@@ -245,12 +245,12 @@ function quickdrawn_save() {
 	if ( ! $check || quickdrawn_has_error( $check['problems'] ) ) {
 		quickdrawn_back( 'expired' );
 	}
-	if ( ! hash_equals( quickdrawn_fingerprint( $check ), sanitize_key( wp_unslash( $_POST['fingerprint'] ?? '' ) ) ) ) {
+	if ( ! hash_equals( quickdrawn_fingerprint( $check ), sanitize_key( wp_unslash( $_POST['fingerprint'] ?? '' ) ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by quickdrawn_authorize()
 		quickdrawn_back( 'other-check', '', array( 'step' => 'check' ) );
 	}
 	$walls = quickdrawn_walls();
 	if ( '' === $check['wall'] ) {
-		$name    = sanitize_text_field( wp_unslash( $_POST['wall_name'] ?? '' ) );
+		$name    = sanitize_text_field( wp_unslash( $_POST['wall_name'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by quickdrawn_authorize()
 		$id      = quickdrawn_typed_id();
 		$refusal = '' === $name ? 'no-name' : quickdrawn_id_refusal( $id );
 		if ( '' !== $refusal ) {
@@ -302,7 +302,7 @@ function quickdrawn_download() {
 function quickdrawn_rename() {
 	quickdrawn_authorize( 'quickdrawn_rename' );
 	$wall = quickdrawn_requested_wall();
-	$name = sanitize_text_field( wp_unslash( $_POST['wall_name'] ?? '' ) );
+	$name = sanitize_text_field( wp_unslash( $_POST['wall_name'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by quickdrawn_authorize()
 	if ( '' !== $name ) {
 		quickdrawn_rename_wall( $wall, $name );
 	}

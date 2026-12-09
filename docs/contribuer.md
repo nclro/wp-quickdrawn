@@ -56,7 +56,9 @@ git config --local core.hooksPath tools/git-hooks
 
   **L'extension ne peut pas y être supprimée** (Extensions > Supprimer) : son dossier est celui du dépôt,
   que WordPress effacerait. Une petite extension ajoutée par `blueprint.json` (`quickdrawn-keep.php`)
-  arrête la suppression, après la désinstallation, qui efface les murs. La désactiver ne risque rien.
+  arrête la suppression, après la désinstallation, qui efface les murs. La désactiver ne risque rien. Elle
+  refuse aussi une mise à jour de l'extension, qui viderait ce dossier : WordPress en propose une dès que
+  la dernière version publiée est plus récente que celle du dépôt.
 - **Les contrôles** : `sh tools/check.sh` vérifie la syntaxe de chaque fichier PHP, lance les tests
   (`tests/validate.php`) et fabrique l'aperçu, sous PHP 7.4 et sous la dernière version, par Docker. Il lance
   ensuite les tests du JS des blocs (`tests/view.test.js`) : le dessin du plan, le compte des voies, la
@@ -105,9 +107,11 @@ git config --local core.hooksPath tools/git-hooks
   code, et les messages des scripts.
 - **Les textes affichés par l'extension** sont écrits en anglais, et leur traduction française est
   fournie dans l'extension. WordPress choisit la langue du site.
-- **La documentation est en français** : le nom et le texte des fichiers `.md`, `README.md` et
-  `readme.txt`. Elle est rédigée pour une personne non développeuse qui maintient un site. Tous les fichiers
-  `.md` vont dans `docs/`, avec un nom en minuscules, sauf `README.md` et `CLAUDE.md`, à la racine.
+- **La documentation est en français** : le nom et le texte des fichiers `.md` et de `README.md`. Elle est
+  rédigée pour une personne non développeuse qui maintient un site. Tous les fichiers `.md` vont dans
+  `docs/`, avec un nom en minuscules, sauf `README.md` et `CLAUDE.md`, à la racine.
+- **Sauf `quickdrawn/readme.txt`, en anglais** : wordpress.org l'exige, et Plugin Check le vérifie. Son
+  journal des versions, repris dans les releases, l'est aussi.
 - **Les messages de commit sont en français.**
 - Pas d'écriture inclusive : « ouvreur », jamais « ouvreur·se ».
 
@@ -178,3 +182,47 @@ git config --local core.hooksPath tools/git-hooks
   commit, sans s'ajouter à la nature.
 - **L'identité git** (`user.name`, `user.email`) se règle dans le dépôt, sans `--global`, avec l'adresse
   noreply de GitHub.
+
+## La CI de GitHub
+
+À chaque envoi sur GitHub, la CI (`.github/workflows/ci.yml`) :
+
+- lance `tools/check.sh` : PHP 7.4 et la dernière version, les tests du JS et des crochets git, et le même
+  numéro de version aux trois endroits où il est écrit ;
+- lance Plugin Check, l'outil officiel de WordPress. Ses refus de tout ce qui change les mises à jour
+  (`plugin_updater_detected`) y sont ignorés : l'en-tête `Update URI` et la recherche des mises à jour sur
+  GitHub, interdits aux extensions publiées sur wordpress.org, ce que celle-ci n'est pas. Ce réglage ne
+  peut pas être plus fin : un autre code de ce genre, ajouté plus tard, passerait aussi ;
+- fabrique `quickdrawn.zip`, téléchargeable pendant 90 jours depuis la page de ce passage de la CI (onglet
+  Actions du dépôt).
+
+Sur `main`, elle publie aussi l'aperçu sur GitHub Pages, <https://nclro.github.io/wp-quickdrawn/>, si le
+dépôt est public : avec le compte gratuit de GitHub, Pages ne sert pas un dépôt privé.
+
+**Quand une nouvelle version de WordPress sort**, Plugin Check échoue à chaque envoi (« Tested up to ») :
+l'aperçu et les versions ne sont plus publiés. Il faut essayer l'extension avec elle (le WordPress d'essai
+prend toujours la dernière), puis changer `Tested up to` dans `quickdrawn/readme.txt`.
+
+## Publier une version
+
+1. `sh tools/version.sh X.Y.Z` écrit le nouveau numéro aux trois endroits : l'en-tête de
+   `quickdrawn/quickdrawn.php`, sa constante `QUICKDRAWN_VERSION` et `Stable tag` dans
+   `quickdrawn/readme.txt`. Sans numéro, il affiche celui du moment. Le choix du numéro est expliqué dans
+   `docs/bonnes-pratiques.md`.
+2. Écrire en anglais ce qui change, dans `quickdrawn/readme.txt`, sous `== Changelog ==`, dans une section
+   `= X.Y.Z =` placée en tête.
+3. Le commit « [données+doc] Version : X.Y.Z ».
+4. La fusion dans `main`, à la demande de la personne qui tient le projet.
+5. L'étiquette, depuis `main` : `git tag vX.Y.Z`, puis `git push origin vX.Y.Z`.
+
+La CI refait alors tous les contrôles. Elle vérifie que l'étiquette est sur `main`, qu'elle est bien le
+numéro écrit dans les fichiers, et que le journal de cette version existe, puis elle crée la release :
+`quickdrawn.zip`, ce journal, et les versions de WordPress et de PHP qu'il faut (`Requires at least`,
+`Requires PHP` de `readme.txt`). Un site qui n'a pas ces versions ne se voit pas proposer la mise à jour.
+
+Les sites qui ont l'extension voient la mise à jour dans les 12 heures au plus : WordPress cherche les
+mises à jour deux fois par jour. Dans Tableau de bord > Mises à jour, « Vérifier à nouveau » interroge
+GitHub tout de suite.
+
+Pour un zip fait à la main : `sh tools/zip.sh` fabrique `quickdrawn.zip` à partir du dernier commit, sans
+les changements qui ne sont pas commités. Le `.gitignore` l'exclut de git.

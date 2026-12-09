@@ -59,9 +59,11 @@ add_action(
 	5
 );
 
-// After an update of the extension, the pages a cache keeps are made again once: they hold its data and the version of its scripts.
+// After an update of the extension, the pages a cache keeps are made again once: they hold its data and the
+// version of its scripts. At the first request a cache does not serve, however the update was made: after an
+// automatic one, WordPress loads the home page itself, with the new code, to see that it does not fail.
 add_action(
-	'admin_init',
+	'init',
 	function () {
 		if ( get_option( 'quickdrawn_version' ) !== QUICKDRAWN_VERSION ) {
 			update_option( 'quickdrawn_version', QUICKDRAWN_VERSION );

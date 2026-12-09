@@ -1,0 +1,56 @@
+=== Quickdrawn ===
+Contributors: nclro
+Tags: climbing, climbing wall, topo, routes, map
+Requires at least: 6.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPL-3.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+Shows the topo of a climbing wall drawn with Quickdrawn: the plan to click, the filters and the table of its routes.
+
+== Description ==
+
+[Quickdrawn](https://nclro.github.io/quickdrawn/) marks the quickdraws and the anchors on a picture of a
+climbing wall, then exports a `.zip` archive. This plugin reads the archive and shows the topo of the
+wall on the site, in three blocks to put anywhere in a page:
+
+* **Plan of a wall**: the picture of the wall, with its lines and their routes. A line is chosen by a click,
+  or by the address of the page (`#ligne-12`).
+* **Route filters**: a search, the line, a slider of the grades and the profile of the routes.
+* **Route table**: a row for each route, sorted by any column, shown as cards on a phone.
+
+Two shortcodes give the numbers of a wall in a text: `[quickdrawn lines]` lines and `[quickdrawn routes]`
+routes.
+
+A site can have several walls. The colours follow the theme of the site, and can be set by CSS variables.
+
+See the preview: [the topo of an example wall](https://nclro.github.io/wp-quickdrawn/).
+
+The plugin is in English and in French.
+
+== Installation ==
+
+1. Download `quickdrawn.zip` from [the last release](https://github.com/nclro/wp-quickdrawn/releases/latest).
+2. In WordPress, go to Plugins > Add New Plugin > Upload Plugin, choose the file, then activate the
+   plugin.
+3. In the Quickdrawn menu, send the archive exported by Quickdrawn.
+4. In a page, add the blocks of the wall.
+
+The next versions are installed as those of other plugins, from Dashboard > Updates.
+
+== External services ==
+
+To offer its updates, the plugin asks GitHub (api.github.com) for the number of its last version when
+WordPress looks for updates: twice a day, and when the Plugins or Updates pages are opened. The request
+holds no data of the site; GitHub only sees, as for any connection, the address of the server. See the
+[terms of service](https://docs.github.com/site-policy/github-terms/github-terms-of-service) and the
+[privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
+of GitHub.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version: the plan, the filters and the table of the routes of one or several walls, the shortcodes
+  and the Quickdrawn menu.

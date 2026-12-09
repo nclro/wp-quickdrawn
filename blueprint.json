@@ -5,7 +5,7 @@
 		{
 			"step": "writeFile",
 			"path": "/wordpress/wp-content/mu-plugins/quickdrawn-keep.php",
-			"data": "<?php\n// The extension here is the folder of the repository, mounted: deleting it would delete the code.\nadd_action(\n\t'delete_plugin',\n\tfunction ( $file ) {\n\t\tif ( 'quickdrawn/quickdrawn.php' === $file ) {\n\t\t\twp_die( 'Not deleted: in this WordPress for trials, the folder of the extension is that of its repository. Deactivate it instead.' );\n\t\t}\n\t}\n);\n"
+			"data": "<?php\n// The extension here is the folder of the repository, mounted: deleting it, or replacing it, would delete the code.\nadd_action(\n\t'delete_plugin',\n\tfunction ( $file ) {\n\t\tif ( 'quickdrawn/quickdrawn.php' === $file ) {\n\t\t\twp_die( 'Not deleted: in this WordPress for trials, the folder of the extension is that of its repository. Deactivate it instead.' );\n\t\t}\n\t}\n);\n// An update, or a zip sent to replace the installed version, would empty the folder: refused before anything is deleted.\nadd_filter(\n\t'upgrader_source_selection',\n\tfunction ( $source ) {\n\t\treturn is_string( $source ) && 'quickdrawn' === basename( $source ) ? new WP_Error( 'quickdrawn_keep', 'Not replaced: in this WordPress for trials, the folder of the extension is that of its repository.' ) : $source;\n\t}\n);\n"
 		},
 		{
 			"step": "setSiteLanguage",

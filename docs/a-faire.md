@@ -15,7 +15,7 @@ Le plan a été validé le 09/12/2026. Chaque étape suit le même déroulé :
 
 Rien n'entre dans `main` sans son accord.
 
-### Étape 5 : la CI, GitHub Pages et les releases
+### Étape 5 : la CI, GitHub Pages et les releases (en cours, branche `ci`)
 
 - **À chaque envoi** :
   - la syntaxe PHP et les tests, sous PHP 7.4 et la dernière version ;
@@ -28,8 +28,9 @@ Rien n'entre dans `main` sans son accord.
 - **Pour une étiquette `vX.Y.Z`** : une release avec `quickdrawn.zip` et le journal de la version.
 - **`tools/version.sh`**, pour changer le numéro de version.
 - **Les mises à jour automatiques** des sites depuis les releases GitHub. Après une mise à jour, vider le
-  cache des pages tout de suite (crochet `upgrader_process_complete`) : aujourd'hui, il ne l'est qu'à la
-  première visite de l'administration, et les pages gardent jusque-là l'ancienne version des scripts.
+  cache des pages tout de suite, à la première requête que le cache ne sert pas : aujourd'hui, il ne l'est
+  qu'à la première visite de l'administration, et les pages gardent jusque-là l'ancienne version des
+  scripts.
 - **`README.md`**, avec un lien vers l'aperçu, et **`readme.txt`**.
 - **`docs/contribuer.md`** : comment faire une release.
 

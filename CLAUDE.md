@@ -18,6 +18,7 @@ git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
 - L'étape 2, le bloc du plan, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 3, les filtres, le tableau et les codes courts, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 4, l'aperçu statique et les variables CSS, est terminée et dans `main` depuis le 09/12/2026.
+- L'étape 5, la CI, GitHub Pages et les releases, est en cours sur la branche `ci`.
 - La version de l'extension part de **0.1.0**. Elle passera en 1.0.0 quand l'extension sera mise en service
   sur le site du club, à la place de l'extension actuelle.
 
@@ -87,8 +88,10 @@ Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie 
     de code (`tools/`, `example/`…) et les messages des scripts ;
   - **les textes affichés par l'extension** sont écrits en anglais, et leur traduction française est
     fournie dans l'extension. WordPress les montre dans la langue du site ;
-  - **la documentation est en français** : le nom et le texte des fichiers `.md`, `README.md` et
-    `readme.txt`. Elle est rédigée pour une personne non développeuse qui maintient le site ;
+  - **la documentation est en français** : le nom et le texte des fichiers `.md` et de `README.md`. Elle
+    est rédigée pour une personne non développeuse qui maintient le site ;
+  - **sauf `quickdrawn/readme.txt`, en anglais**, comme l'exigent wordpress.org et Plugin Check (décidé le
+    09/12/2026). Son journal des versions, repris dans les releases, l'est aussi ;
   - **les messages de commit sont en français** ;
   - pas d'écriture inclusive : « ouvreur », jamais « ouvreur·se ».
 - **La documentation va dans `docs/`**, avec des noms de fichiers en minuscules (`docs/contribuer.md`,
