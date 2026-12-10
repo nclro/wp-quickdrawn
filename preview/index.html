@@ -12,28 +12,25 @@
 <body>
 <header>
   <nav class="choices">
-    <a href="?lang=en" lang="en">English</a> · <a href="?lang=fr" lang="fr">Français</a><br>
-    <span class="en">Theme:</span><span class="fr">Thème&nbsp;:</span>
-    <a href="?css="><span class="en">none</span><span class="fr">aucun</span></a> ·
-    <a href="?css=example-theme.css"><span class="en">example</span><span class="fr">exemple</span></a>
+    <a href="?lang=en" lang="en">English</a> · <a href="?lang=fr" lang="fr">Français</a>
   </nav>
   <h1 class="en">Quickdrawn for WordPress</h1>
   <h1 class="fr">Quickdrawn pour WordPress</h1>
   <p class="en">An extension for WordPress that shows climbing walls on a site, from the archive
     <a href="https://nclro.github.io/quickdrawn/">Quickdrawn</a> exports: the plan of a wall with its routes drawn
     line by line, filters, and the table of its routes. Below, the example of Quickdrawn, an invented wall, as a
-    page of a site shows it with the three blocks of the extension, in a theme that gives them no colours.</p>
+    page of a site shows it with the three blocks of the extension.</p>
   <p class="fr">Une extension pour WordPress qui affiche des murs d’escalade sur un site, à partir de l’archive
     exportée par <a href="https://nclro.github.io/quickdrawn/">Quickdrawn</a>&nbsp;: le plan d’un mur avec ses voies
     dessinées ligne par ligne, des filtres, et le tableau de ses voies. Ci-dessous, l’exemple de Quickdrawn, un mur
-    inventé, tel qu’une page d’un site le montre avec les trois blocs de l’extension, dans un thème qui ne leur
-    donne pas de couleurs.</p>
+    inventé, tel qu’une page d’un site le montre avec les trois blocs de l’extension.</p>
   <p class="en"><a href="https://github.com/nclro/wp-quickdrawn">The extension on GitHub</a> ·
     <a href="variables.html">Its CSS variables</a>, to give it the colours of a theme</p>
   <p class="fr"><a href="https://github.com/nclro/wp-quickdrawn">L’extension sur GitHub</a> ·
     <a href="variables.html">Ses variables CSS</a>, pour lui donner les couleurs d’un thème</p>
 </header>
 <main>
+  {{theme}}
   <p class="en">This wall has {{lines}} lines and {{routes}} routes. Choose a line on the plan to see its routes.</p>
   <p class="fr">Ce mur a {{lines}} lignes et {{routes}} voies. Choisissez une ligne sur le plan pour voir ses voies.</p>
   <div class="wp-block-quickdrawn-plan" data-quickdrawn-wall="example" data-quickdrawn-part="plan"></div>

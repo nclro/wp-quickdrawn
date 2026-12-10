@@ -1,7 +1,8 @@
 <?php
 /**
  * Makes the preview of the extension, without WordPress, in _site/ or in the folder given: the pages of
- * preview/, filled with the example wall (example/) as a site writes it in its pages, then what they load:
+ * preview/, filled with the example wall (example/) as a site writes it in its pages and with the choice of the
+ * theme they share (preview/theme-choice.html), then what they load:
  * blocks/view.js, blocks/view.css, the image, and the other files of preview/. The routes are placed by the
  * PHP of the extension (quickdrawn_page_routes), as on a site; an example with a problem stops it.
  * Run: sh tools/preview.sh (by PHP, or by Docker without it).
@@ -56,11 +57,13 @@ $data   = array(
 	'plan'   => $plan,
 	'routes' => quickdrawn_page_routes( $routes_text, $plan ),
 );
+$theme_choice = "$root/preview/theme-choice.html";
 // The French of blocks/view.js, in the file WordPress gives it from (named by the md5 of its path).
 $french = json_decode( file_get_contents( $root . '/quickdrawn/languages/quickdrawn-fr_FR-' . md5( 'blocks/view.js' ) . '.json' ) );
 $fill   = array(
 	'{{data}}'        => $script( 'data-quickdrawn-data="example"', $data ),
 	'{{translation}}' => $script( 'id="quickdrawn-fr"', $french->locale_data->messages ),
+	'{{theme}}'       => rtrim( file_get_contents( $theme_choice ) ),
 );
 // What the shortcodes show, {{lines}} and {{routes}}.
 foreach ( quickdrawn_shortcodes() as $name => $shortcode ) {
@@ -68,7 +71,7 @@ foreach ( quickdrawn_shortcodes() as $name => $shortcode ) {
 }
 
 is_dir( $site ) || mkdir( $site, 0777, true );
-$files = array_merge( array( "$root/quickdrawn/blocks/view.js", "$root/quickdrawn/blocks/view.css", "$root/example/plan.webp" ), glob( "$root/preview/*" ) );
+$files = array_merge( array( "$root/quickdrawn/blocks/view.js", "$root/quickdrawn/blocks/view.css", "$root/example/plan.webp" ), array_diff( glob( "$root/preview/*" ), array( $theme_choice ) ) );
 foreach ( $files as $file ) {
 	$target = $site . '/' . basename( $file );
 	if ( '.html' === substr( $file, -5 ) ) {

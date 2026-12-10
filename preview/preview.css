@@ -10,6 +10,13 @@ html:lang(fr) .en, html:not(:lang(fr)) .fr { display: none; }
 header { padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
 [data-quickdrawn-wall] { margin: 24px 0; }
 pre { overflow-x: auto; padding: 12px 16px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); }
+/* The choice of the theme (theme-choice.html), above the blocks: the one loaded is marked, and said what it is. */
+.theme-choice { margin: 20px 0; }
+.theme-choice a[aria-current] { color: inherit; font-weight: 700; text-decoration: none; pointer-events: none; }
+.theme-choice a[aria-current]::before { content: "✓ " / ""; }
+.theme-choice p { margin: 4px 0 0; font-size: .9em; opacity: .8; }
+.theme-choice:not(:has(a.theme-none[aria-current])) p.theme-none,
+.theme-choice:not(:has(a.theme-example[aria-current])) p.theme-example { display: none; }
 
 /* ---------- The page of the variables ---------- */
 

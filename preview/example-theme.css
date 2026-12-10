@@ -1,7 +1,7 @@
 /*
  * An example of what a theme can give the blocks of the extension (docs/variables-css.md): its colours, by
  * the variables --quickdrawn-…, then its own look, by the classes. Loaded after blocks/view.css, its rules
- * win over those of the same weight. The preview shows it with "Theme: example".
+ * win over those of the same weight. The preview shows it with "Theme of the page: example".
  */
 
 /* The colours */

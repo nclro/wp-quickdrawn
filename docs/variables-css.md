@@ -12,8 +12,8 @@ qu'on la touche.
 
 Un thème d'exemple, `preview/example-theme.css`, montre ce qu'on peut obtenir : des couleurs, puis une
 autre allure, avec des tailles fixes, des titres en petites majuscules, les cotations sur la couleur de leur
-voie et les consignes en pastilles. L'aperçu le montre avec le lien « Thème : exemple ». Il peut servir de
-point de départ, à recopier dans le CSS du site puis à adapter.
+voie et les consignes en pastilles. L'aperçu le montre avec le choix « Thème de la page : exemple », au-dessus
+des blocs. Il peut servir de point de départ, à recopier dans le CSS du site puis à adapter.
 
 ## Les neuf variables
 

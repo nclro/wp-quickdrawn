@@ -27,17 +27,22 @@
     },
   };
 
-  const css = asked.get('css');
-  if (css && new URL(css, location.href).origin === location.origin) {
-    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: css }));
-  }
+  // By its full address, so that ./example-theme.css is the choice example-theme.css too.
+  const sheetOf = (css) => {
+    const address = css ? URL.parse(css, location.href) : null;
+    return address?.origin === location.origin ? address.href : '';
+  };
+  const sheet = sheetOf(asked.get('css'));
+  if (sheet) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: sheet }));
 
   // The links between the pages, and those of the choices, keep what the address asks; an empty value
   // (?css=) takes it away.
   document.addEventListener('DOMContentLoaded', () => {
     for (const link of document.querySelectorAll('a[href^="?"], a[href$=".html"]')) {
       const params = new URLSearchParams(location.search);
-      new URLSearchParams(link.search).forEach((value, key) => (value ? params.set(key, value) : params.delete(key)));
+      const asks = new URLSearchParams(link.search);
+      if (asks.has('css') && sheetOf(asks.get('css')) === sheet) link.setAttribute('aria-current', 'true');
+      asks.forEach((value, key) => (value ? params.set(key, value) : params.delete(key)));
       link.search = params.toString();
     }
   });
