@@ -4,13 +4,6 @@ Les travaux prévus, et pas encore faits. Ce qui est fait sort de la liste.
 
 ## Plus tard
 
-- **La mise en service sur le site du club**, à la place de l'extension actuelle, en version 1.0.0 :
-  1. exporter le mur depuis Quickdrawn ;
-  2. installer l'extension et envoyer l'archive ;
-  3. refaire la page du topo avec les trois blocs ;
-  4. vérifier les adresses `#ligne-12` ;
-  5. donner ses couleurs au thème ;
-  6. désactiver l'ancienne extension.
 - **Une composition « Topo – <nom du mur> » par mur**, créée par l'extension : un titre, la phrase avec
   les codes courts, le plan, la légende, les filtres et le tableau, en un clic, avec des textes à
   modifier.

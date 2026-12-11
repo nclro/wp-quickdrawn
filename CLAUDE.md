@@ -19,8 +19,8 @@ git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
 - L'étape 3, les filtres, le tableau et les codes courts, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 4, l'aperçu statique et les variables CSS, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 5, la CI, GitHub Pages et les releases, est terminée et dans `main` depuis le 09/12/2026.
-- La version de l'extension part de **0.1.0**. Elle passera en 1.0.0 quand l'extension sera mise en service
-  sur le site du club, à la place de l'extension actuelle.
+- La version **1.0.0** est en service sur le site du club depuis le 11/12/2026, à la place de l'ancienne
+  extension.
 
 ## Le lien avec Quickdrawn
 
