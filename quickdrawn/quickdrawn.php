@@ -3,7 +3,7 @@
  * Plugin Name:       Quickdrawn
  * Plugin URI:        https://github.com/nclro/wp-quickdrawn
  * Description:       Shows the topo of climbing walls drawn with Quickdrawn: send the archive it exports in the Quickdrawn menu.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Author:            nclro
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The version of the extension, the same as in the header above. */
-define( 'QUICKDRAWN_VERSION', '0.1.0' );
+define( 'QUICKDRAWN_VERSION', '1.0.0' );
 /** Who can send, rename and delete the walls: the editors and the administrators. */
 define( 'QUICKDRAWN_CAPABILITY', 'edit_pages' );
 

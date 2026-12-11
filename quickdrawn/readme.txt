@@ -4,7 +4,7 @@ Tags: climbing, climbing wall, topo, routes, map
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,11 @@ holds no data of the site; GitHub only sees, as for any connection, the address 
 of GitHub.
 
 == Changelog ==
+
+= 1.0.0 =
+* First stable version.
+* A theme can set the gap between the traits of the routes drawn side by side on the plan, with the CSS
+  variable --quickdrawn-trait-gap.
 
 = 0.1.0 =
 * First version: the plan, the filters and the table of the routes of one or several walls, the shortcodes
