@@ -44,7 +44,8 @@ L'extension lit cette archive, ou `routes.json` seul quand on ne change que les 
 
 ## Ce qui ne se publie jamais
 
-Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie jamais ») :
+Les règles de Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie jamais »), sans sa liste de mots
+interdits, abandonnée ici le 11/12/2026 :
 
 - **Tout dossier hors git a un nom qui commence par `_`** (règle `_*/` du `.gitignore`).
 - **Aucune information sur le club ni sur sa salle dans un fichier suivi par git** :
@@ -54,30 +55,15 @@ Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie 
   - ni le plan de la salle, ni une image qui en est tirée.
 
   On écrit « le club », « le site du club », et des noms inventés dans les exemples (« Grand mur »).
-- **Les informations sur le club ne vont que dans les dossiers en `_`**, pas même dans ce fichier, qui est
+- **Les informations sur le club ne vont dans aucun fichier suivi par git**, pas même celui-ci, qui est
   publié (règle de Quickdrawn, décidée le 06/12/2026).
-- **Avant chaque commit et chaque push**, ces commandes ne doivent rien trouver (la liste des mots est
-  elle-même hors git) :
-
-  ```sh
-  git grep -i -E --cached -f _exemples/mots-interdits.txt
-  git grep -i -E --untracked -f _exemples/mots-interdits.txt
-  git ls-files --cached --others --exclude-standard | grep -i -E -f _exemples/mots-interdits.txt
-  ```
-
-  Les deux premières cherchent dans le contenu des fichiers, prêts à être commités puis tous les autres ; la
-  troisième dans leurs noms. Les crochets de `tools/git-hooks/`, activés par
-  `git config --local core.hooksPath tools/git-hooks`, font ces contrôles tout seuls et bloquent au moindre
-  problème :
-  - `pre-commit` vérifie les adresses de l'auteur et du committer, puis lance ces trois commandes, fichiers
-    binaires compris ;
-  - `commit-msg` vérifie la forme du message, l'absence de trace de Claude, et les mots interdits du
-    message ;
-  - `pre-push` refait tout cela pour chaque commit envoyé, et vérifie le nom des branches et des
-    étiquettes. C'est la dernière barrière pour ce qui entre dans l'historique sans passer par les deux
-    autres crochets : cherry-pick, rebase, fusion, `--no-verify`.
-
-  Regarder aussi ce que montre chaque image ajoutée.
+- **Rien ne cherche plus le nom du club** : relire chaque fichier ajouté, et regarder ce que montre chaque
+  image. Les crochets de `tools/git-hooks/`, activés par `git config --local core.hooksPath tools/git-hooks`,
+  bloquent le reste :
+  - `pre-commit` vérifie les adresses de l'auteur et du committer ;
+  - `commit-msg` vérifie la forme du message et l'absence de trace de Claude ;
+  - `pre-push` refait tout cela pour chaque commit envoyé. C'est la dernière barrière pour ce qui entre dans
+    l'historique sans passer par les deux autres crochets : cherry-pick, rebase, fusion, `--no-verify`.
 - `CLAUDE.local.md` est ignoré par le `.gitignore` ; `.claude/` est exclu par `.git/info/exclude` (règle
   locale).
 

@@ -30,17 +30,16 @@ git config --local core.hooksPath tools/git-hooks
   vrai nom ; l'adresse est celle que GitHub fournit pour ne pas publier la vôtre. Elle figure dans les
   réglages du compte GitHub, rubrique « Emails ».
 - **Le dernier réglage active les contrôles de `tools/git-hooks/`** :
-  - `pre-commit`, avant chaque commit, vérifie les adresses de l'auteur et du committer, puis cherche les
-    mots à ne jamais publier dans le contenu et dans le nom des fichiers (voir plus bas) ;
-  - `commit-msg` vérifie la forme du message, et qu'il ne contient aucun de ces mots ;
-  - `pre-push`, avant chaque envoi sur GitHub, refait tout cela pour chaque commit envoyé, et vérifie le
-    nom des branches et des étiquettes. Il rattrape ce qui est entré dans l'historique sans passer par
-    les deux autres : cherry-pick, rebase, fusion, `--no-verify`.
+  - `pre-commit`, avant chaque commit, vérifie les adresses de l'auteur et du committer ;
+  - `commit-msg` vérifie la forme du message ;
+  - `pre-push`, avant chaque envoi sur GitHub, refait tout cela pour chaque commit envoyé. Il rattrape ce
+    qui est entré dans l'historique sans passer par les deux autres : cherry-pick, rebase, fusion,
+    `--no-verify`.
 
   Un commit ou un envoi qui ne passe pas est refusé, avec la raison.
 - **Les crochets s'essaient** avec `sh tests/git-hooks.sh`, à relancer après toute modification de
-  `tools/git-hooks/`. Le script crée des dépôts jetables, avec des mots interdits inventés, et vérifie
-  que chaque cas est accepté ou refusé pour la bonne raison.
+  `tools/git-hooks/`. Le script crée des dépôts jetables et vérifie que chaque cas est accepté ou refusé
+  pour la bonne raison.
 
 ## Essayer l'extension
 
@@ -155,24 +154,8 @@ git config --local core.hooksPath tools/git-hooks
 
   On écrit « le club », « le site du club », et des noms inventés dans les exemples (« Grand mur »). Les
   données d'essai viennent de l'exemple publié de Quickdrawn, ou sont inventées.
-- **Les mots à ne jamais publier** sont listés, un par ligne, dans `_exemples/mots-interdits.txt`, une
-  liste elle-même hors git. Avant chaque commit, ces commandes ne doivent rien trouver :
-
-  ```sh
-  git grep -i -E --cached -f _exemples/mots-interdits.txt
-  git grep -i -E --untracked -f _exemples/mots-interdits.txt
-  git ls-files --cached --others --exclude-standard | grep -i -E -f _exemples/mots-interdits.txt
-  ```
-
-  Les deux premières cherchent dans le contenu des fichiers : ceux qui sont prêts à être commités, puis
-  tous les autres, fichiers binaires compris (le texte caché dans une image ou un PDF). La troisième
-  cherche dans leurs noms. Les crochets les lancent tout seuls. Sans la liste, ils le signalent et
-  laissent passer. Une liste qui fausserait la recherche bloque tout : une liste vide, une ligne qui
-  trouve n'importe quel texte (une ligne vide, `.*`, `mot|`), une expression mal écrite, ou des fins de
-  ligne Windows.
-- **Ce que ces commandes ne voient pas** se vérifie à la main :
-  - ce que montrent les images : on regarde chacune ;
-  - le contenu des archives : `*.zip` et `*.quickdrawn` sont exclus par le `.gitignore`.
+- **Rien ne le vérifie tout seul** : on relit chaque fichier ajouté, et on regarde ce que montre chaque
+  image. Les archives restent hors de git : `*.zip` et `*.quickdrawn` sont exclus par le `.gitignore`.
 - **Les fichiers propres à un poste ou à un outil personnel** restent hors de git. Le `.gitignore` publié
   exclut les plus courants (réglages d'IntelliJ IDEA, sauvegardes d'éditeur, consignes privées de Claude
   Code) ; chacun exclut les autres chez soi, dans `.git/info/exclude`.
@@ -181,7 +164,7 @@ git config --local core.hooksPath tools/git-hooks
 - **Un fichier envoyé une fois reste visible** dans l'historique du dépôt public. Tout l'historique a été
   vérifié avant le premier envoi sur GitHub, le 09/12/2026 : le contenu de chaque commit, les messages,
   les noms et adresses des auteurs, les noms des branches, chaque image. Depuis, le crochet `pre-push`
-  contrôle chaque commit envoyé.
+  contrôle les adresses et le message de chaque commit envoyé.
 
 ## Git
 

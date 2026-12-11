@@ -1,7 +1,6 @@
 #!/bin/sh
 # Tries the hooks of tools/git-hooks/ in throwaway repositories: each case must be accepted, or refused
 # for the reason expected. Run it after any change to the hooks: sh tests/git-hooks.sh
-# The forbidden words of these tests are made up; the real list is never read.
 
 HOOKS=$(cd "$(dirname "$0")/../tools/git-hooks" && pwd) || exit 1
 BASE=$(mktemp -d) || exit 1
@@ -53,12 +52,10 @@ NNBSP=$(printf '\342\200\257')
 ROBOT=$(printf '\360\237\244\226')
 
 git init -q -b main repo && cd repo || exit 1
-mkdir tools _exemples && cp -r "$HOOKS" tools/git-hooks || exit 1
+mkdir tools && cp -r "$HOOKS" tools/git-hooks || exit 1
 git config core.hooksPath tools/git-hooks
 git config user.name test
 git config user.email "$NOREPLY"
-printf 'secretword\nzorglub\n' > _exemples/mots-interdits.txt
-printf '_*/\n' > .gitignore
 git add -A
 accepts "first commit" commit -m "[outils] Test : start"
 
@@ -75,35 +72,6 @@ echo b > b.txt
 git add b.txt
 refuses "--amend of a commit with a private author" GIT_AUTHOR_IDENT commit --amend --no-edit
 git reset -q --hard HEAD~1
-echo "a secretword" > s.txt
-git add s.txt
-refuses "word in a staged file" "files to commit" commit -m "[doc] Test : s"
-git rm -q --cached s.txt
-refuses "word in an untracked file" "working files" commit --allow-empty -m "[doc] Test : s"
-rm s.txt
-echo x > "été-zorglub.txt"
-refuses "word in an accented file name" "file names" commit --allow-empty -m "[doc] Test : name"
-rm "été-zorglub.txt"
-printf 'RIFF\000\000WEBP\000XMP secretword\000' > img.webp
-git add img.webp
-refuses "word in the metadata of a binary file" "files to commit" commit -m "[doc] Test : image"
-git rm -q -f img.webp
-printf 'foo(bar\nzorglub\n' > _exemples/mots-interdits.txt
-refuses "malformed list" "search failed" commit --allow-empty -m "[doc] Test : list"
-: > _exemples/mots-interdits.txt
-refuses "empty list" "empty" commit --allow-empty -m "[doc] Test : empty"
-printf 'secretword\n\nzorglub\n' > _exemples/mots-interdits.txt
-refuses "list with an empty line" "empty line" commit --allow-empty -m "[doc] Test : empty line"
-printf 'secretword|\nzorglub\n' > _exemples/mots-interdits.txt
-refuses "list with a line that matches any text" "matches any text" commit --allow-empty -m "[doc] Test : any"
-printf 'secretword\r\nzorglub\r\n' > _exemples/mots-interdits.txt
-refuses "list with Windows line endings" "Windows line endings" commit --allow-empty -m "[doc] Test : CRLF"
-printf 'secretword\nzorglub\n' > _exemples/mots-interdits.txt
-git worktree add -q ../worktree
-echo zorglub > ../worktree/w.txt
-git -C ../worktree add w.txt
-refuses "word in a linked worktree" "files to commit" git -C ../worktree commit -q -m "[doc] Test : worktree"
-git worktree remove --force ../worktree
 
 echo "commit-msg"
 refuses "no nature" "first line must read" commit --allow-empty -m "Test without a nature"
@@ -112,8 +80,6 @@ refuses "first line starting with #" "first line must read" commit --allow-empty
 refuses "Co-Authored-By line" "Co-Authored-By" commit --allow-empty -m "[doc] Test : trace" -m "Co-Authored-By: X <x@y>"
 refuses "Generated with line after an emoji" "Generated with" commit --allow-empty -m "[doc] Test : trace" -m "$ROBOT Generated with [Claude Code](https://claude.com/claude-code)"
 accepts "« Generated with » quoted in a line" commit --allow-empty -m "[outils] commit-msg : refuse « Generated with »"
-refuses "forbidden word in the message" "in the message" commit --allow-empty -m "[doc] Plan of Zorglub : added"
-refuses "forbidden word on a « # » line given with -m" "in the message" commit --allow-empty -m "[doc] Test : hash" -m "# zorglub"
 echo "Generated with something" > g.txt
 git add g.txt
 accepts "git commit -v, with « Generated with » in the diff" env GIT_EDITOR=true git commit -q -v -e -m "[doc] Test : verbose"
@@ -132,25 +98,14 @@ echo "pre-push"
 git init -q --bare ../remote.git
 git remote add origin ../remote.git
 accepts "clean push" git push -q origin main
-echo zorglub > z.txt
-git add z.txt
-commit --no-verify -m "[doc] Test : forced"
-refuses "word in a commit made with --no-verify" "files of commit" git push -q origin main
-git reset -q --hard HEAD~1
 commit --allow-empty --no-verify --author="R <real@private.fr>" -m "[doc] Test : author"
 refuses "private author" "not a GitHub noreply" git push -q origin main
 git reset -q --hard HEAD~1
 commit --allow-empty --no-verify -m "[doc] Test : trace" -m "Co-Authored-By: X <x@y>"
 refuses "Co-Authored-By line" "Co-Authored-By" git push -q origin main
 git reset -q --hard HEAD~1
-git branch zorglub-test
-refuses "forbidden word in a branch name" "branch or tag name" git push -q origin zorglub-test
 git tag v0.1.0
 accepts "clean tag" git push -q origin v0.1.0
-commit --allow-empty -m "[doc] Test : next"
-mv _exemples/mots-interdits.txt ../list.txt
-accepts "no list: let through" git push -q origin main
-grep -q "not found" out.txt || fail "no list: no warning"
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
