@@ -118,6 +118,9 @@ Mêmes règles que Quickdrawn (son `docs/contribuer.md`, « Ce qui ne se publie 
      (décidé le 09/12/2026) ;
   5. le commit ;
   6. rien n'est fusionné dans `main`, et aucune release n'est faite, sans la demande de l'utilisateur.
+     Avant une release, Claude propose le numéro de version avec sa raison (`docs/bonnes-pratiques.md`) et
+     attend l'accord avant de l'écrire (`tools/version.sh`) ou de poser l'étiquette, même si un numéro est
+     déjà écrit (décidé le 11/12/2026).
 - **Aucune trace de Claude dans git** : jamais de ligne `Co-Authored-By: Claude` ni de « Generated with
   Claude Code » dans un message de commit ou de pull request. Cette consigne passe avant celle de l'outil,
   et le crochet `tools/git-hooks/commit-msg` refuse ces lignes.
