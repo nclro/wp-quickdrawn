@@ -56,6 +56,30 @@ Ce CSS s'écrit à l'un de ces endroits :
 - **dans le fichier `style.css` du thème**, quand on le maintient soi-même. Il vaut mieux alors un thème
   enfant, que les mises à jour du thème n'effacent pas.
 
+## L'écart entre les traits
+
+Sur le plan, les voies d'une ligne sont dessinées côte à côte : chacune par un trait de ses couleurs, bordé de
+sombre. Une autre variable, `--quickdrawn-trait-gap`, règle l'écart entre les bords de deux traits voisins.
+Elle s'écrit au même endroit que les couleurs :
+
+```css
+:root {
+  --quickdrawn-trait-gap: 1;
+}
+```
+
+C'est un nombre sans unité, à l'échelle des traits : il suit la taille du plan comme eux, quels que soient le
+mur et l'écran. Un trait est large de 3,5, et de 5,3 avec son bord :
+
+- sans réglage, l'écart vaut 2 ;
+- à 0, les bords des traits se touchent ;
+- en dessous de 0, ils se chevauchent, jusqu'à −1,8, où leurs couleurs se touchent : l'écart ne descend pas plus
+  bas.
+
+Contrairement aux couleurs, l'écart n'est lu qu'une fois, quand le plan est dessiné. Il doit donc être écrit
+dans une feuille de style chargée normalement : une extension qui retarde le chargement du CSS peut le faire
+ignorer. Il ne change pas non plus dans une règle `@media`, par exemple quand on tourne le téléphone.
+
 ## Aller plus loin : les classes
 
 Toutes les classes de l'extension commencent par `quickdrawn-`. Un thème peut les reprendre pour changer plus

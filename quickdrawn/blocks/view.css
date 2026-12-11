@@ -7,6 +7,8 @@
  * own colours, in its style.css for instance:
  *   :root { --quickdrawn-accent: var(--wp--preset--color--accent-1); }
  * and can restyle the classes (docs/variables-css.md; preview/example-theme.css does both).
+ * --quickdrawn-trait-gap, a number, sets the gap between the edges of two traits side by side on the
+ * plan: view.js reads it when it draws a plan.
  * --quickdrawn-scale is not one of the variables: view.js sets it on each plan, from the spacing of its
  * lines; --quickdrawn-route neither: the colour of a route, on its grade.
  */

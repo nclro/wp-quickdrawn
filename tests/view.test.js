@@ -98,6 +98,14 @@ test('the sizes follow the spacing of the lines', () => {
   near(sizes.discRadius, 19 * sizes.scale);
 });
 
+test('the traits are as far apart as the theme sets, never closer than the width of a trait', () => {
+  const { traitWidth, edgeWidth, scale, traitSpacing } = view.routeSizes(wall);
+  near(traitSpacing, edgeWidth + 2 * scale);
+  near(view.routeSizes(wall, NaN).traitSpacing, traitSpacing);
+  near(view.routeSizes(wall, 0).traitSpacing, edgeWidth);
+  near(view.routeSizes(wall, -5).traitSpacing, traitWidth);
+});
+
 test('a trait goes from the disc, over its stretches, to its anchor', () => {
   const stretches = view.routedStretches(wall);
   const route = lineOf(22).routes[0];

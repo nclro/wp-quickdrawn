@@ -142,7 +142,9 @@
   }
 
   /** The sizes the routes are drawn at, in pixels of the image, on a plan whose lines are SITE_LINE_SPACING apart. */
-  const SITE_SIZES = { discRadius: 19, centreRadius: 12.5, discEdge: 1.5, numberSize: 16, traitWidth: 3.5, edgeWidth: 3.5 + 2 * 0.9, traitSpacing: 3.5 + 2 * 0.9 + 2 };
+  const SITE_SIZES = { discRadius: 19, centreRadius: 12.5, discEdge: 1.5, numberSize: 16, traitWidth: 3.5, edgeWidth: 3.5 + 2 * 0.9 };
+  /** The gap between the edges of two traits side by side, at these sizes, unless the theme sets --quickdrawn-trait-gap. */
+  const TRAIT_GAP = 2;
   const SITE_LINE_SPACING = 52;
 
   function median(values) {
@@ -160,12 +162,15 @@
 
   /**
    * The sizes for a wall: those of the site of the club, where Quickdrawn chose them, scaled by the
-   * spacing between its lines; on a wall of one line, by that between the points of its pitches.
+   * spacing between its lines; on a wall of one line, by that between the points of its pitches. The
+   * traits are gap apart (TRAIT_GAP if it is not a number), never closer than the width of a trait: each
+   * colour stays whole, and the routes in their order.
    */
-  function routeSizes(wall) {
+  function routeSizes(wall, gap) {
     const pointSpacing = () => median(wall.lines.flatMap((line) => line.pitches.flatMap(({ points }) => points.slice(1).map((point, index) => distance(wall.at(points[index]), wall.at(point))))));
     const scale = (lineSpacing(wall.lines.map(({ disc }) => disc)) ?? pointSpacing() ?? SITE_LINE_SPACING) / SITE_LINE_SPACING;
-    return Object.fromEntries(Object.entries(SITE_SIZES).map(([name, size]) => [name, size * scale]).concat([['scale', scale]]));
+    const traitSpacing = Math.max(SITE_SIZES.traitWidth, SITE_SIZES.edgeWidth + (Number.isFinite(gap) ? gap : TRAIT_GAP));
+    return Object.fromEntries(Object.entries({ ...SITE_SIZES, traitSpacing }).map(([name, size]) => [name, size * scale]).concat([['scale', scale]]));
   }
 
   /**
@@ -578,7 +583,8 @@
   /** Draws the plan of a wall in a container: its lines answer, and it shows what the blocks of the wall choose. */
   function mountPlan(container, topo) {
     const { wall, data } = topo;
-    const sizes = routeSizes(wall);
+    // shortcut: read once, when the plan is drawn; a sheet loaded later or a media query is not seen, redraw the traits if themes need it.
+    const sizes = routeSizes(wall, parseFloat(getComputedStyle(container).getPropertyValue('--quickdrawn-trait-gap')));
     const stretches = routedStretches(wall);
     const { width, height } = data.plan.image;
 

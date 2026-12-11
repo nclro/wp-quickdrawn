@@ -4,7 +4,7 @@
  * win over those of the same weight. The preview shows it with "Theme of the page: example".
  */
 
-/* The colours */
+/* The colours, and the gap between the traits of the routes */
 :root {
   color-scheme: light; /* a light theme: the page around the blocks too */
   --quickdrawn-text: #22303c;
@@ -16,6 +16,7 @@
   --quickdrawn-border: #dbe3ec;
   --quickdrawn-highlight: #e8f0fe;
   --quickdrawn-background: #fff;
+  --quickdrawn-trait-gap: 0.2; /* the traits of the routes closer than without a theme */
 }
 
 /* The look: fixed sizes, labels in small capitals, grades on the colours of their route, instructions as badges */

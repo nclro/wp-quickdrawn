@@ -33,7 +33,9 @@
     return address?.origin === location.origin ? address.href : '';
   };
   const sheet = sheetOf(asked.get('css'));
-  if (sheet) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: sheet }));
+  // Written by the parser, as the sheets of a theme: blocks/view.js waits for it, and reads --quickdrawn-trait-gap.
+  // outerHTML escapes the address: a blob: address of this origin can hold " < >.
+  if (sheet) document.write(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: sheet }).outerHTML);
 
   // The links between the pages, and those of the choices, keep what the address asks; an empty value
   // (?css=) takes it away.
