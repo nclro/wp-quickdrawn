@@ -44,11 +44,11 @@ commit() { git commit -q "$@"; }
 
 # An editor that writes a message between comment lines, which git strips ("#3 fix" too), and one
 # that turns the second commit of "git rebase -i" into a squash.
-printf '#!/bin/sh\nprintf "#3 fix\\n[doc] Test : editor\\n# Please enter the commit message\\n#\\n" > "$1"\n' > editor.sh
+printf '#!/bin/sh\nprintf "#3 fix\\ndocs: test editor\\n# Please enter the commit message\\n#\\n" > "$1"\n' > editor.sh
 printf '#!/bin/sh\nsed "2s/^pick/squash/" "$1" > "$1.new" && mv "$1.new" "$1"\n' > squash.sh
 chmod +x editor.sh squash.sh
-NBSP=$(printf '\302\240')
-NNBSP=$(printf '\342\200\257')
+# 65 characters: with "docs: ", 71; one more character makes 72.
+LONG_DESCRIPTION=$(printf '%065d' 0)
 ROBOT=$(printf '\360\237\244\226')
 
 git init -q -b main repo && cd repo || exit 1
@@ -57,40 +57,43 @@ git config core.hooksPath tools/git-hooks
 git config user.name test
 git config user.email "$NOREPLY"
 git add -A
-accepts "first commit" commit -m "[outils] Test : start"
+accepts "first commit" commit -m "chore: test start"
 
 echo "pre-commit"
 git config user.email test@example.org
 echo a > a.txt
 git add a.txt
-refuses "private address in the configuration" GIT_AUTHOR_IDENT commit -m "[doc] Test : a"
+refuses "private address in the configuration" GIT_AUTHOR_IDENT commit -m "docs: test a"
 git config user.email "$NOREPLY"
-refuses "private --author" GIT_AUTHOR_IDENT commit --author="R <real@private.fr>" -m "[doc] Test : a"
-refuses "private GIT_COMMITTER_EMAIL" GIT_COMMITTER_IDENT env GIT_COMMITTER_EMAIL=real@private.fr git commit -q -m "[doc] Test : a"
-commit --no-verify --author="R <real@private.fr>" -m "[doc] Test : private author"
+refuses "private --author" GIT_AUTHOR_IDENT commit --author="R <real@private.fr>" -m "docs: test a"
+refuses "private GIT_COMMITTER_EMAIL" GIT_COMMITTER_IDENT env GIT_COMMITTER_EMAIL=real@private.fr git commit -q -m "docs: test a"
+commit --no-verify --author="R <real@private.fr>" -m "docs: test private author"
 echo b > b.txt
 git add b.txt
 refuses "--amend of a commit with a private author" GIT_AUTHOR_IDENT commit --amend --no-edit
 git reset -q --hard HEAD~1
 
 echo "commit-msg"
-refuses "no nature" "first line must read" commit --allow-empty -m "Test without a nature"
-refuses "unknown nature" "first line must read" commit --allow-empty -m "[bloc] Test : nature"
-refuses "first line starting with #" "first line must read" commit --allow-empty -m "#3 fix" -m "[doc] Test : hash"
-refuses "Co-Authored-By line" "Co-Authored-By" commit --allow-empty -m "[doc] Test : trace" -m "Co-Authored-By: X <x@y>"
-refuses "Generated with line after an emoji" "Generated with" commit --allow-empty -m "[doc] Test : trace" -m "$ROBOT Generated with [Claude Code](https://claude.com/claude-code)"
-accepts "« Generated with » quoted in a line" commit --allow-empty -m "[outils] commit-msg : refuse « Generated with »"
+refuses "no type" "first line must read" commit --allow-empty -m "Test without a type"
+refuses "unknown type" "first line must read" commit --allow-empty -m "feature: test type"
+refuses "old form with a nature" "first line must read" commit --allow-empty -m "[doc] Test : nature"
+refuses "space before the colon" "first line must read" commit --allow-empty -m "docs : test space"
+refuses "partie with a space" "first line must read" commit --allow-empty -m "docs(deux mots): test partie"
+refuses "first line starting with #" "first line must read" commit --allow-empty -m "#3 fix" -m "docs: test hash"
+refuses "first line of 73 characters" "more than 72" commit --allow-empty -m "docs: $LONG_DESCRIPTION$(printf '\303\251')x"
+refuses "Co-Authored-By line" "Co-Authored-By" commit --allow-empty -m "docs: test trace" -m "Co-Authored-By: X <x@y>"
+refuses "Generated with line after an emoji" "Generated with" commit --allow-empty -m "docs: test trace" -m "$ROBOT Generated with [Claude Code](https://claude.com/claude-code)"
+accepts "« Generated with » quoted in a line" commit --allow-empty -m "chore(crochets): refuser « Generated with »"
 echo "Generated with something" > g.txt
 git add g.txt
-accepts "git commit -v, with « Generated with » in the diff" env GIT_EDITOR=true git commit -q -v -e -m "[doc] Test : verbose"
-accepts "non-breaking space U+00A0 before the colon" commit --allow-empty -m "[doc] Test${NBSP}: non-breaking"
-accepts "narrow non-breaking space U+202F before the colon" commit --allow-empty -m "[doc] Test${NNBSP}: narrow"
-accepts "natures joined by +" commit --allow-empty -m "[données+admin] Test : joined"
+accepts "git commit -v, with « Generated with » in the diff" env GIT_EDITOR=true git commit -q -v -e -m "docs: test verbose"
+accepts "partie with accents, and ! for a breaking change" commit --allow-empty -m "feat(aperçu)!: test partie"
+accepts "first line of 72 characters, accents counted once" commit --allow-empty -m "docs: $LONG_DESCRIPTION$(printf '\303\251')"
 accepts "message from the editor, after « #3 fix », with the comments of git" env GIT_EDITOR="$BASE/editor.sh" git commit -q --allow-empty
-commit --allow-empty -m "[doc] Test : to squash"
+commit --allow-empty -m "docs: test to squash"
 accepts "rebase -i with a squash (comments of git first)" env GIT_SEQUENCE_EDITOR="$BASE/squash.sh" GIT_EDITOR=true git rebase -q -i HEAD~2
 git switch -q -c branch
-commit --allow-empty -m "[doc] Test : branch"
+commit --allow-empty -m "docs: test branch"
 git switch -q main
 accepts "merge (message written by git)" git merge -q --no-ff --no-edit branch
 
@@ -98,10 +101,10 @@ echo "pre-push"
 git init -q --bare ../remote.git
 git remote add origin ../remote.git
 accepts "clean push" git push -q origin main
-commit --allow-empty --no-verify --author="R <real@private.fr>" -m "[doc] Test : author"
+commit --allow-empty --no-verify --author="R <real@private.fr>" -m "docs: test author"
 refuses "private author" "not a GitHub noreply" git push -q origin main
 git reset -q --hard HEAD~1
-commit --allow-empty --no-verify -m "[doc] Test : trace" -m "Co-Authored-By: X <x@y>"
+commit --allow-empty --no-verify -m "docs: test trace" -m "Co-Authored-By: X <x@y>"
 refuses "Co-Authored-By line" "Co-Authored-By" git push -q origin main
 git reset -q --hard HEAD~1
 git tag v0.1.0

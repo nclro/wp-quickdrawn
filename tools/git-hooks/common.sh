@@ -11,13 +11,11 @@ is_noreply() {
   esac
 }
 
-NATURE='(données|admin|affichage|doc|tests|outils)'
-# Before the colon, a plain or non-breaking space (U+00A0, U+202F, written as UTF-8 bytes), as
-# French keyboards type it.
-SPACE="( |$(printf '\302\240')|$(printf '\342\200\257'))"
+TYPE='(feat|fix|refactor|docs|test|ci|chore)'
+MAX_LENGTH=72
 
-# Checks a commit message, given as text: its first line reads "[nature] Partie : ce qui change",
-# and no line names the tool that helped write the code.
+# Checks a commit message, given as text: its first line reads "type(partie): description"
+# (Conventional Commits) in at most 72 characters, and no line names the tool that helped write the code.
 check_message() {
   # The first line that is not empty.
   first_line=$(printf '%s\n' "$1" | sed -n '/./{p;q;}')
@@ -25,9 +23,16 @@ check_message() {
     # Messages that git writes itself.
     'Merge '* | 'Revert '* | 'fixup! '* | 'squash! '* | 'amend! '*) ;;
     *)
-      if ! printf '%s\n' "$first_line" | grep -q -E "^\[$NATURE(\+$NATURE)*\] [^ ].*$SPACE: [^ ]"; then
-        echo "$HOOK: the first line must read « [nature] Partie : ce qui change »," >&2
-        echo "  natures: $NATURE, joined by +. It reads:" >&2
+      if ! printf '%s\n' "$first_line" | grep -q -E "^$TYPE(\([^()[:space:]]+\))?!?: [^ ]"; then
+        echo "$HOOK: the first line must read « type(partie): description »," >&2
+        echo "  types: $TYPE, partie optional. It reads:" >&2
+        echo "  $first_line" >&2
+        return 1
+      fi
+      # Characters, not bytes: the continuation bytes of UTF-8 are not counted.
+      length=$(($(printf '%s' "$first_line" | LC_ALL=C tr -d '\200-\277' | wc -c)))
+      if [ "$length" -gt "$MAX_LENGTH" ]; then
+        echo "$HOOK: the first line has $length characters, more than $MAX_LENGTH:" >&2
         echo "  $first_line" >&2
         return 1
       fi

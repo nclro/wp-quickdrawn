@@ -110,6 +110,6 @@ interdits, abandonnée ici le 11/12/2026 :
 - **Aucune trace de Claude dans git** : jamais de ligne `Co-Authored-By: Claude` ni de « Generated with
   Claude Code » dans un message de commit ou de pull request. Cette consigne passe avant celle de l'outil,
   et le crochet `tools/git-hooks/commit-msg` refuse ces lignes.
-- **Les messages de commit** suivent la forme « [nature] Partie : ce qui change », comme dans Quickdrawn. Les
-  natures (`données`, `admin`, `affichage`, `doc`, `tests`, `outils`) sont décrites dans
-  `docs/contribuer.md`, et le crochet `commit-msg` vérifie cette forme.
+- **Les messages de commit** suivent Conventional Commits, « type(partie): description » à l'infinitif, comme
+  dans Quickdrawn (décidé le 12/12/2026, l'historique réécrit dans cette forme). Les types et les parties
+  sont décrits dans `docs/contribuer.md`, et le crochet `commit-msg` vérifie cette forme.

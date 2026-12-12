@@ -105,7 +105,7 @@ git config --local core.hooksPath tools/git-hooks
   il fabrique les fichiers que lit WordPress : `.mo` et `.l10n.php` pour le PHP, et un `.json` par script
   (les blocs sur le site, les blocs dans l'éditeur).
 - **Les données d'essai** sont dans `example/` : l'exemple publié de Quickdrawn (`output/`, un mur
-  inventé), copié tel quel depuis son commit `40500b0` du 07/12/2026.
+  inventé), copié tel quel depuis son commit `010a1c3` du 07/12/2026.
 
 ## Écrire le code
 
@@ -170,28 +170,26 @@ git config --local core.hooksPath tools/git-hooks
 
 - **Une branche par développement.** La personne qui tient le projet regarde le résultat, puis une revue
   du code est proposée, avant le commit. Rien n'entre dans `main` sans son accord.
-- **Les messages de commit** sont en français, sous la forme « [nature] Partie : ce qui change », par
-  exemple « [affichage] Tableau des voies : tri par cotation sur téléphone ». Ils ne nomment pas l'outil
-  qui a aidé à écrire le code : pas de ligne « Co-Authored-By » ou « Generated with ».
-- **La nature** dit ce que le commit modifie. Quand il y en a plusieurs, elles sont reliées par `+`, dans
-  l'ordre de cette liste (par exemple `[données+admin]`) :
-  - `données` : la lecture et la vérification de l'archive de Quickdrawn, l'enregistrement des murs, les
-    mises à jour, la désinstallation et le fichier principal (`quickdrawn/quickdrawn.php`,
-    `quickdrawn/uninstall.php`, `quickdrawn/inc/validate.php`, `quickdrawn/inc/data.php`,
-    `quickdrawn/inc/updates.php`) ;
-  - `admin` : le menu « Quickdrawn » de l'administration WordPress : liste des murs, page de chaque mur,
-    envoi des archives et des voies, téléchargement des voies (`quickdrawn/inc/admin.php`) ;
-  - `affichage` : ce que voient les visiteurs, et les blocs dans l'éditeur : les trois blocs (plan,
-    filtres, tableau), leur JS et leur CSS, les codes courts (`quickdrawn/blocks/`,
-    `quickdrawn/inc/shortcodes.php`) ;
-  - `doc` : `docs/`, `CLAUDE.md`, `README.md`, `README.fr.md`, `readme.txt`, la licence, l'exemple `example/` et l'aperçu
-    `preview/` ;
-  - `tests` : `tests/` ;
-  - `outils` : `tools/` (dont les crochets git), la CI (`.github/`), le `.gitignore` et le WordPress d'essai
-    (`blueprint.json`).
+- **Les messages de commit** suivent [Conventional Commits](https://www.conventionalcommits.org/fr/) : une
+  première ligne « type(partie): description », par exemple « feat(tableau): trier par cotation sur
+  téléphone ». La description est en français, à l'infinitif, sans majuscule au début ni point final ; la
+  ligne fait 72 caractères au plus (50 si possible), les détails vont dans le corps. Les messages ne nomment
+  pas l'outil qui a aidé à écrire le code : pas de ligne « Co-Authored-By » ou « Generated with ».
+- **Le type** dit l'intention du commit, un seul par commit :
+  - `feat` : une fonction nouvelle ou un changement visible ;
+  - `fix` : une correction ;
+  - `refactor` : du code réorganisé, sans changement visible ;
+  - `docs` : la documentation seule (`docs/`, les README, `CLAUDE.md`, `readme.txt`) ;
+  - `test` : les tests seuls ;
+  - `ci` : `.github/` ;
+  - `chore` : le reste (`tools/`, dont les crochets git, le `.gitignore`, `blueprint.json`, les versions).
 
   Les tests, la documentation et les traductions qui accompagnent un changement du code vont dans le même
-  commit, sans s'ajouter à la nature.
+  commit, sans changer le type. Deux intentions font deux commits.
+- **La partie**, facultative, en minuscules et sans espace, dit où porte le changement : `plan`, `filtres`,
+  `tableau`, `codes-courts`, `admin`, `données`, `mises-à-jour`, `aperçu`, `guide`, `crochets`… Un `!` après la
+  partie (ou le type) signale une rupture : un format lu qui change, un réglage retiré. Une version :
+  « chore(release): passer à la version X.Y.Z ».
 - **L'identité git** (`user.name`, `user.email`) se règle dans le dépôt, sans `--global`, avec l'adresse
   noreply de GitHub.
 
@@ -225,7 +223,7 @@ prend toujours la dernière), puis changer `Tested up to` dans `quickdrawn/readm
    `docs/bonnes-pratiques.md`.
 2. Écrire en anglais ce qui change, dans `quickdrawn/readme.txt`, sous `== Changelog ==`, dans une section
    `= X.Y.Z =` placée en tête.
-3. Le commit « [données+doc] Version : X.Y.Z ».
+3. Le commit « chore(release): passer à la version X.Y.Z ».
 4. La fusion dans `main`, à la demande de la personne qui tient le projet.
 5. L'étiquette, depuis `main` : `git tag vX.Y.Z`, puis `git push origin vX.Y.Z`.
 
