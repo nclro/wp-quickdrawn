@@ -85,10 +85,32 @@
   /** How far across a route is drawn on a stretch, from its middle: to the right when positive. */
   const offsetOn = (stretch, route, spacing) => (stretch.routes.indexOf(route) - (stretch.routes.length - 1) / 2) * spacing;
 
-  /** The trait of a route: its places, from its disc or from the anchor its pitch starts at, up to its anchor. */
+  /** The traits side by side on a stretch meet at its anchor over this many times the offset of the outermost, at most half the stretch. */
+  const MEETING_OFFSETS = 4;
+
+  /**
+   * Where a trait, from its place at an anchor, leaves the others side by side on its stretch, towards
+   * away: all of them at the same distance, to meet at the anchor in a fan.
+   */
+  function meetingPlace(place, away, stretch, spacing) {
+    const outermost = offsetOn(stretch, stretch.routes[stretch.routes.length - 1], spacing);
+    const share = Math.min(0.5, (MEETING_OFFSETS * outermost) / (distance(place, away) || 1));
+    return { x: place.x + (away.x - place.x) * share, y: place.y + (away.y - place.y) * share };
+  }
+
+  /**
+   * The trait of a route: its places, from its disc or from the anchor its pitch starts at, up to its
+   * anchor. At an anchor, the traits side by side meet at the anchor itself.
+   */
   function routeTrait(route, stretches, spacing) {
     const along = traitParts(route).map(({ key }) => stretches.get(key));
-    return along.length === 0 ? [] : offsetPolyline(along.map(({ from, to }) => [from, to]), along.map((stretch) => offsetOn(stretch, route, spacing)));
+    if (along.length === 0) return [];
+    const places = offsetPolyline(along.map(({ from, to }) => [from, to]), along.map((stretch) => offsetOn(stretch, route, spacing)));
+    const first = along[0];
+    const last = along[along.length - 1];
+    const bottom = route.pitch.isFromFoot ? [places[0]] : [first.from, meetingPlace(places[0], places[1], first, spacing)];
+    const top = [meetingPlace(places[places.length - 1], places[places.length - 2], last, spacing), last.to];
+    return [...bottom, ...places.slice(1, -1), ...top];
   }
 
   /** Two stretches with offsets meet in a sharp corner only up to this many offsets from their point; past it, the trait steps across there. */
@@ -388,14 +410,17 @@
     const isTopRope = route.pitch.isTopRope;
     const step = isTopRope ? 2 * dash : dash;
     const period = step * route.colours.length;
-    const edge = svgElement('polyline', { class: 'quickdrawn-trait__edge', points, 'stroke-width': sizes.edgeWidth, 'stroke-dasharray': isTopRope ? `${dash} ${dash}` : null });
+    const isDashed = route.colours.length > 1 || isTopRope;
+    // Dashed colours: the whole trait, its edge too, has square ends (view.css).
+    const dashed = isDashed ? ' quickdrawn-trait--dashed' : '';
+    const edge = svgElement('polyline', { class: 'quickdrawn-trait__edge' + dashed, points, 'stroke-width': sizes.edgeWidth, 'stroke-dasharray': isTopRope ? `${dash} ${dash}` : null });
     const colours = route.colours.map(({ hex }, index) =>
       svgElement('polyline', {
-        class: 'quickdrawn-trait__colour',
+        class: 'quickdrawn-trait__colour' + dashed,
         points,
         stroke: hex,
         'stroke-width': sizes.traitWidth,
-        'stroke-dasharray': route.colours.length === 1 && !isTopRope ? null : `${dash} ${period - dash}`,
+        'stroke-dasharray': isDashed ? `${dash} ${period - dash}` : null,
         'stroke-dashoffset': index === 0 ? null : -index * step,
       }),
     );

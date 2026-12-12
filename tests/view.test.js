@@ -106,13 +106,43 @@ test('the traits are as far apart as the theme sets, never closer than the width
   near(view.routeSizes(wall, -5).traitSpacing, traitWidth);
 });
 
-test('a trait goes from the disc, over its stretches, to its anchor', () => {
+test('a trait goes from the disc, over its stretches, to its anchor, where the traits side by side meet', () => {
   const stretches = view.routedStretches(wall);
-  const route = lineOf(22).routes[0];
+  const [route, other] = lineOf(22).routes;
   const trait = view.routeTrait(route, stretches, 7.3);
-  assert.equal(trait.length, route.pitch.points.length + 1);
+  assert.equal(trait.length, route.pitch.points.length + 2);
   const anchor = wall.at(route.pitch.points[route.pitch.points.length - 1]);
-  assert.ok(Math.abs(trait[trait.length - 1].y - anchor.y) < 8);
+  assert.deepEqual(trait.at(-1), anchor);
+  assert.deepEqual(view.routeTrait(other, stretches, 7.3).pop(), anchor);
+  // Side by side up to 4 offsets below the anchor: 7.3 / 2 to its side.
+  const meeting = trait.at(-2);
+  near(Math.hypot(meeting.x - anchor.x, meeting.y - anchor.y), Math.hypot(4 * 3.65, 3.65));
+});
+
+test('at an anchor, the traits side by side meet in a fan, and leave it so for the next pitch', () => {
+  // One line straight up: a pitch from the foot to the anchor 3, another from there, four routes on each.
+  const plan = {
+    profiles: [],
+    points: [[1, 'disc', 500], [2, 'quickdraw', 400], [3, 'anchor', 300], [4, 'quickdraw', 200], [5, 'anchor', 100]].map(([id, kind, y]) => ({ id, kind, at: [100, y] })),
+    pitches: [{ id: 'a', points: [2, 3], profiles: [] }, { id: 'b', points: [3, 4, 5], profiles: [] }],
+    lines: [{ id: 1, disc: 1, pitches: ['a', 'b'] }],
+  };
+  const tall = view.wallOf(plan, { pitches: ['a', 'a', 'a', 'a', 'b', 'b', 'b', 'b'].map((pitch) => ({ pitch, colours: [] })) });
+  const stretches = view.routedStretches(tall);
+  const traits = tall.placed.map((route) => view.routeTrait(route, stretches, 7));
+  const below = traits.slice(0, 4);
+  const above = traits.slice(4);
+  const anchor = { x: 100, y: 300 };
+  // The outermost 1.5 × 7 across: all leave the others 4 × that from the anchor, each from its own place.
+  for (const trait of below) {
+    assert.deepEqual(trait.at(-1), anchor);
+    near(trait.at(-2).y, 342);
+  }
+  assert.equal(new Set(below.map((trait) => trait.at(-2).x)).size, 4);
+  for (const trait of above) {
+    assert.deepEqual(trait[0], anchor);
+    near(trait[1].y, 258);
+  }
 });
 
 test('a plan without routes: its lines, and no route', () => {

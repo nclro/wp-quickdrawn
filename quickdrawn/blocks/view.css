@@ -62,8 +62,9 @@
 .quickdrawn-line__routes { display: none; opacity: .85; }
 .quickdrawn-line:is(.quickdrawn-line--chosen, .quickdrawn-line--selected) .quickdrawn-line__routes { display: inline; }
 .quickdrawn-line--selected:not(.quickdrawn-line--chosen) .quickdrawn-line__routes > :not(.quickdrawn-trait--selected) { display: none; }
-.quickdrawn-line polyline.quickdrawn-trait__colour, .quickdrawn-line polyline.quickdrawn-trait__edge { stroke-linecap: butt; }
 .quickdrawn-trait__edge { stroke: rgba(0, 0, 0, .55); }
+/* Square dashes, as in Quickdrawn: round ends would give one colour more of the trait, and shrink the gaps. */
+.quickdrawn-line polyline.quickdrawn-trait--dashed { stroke-linecap: butt; }
 /* The paths the traits replace; that of a pitch without routes stays. */
 .quickdrawn-line--chosen .quickdrawn-line__path--routed { display: none; }
 
