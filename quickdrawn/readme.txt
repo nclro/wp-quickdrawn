@@ -4,7 +4,7 @@ Tags: climbing, climbing wall, topo, routes, map
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,13 @@ holds no data of the site; GitHub only sees, as for any connection, the address 
 of GitHub.
 
 == Changelog ==
+
+= 1.2.0 =
+* The plugin no longer empties the cache of WP Fastest Cache itself. It announces each change of a wall
+  and each update by its action quickdrawn_updated, on which a site with a page cache hooks the command of
+  its cache, for example in a file of wp-content/mu-plugins/: see "A site with a page cache" in the guide
+  (https://github.com/nclro/wp-quickdrawn/blob/main/docs/guide.md). Until then, empty the cache by hand
+  after each change.
 
 = 1.1.0 =
 * On the plan, the traits of the routes end at their anchor: the traits drawn side by side meet there,
