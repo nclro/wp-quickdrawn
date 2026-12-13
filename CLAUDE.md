@@ -19,8 +19,6 @@ git, machine, identité git) sont dans `CLAUDE.local.md`, ignoré par git.
 - L'étape 3, les filtres, le tableau et les codes courts, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 4, l'aperçu statique et les variables CSS, est terminée et dans `main` depuis le 09/12/2026.
 - L'étape 5, la CI, GitHub Pages et les releases, est terminée et dans `main` depuis le 09/12/2026.
-- La version **1.0.0** est en service sur le site du club depuis le 11/12/2026, à la place de l'ancienne
-  extension.
 
 ## Le lien avec Quickdrawn
 
@@ -106,7 +104,9 @@ interdits, abandonnée ici le 11/12/2026 :
   6. rien n'est fusionné dans `main`, et aucune release n'est faite, sans la demande de l'utilisateur.
      Avant une release, Claude propose le numéro de version avec sa raison (`docs/bonnes-pratiques.md`) et
      attend l'accord avant de l'écrire (`tools/version.sh`) ou de poser l'étiquette, même si un numéro est
-     déjà écrit (décidé le 11/12/2026).
+     déjà écrit (décidé le 11/12/2026). La version, sa publication et sa mise en service ne se notent pas
+     dans ce fichier (ni dans un commit à part) : elles sont dans `quickdrawn/readme.txt` et les releases
+     GitHub ; ce qui concerne le site du club va dans `CLAUDE.local.md` (décidé le 13/12/2026).
 - **Aucune trace de Claude dans git** : jamais de ligne `Co-Authored-By: Claude` ni de « Generated with
   Claude Code » dans un message de commit ou de pull request. Cette consigne passe avant celle de l'outil,
   et le crochet `tools/git-hooks/commit-msg` refuse ces lignes.
