@@ -164,11 +164,10 @@ function quickdrawn_delete_wall( $id ) {
 }
 
 /**
- * Tells that a wall changed ('' for all of them): the pages that show it are to be made again. The cache
- * of WP Fastest Cache is emptied (nothing happens without it); another cache can do the same on the
- * action quickdrawn_updated.
+ * Tells that a wall changed ('' for all of them): the pages that show it are to be made again. The
+ * extension empties no cache itself: the site does it on the action quickdrawn_updated, with the command
+ * of its cache (docs/guide.md, "A site with a page cache").
  */
 function quickdrawn_changed( $id ) {
-	do_action( 'wpfc_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the action of WP Fastest Cache
 	do_action( 'quickdrawn_updated', $id );
 }

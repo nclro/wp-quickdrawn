@@ -106,3 +106,29 @@ A shortcode goes in a text, in a paragraph for example. It gives a number, which
 
 A block or a shortcode whose wall does not exist (deleted, or its identifier changed) shows nothing to
 visitors. Editors and administrators who are logged in see a message instead, which tells what to do.
+
+## A site with a page cache
+
+A cache plugin (WP Fastest Cache, WP Super Cache, WP Rocket…) keeps ready-made copies of the pages, and
+sometimes minified CSS and JavaScript files. After each change of a wall (sent, renamed, its identifier
+changed, deleted) and each update of the plugin, these copies are old: until the cache is emptied, the plan
+may not change, or may no longer work.
+
+The plugin empties no cache itself, because each cache plugin has its own command. It announces each change
+by the action `quickdrawn_updated`, on which the site hooks that command. The safest is a small PHP file in
+the `wp-content/mu-plugins/` folder, for example `quickdrawn-cache.php`: WordPress loads it by itself,
+without activation, and it does not depend on the theme. For example with WP Fastest Cache, where `true`
+also empties its minified CSS and JavaScript files:
+
+```php
+<?php
+add_action(
+	'quickdrawn_updated',
+	function () {
+		do_action( 'wpfc_clear_all_cache', true );
+	}
+);
+```
+
+For another cache plugin, its documentation gives the command that empties all of its cache. Without this
+file, the cache has to be emptied by hand after each of these changes.

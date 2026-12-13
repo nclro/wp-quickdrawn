@@ -78,8 +78,9 @@ de WordPress, il ne fait rien.
 - **Les API de WordPress plutôt que celles de PHP** : `unzip_file` pour ouvrir une archive (elle marche
   même quand l'hébergement n'a pas l'extension `zip` de PHP), `wp_delete_file`, `wp_remote_get`… Elles
   tiennent compte des réglages et des limites de chaque hébergement.
-- **Après un changement des données**, le cache des pages est vidé quand une extension de cache le permet,
-  et l'extension annonce le changement par son crochet `quickdrawn_updated`.
+- **Après un changement des données ou une mise à jour**, l'extension l'annonce par son crochet
+  `quickdrawn_updated`, et ne vide elle-même aucun cache : chaque extension de cache a sa commande, que le
+  site branche sur ce crochet (`docs/guide.fr.md`, « Un site avec un cache de pages »).
 
 ## Les scripts et les styles
 

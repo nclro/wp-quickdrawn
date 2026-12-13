@@ -106,3 +106,29 @@ mur : « Le grand mur a `[quickdrawn routes wall="grand-mur"]` voies. »
 
 Un bloc ou un code court dont le mur n'existe pas (supprimé, ou son identifiant changé) n'affiche rien aux
 visiteurs. Les éditeurs et les administrateurs connectés voient à sa place un message qui dit quoi faire.
+
+## Un site avec un cache de pages
+
+Une extension de cache (WP Fastest Cache, WP Super Cache, WP Rocket…) garde des copies toutes faites des
+pages, et parfois des fichiers CSS et JavaScript réduits. Après chaque changement d'un mur (envoi, nom,
+identifiant, suppression) et chaque mise à jour de l'extension, ces copies sont anciennes : tant que le cache
+n'est pas vidé, le plan peut ne pas changer, ou ne plus marcher.
+
+L'extension ne vide aucun cache elle-même, car chaque extension de cache a sa propre commande. Elle annonce
+chaque changement par l'action `quickdrawn_updated`, sur laquelle le site branche cette commande. Le plus
+sûr est un petit fichier PHP dans le dossier `wp-content/mu-plugins/`, par exemple `quickdrawn-cache.php` :
+WordPress le charge tout seul, sans activation, et il ne dépend pas du thème. Par exemple avec WP Fastest
+Cache, où `true` vide aussi ses fichiers CSS et JavaScript réduits :
+
+```php
+<?php
+add_action(
+	'quickdrawn_updated',
+	function () {
+		do_action( 'wpfc_clear_all_cache', true );
+	}
+);
+```
+
+Pour une autre extension de cache, sa documentation donne la commande qui vide tout son cache. Sans ce
+fichier, il faut vider le cache à la main après chacun de ces changements.
