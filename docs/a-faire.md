@@ -2,23 +2,18 @@
 
 Les travaux prévus, et pas encore faits. Ce qui est fait sort de la liste.
 
+Chaque entrée porte sa priorité : **P1** bientôt, **P2** utile, **P3** un jour.
+
 ## Plus tard
 
-- **Une composition « Topo – <nom du mur> » par mur**, créée par l'extension : un titre, la phrase avec
+- **P2** **Une composition « Topo – <nom du mur> » par mur**, créée par l'extension : un titre, la phrase avec
   les codes courts, le plan, la légende, les filtres et le tableau, en un clic, avec des textes à
   modifier.
-- **Un lien « Essayer dans WordPress Playground »** : un vrai WordPress dans le navigateur, administration
+- **P2** **Un lien « Essayer dans WordPress Playground »** : un vrai WordPress dans le navigateur, administration
   comprise, préparé par le même `blueprint.json`. Le premier chargement est lourd, surtout sur téléphone.
 - **D'autres vérifications dans la CI** :
-  - PHPCS avec les normes de code de WordPress ;
-  - les tests avec plusieurs versions de WordPress ;
-  - un bouton « Preview » dans chaque pull request.
-- **Un envoi sur GitHub plus rapide**, si `pre-push` devient trop lent. Il relit aujourd'hui tous les
-  fichiers de chaque commit envoyé : environ 35 secondes pour un premier envoi de 300 commits, mesurées le
-  09/12/2026, et rien de sensible pour un commit seul. Il suffirait de chercher une seule fois dans chaque
-  version de fichier que l'envoi apporte, ce qui ramène ce temps à 3 ou 4 secondes. En échange :
-  - le script s'allonge d'environ 7 lignes, plus difficiles à suivre ;
-  - un fichier déjà publié n'est plus revérifié ;
-  - le message donne l'identifiant du fichier fautif au lieu du commit et du chemin.
-- **Un code court `[quickdrawn opened]`**, qui donnerait la période d'ouverture des voies (« ouvertes en
+  - **P2** PHPCS avec les normes de code de WordPress ;
+  - **P3** les tests avec plusieurs versions de WordPress ;
+  - **P3** un bouton « Preview » dans chaque pull request.
+- **P3** **Un code court `[quickdrawn opened]`**, qui donnerait la période d'ouverture des voies (« ouvertes en
   août 2026 »).
