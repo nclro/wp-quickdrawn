@@ -281,7 +281,7 @@
 
 /* ---------- The table ---------- */
 
-/* The routes selected: "3 routes selected · See on the plan · Clear the selection". */
+/* Over the table while routes are ticked: their number, and buttons to go to the plan and untick them. */
 .quickdrawn-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
 .quickdrawn-selection[hidden] { display: none; }
 /* Only on a narrow block, where the titles of the table are hidden: the box for all, and the order. */

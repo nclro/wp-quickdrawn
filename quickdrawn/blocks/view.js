@@ -888,7 +888,7 @@
     const allBoxes = [];
     /** A box that selects all the routes shown, or none when they all are. */
     const allBox = () => {
-      const box = element('input', { type: 'checkbox', class: 'quickdrawn-check', 'aria-label': __('Select all the routes shown', 'quickdrawn') });
+      const box = element('input', { type: 'checkbox', class: 'quickdrawn-check', 'aria-label': __('Tick all the routes of the table', 'quickdrawn') });
       box.addEventListener('change', () => {
         topo.result.shown.forEach(({ key }) => (box.checked ? state.selection.add(key) : state.selection.delete(key)));
         topo.change();
@@ -906,18 +906,18 @@
     const nothing = element('tr', {}, element('td', { class: 'quickdrawn-table__nothing', colspan: columns.length + 1, text: __('No routes match these choices.', 'quickdrawn') }));
 
     const selectedText = element('span');
-    const seeOnPlan = topo.plans.length ? element('button', { type: 'button', class: 'quickdrawn-button', text: __('See on the plan', 'quickdrawn') }) : null;
-    seeOnPlan?.addEventListener('click', () => topo.showLine(null));
-    const unselect = element('button', { type: 'button', class: 'quickdrawn-button', text: __('Clear the selection', 'quickdrawn') });
+    const goToPlan = topo.plans.length ? element('button', { type: 'button', class: 'quickdrawn-button', text: __('Go to the plan', 'quickdrawn') }) : null;
+    goToPlan?.addEventListener('click', () => topo.showLine(null));
+    const unselect = element('button', { type: 'button', class: 'quickdrawn-button', text: __('Untick all', 'quickdrawn') });
     unselect.addEventListener('click', () => topo.change({ selection: new Set() }));
-    const bar = element('div', { class: 'quickdrawn-selection', hidden: '' }, [selectedText, seeOnPlan, unselect]);
+    const bar = element('div', { class: 'quickdrawn-selection', hidden: '' }, [selectedText, goToPlan, unselect]);
     // On a narrow screen, the titles of the table are hidden: the box for all and the order go over the cards.
     const sortChoice = element('select', {}, columns.map((column) => element('option', { value: column, text: titles[column] })));
     sortChoice.addEventListener('change', () => topo.sortBy(sortChoice.value));
     const direction = element('button', { type: 'button', class: 'quickdrawn-button' });
     direction.addEventListener('click', () => topo.sortBy(state.sort));
     const tools = element('div', { class: 'quickdrawn-tools' }, [
-      element('label', {}, [allBox(), __('Select all', 'quickdrawn')]),
+      element('label', {}, [allBox(), __('Tick all', 'quickdrawn')]),
       element('span', { class: 'quickdrawn-tools__sort' }, [element('label', {}, [__('Sort by', 'quickdrawn') + ' ', sortChoice]), direction]),
     ]);
     const head = element('thead', {}, element('tr', {}, [element('th', { class: 'quickdrawn-table__check' }, element('label', {}, allBox())), ...heads.values()]));
@@ -943,8 +943,12 @@
       direction.setAttribute('aria-label', state.direction > 0 ? __('Ascending order (reverse it)', 'quickdrawn') : __('Descending order (reverse it)', 'quickdrawn'));
       const selected = state.selection.size;
       bar.hidden = selected === 0;
-      /* translators: %s: a number of routes. */
-      selectedText.textContent = sprintf(_n('%s route selected', '%s routes selected', selected, 'quickdrawn'), selected);
+      selectedText.textContent = sprintf(
+        goToPlan
+          ? /* translators: %s: a number of routes. */ _n('%s route shown on the plan', '%s routes shown on the plan', selected, 'quickdrawn')
+          : /* translators: %s: a number of routes. */ _n('%s route ticked', '%s routes ticked', selected, 'quickdrawn'),
+        selected,
+      );
     });
   }
 
@@ -955,7 +959,7 @@
     const colourNames = coloursText(route.colours);
     const colours = colourNames + (route.grade === null ? ', ' + notGraded : '');
     /* translators: 1: a grade, such as 6a, 2: colours, such as yellow, 3: the number of a line. */
-    const box = element('input', { type: 'checkbox', class: 'quickdrawn-check', 'aria-label': sprintf(__('Select the route %1$s %2$s of line %3$s', 'quickdrawn'), route.grade ?? notGraded, colourNames, number) });
+    const box = element('input', { type: 'checkbox', class: 'quickdrawn-check', 'aria-label': sprintf(__('Tick the route %1$s %2$s of line %3$s', 'quickdrawn'), route.grade ?? notGraded, colourNames, number) });
     box.addEventListener('change', () => {
       if (box.checked) state.selection.add(route.key);
       else state.selection.delete(route.key);

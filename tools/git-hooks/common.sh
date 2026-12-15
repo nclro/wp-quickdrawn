@@ -38,8 +38,9 @@ check_message() {
       fi
       ;;
   esac
-  # "Generated with" may follow symbols, as in "🤖 Generated with [Claude Code](...)", not words.
-  if printf '%s\n' "$1" | grep -i -E '^co-authored-by:|^[^a-z]*generated with' >&2; then
+  # "Generated with" may follow symbols, as in "🤖 Generated with [Claude Code](...)", not words. By bytes
+  # (LC_ALL=C): Git Bash on Windows gives the emoji as bytes its grep does not read as a character.
+  if printf '%s\n' "$1" | LC_ALL=C grep -i -E '^co-authored-by:|^[^a-z]*generated with' >&2; then
     echo "$HOOK: no « Co-Authored-By » or « Generated with » line (above)." >&2
     return 1
   fi

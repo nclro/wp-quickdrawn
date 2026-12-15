@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Quickdrawn 0.1.0\n"
+"Project-Id-Version: Quickdrawn 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/nclro/wp-quickdrawn/issues\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -113,7 +113,7 @@ msgstr "Envoyé le %1$s à %2$s par %3$s, depuis « %4$s »."
 
 #: inc/admin.php:476
 #: inc/admin.php:663
-#: blocks/view.js:854
+#: blocks/view.js:885
 msgid "Name"
 msgstr "Nom"
 
@@ -242,7 +242,7 @@ msgid "Pitch"
 msgstr "Longueur"
 
 #: inc/admin.php:661
-#: blocks/view.js:854
+#: blocks/view.js:885
 msgid "Grade"
 msgstr "Cotation"
 
@@ -251,12 +251,12 @@ msgid "Colour"
 msgstr "Couleur"
 
 #: inc/admin.php:664
-#: blocks/view.js:854
+#: blocks/view.js:885
 msgid "Setter"
 msgstr "Ouvreur"
 
 #: inc/admin.php:665
-#: blocks/view.js:854
+#: blocks/view.js:885
 msgid "Date"
 msgstr "Date"
 
@@ -472,45 +472,45 @@ msgstr "Choisissez un mur à droite."
 msgid "Choose a wall"
 msgstr "Choisir un mur"
 
-#: blocks/view.js:327
+#: blocks/view.js:354
 msgid "not yet graded"
 msgstr "pas encore cotée"
 
 #. translators: %s: the profiles of a route, from the bottom up, such as "vertical → overhang".
-#: blocks/view.js:424
+#: blocks/view.js:454
 #, js-format
 msgid "Profile, from the bottom up: %s"
 msgstr "Profil, du bas vers le haut : %s"
 
 #. translators: %s: the number of a line of a wall, such as 12.
-#: blocks/view.js:468
+#: blocks/view.js:498
 #, js-format
 msgid "Line %s"
 msgstr "Ligne %s"
 
 #. translators: %s: the number of a line of a wall, such as 12.
-#: blocks/view.js:474
+#: blocks/view.js:504
 #, js-format
 msgid "Line %s: no routes"
 msgstr "Ligne %s : aucune voie"
 
 #. translators: 1: the number of a line of a wall, such as 12, 2: its routes, such as "5c yellow, 6a blue".
-#: blocks/view.js:478
+#: blocks/view.js:508
 #, js-format
 msgid "Line %1$s: %2$s"
 msgstr "Ligne %1$s : %2$s"
 
 #. translators: %s: the name of a wall.
-#: blocks/view.js:586
+#: blocks/view.js:617
 #, js-format
 msgid "Plan of the wall “%s”: choose a line to see its routes."
 msgstr "Plan du mur « %s » : choisissez une ligne pour voir ses voies."
 
-#: blocks/view.js:594
+#: blocks/view.js:625
 msgid "Show the whole wall"
 msgstr "Voir tout le mur"
 
-#: blocks/view.js:693
+#: blocks/view.js:724
 msgid "No routes on this line yet."
 msgstr "Pas encore de voie sur cette ligne."
 
@@ -560,19 +560,19 @@ msgid "wall"
 msgstr "mur"
 
 #. translators: %s: the name of a route.
-#: blocks/view.js:644
+#: blocks/view.js:675
 #, js-format
 msgid "“%s”"
 msgstr "« %s »"
 
 #. translators: %s: the title of a block, such as "Plan of a wall".
-#: inc/blocks.php:96
+#: inc/blocks.php:97
 #, php-format
 msgid "%s: choose a wall in the settings of the block."
 msgstr "%s : choisissez un mur dans les réglages du bloc."
 
 #. translators: %s: the title of a block, such as "Plan of a wall".
-#: inc/blocks.php:98
+#: inc/blocks.php:99
 #, php-format
 msgid "%s: this wall does not exist any more. Choose another in the settings of the block."
 msgstr "%s : ce mur n’existe plus. Choisissez-en un autre dans les réglages du bloc."
@@ -590,63 +590,63 @@ msgid "The table of the routes of the wall “%s” shows here on the site."
 msgstr "Le tableau des voies du mur « %s » s’affiche ici, sur le site."
 
 #. translators: 1: a grade, such as 5c, 2: a higher grade, such as 6b.
-#: blocks/view.js:458
+#: blocks/view.js:488
 #, js-format
 msgid "from %1$s to %2$s"
 msgstr "de %1$s à %2$s"
 
-#: blocks/view.js:710
+#: blocks/view.js:741
 msgid "Name, setter, > 5c…"
 msgstr "Nom, ouvreur, > 5c…"
 
-#: blocks/view.js:710
+#: blocks/view.js:741
 msgid "A name, a setter… or a range of grades: > 5c, < 6b, 5c-6b, 5c < 6b"
 msgstr "Un nom, un ouvreur… ou une plage de cotations : > 5c, < 6b, 5c-6b, 5c < 6b"
 
-#: blocks/view.js:713
+#: blocks/view.js:744
 msgid "All lines"
 msgstr "Toutes les lignes"
 
-#: blocks/view.js:717
+#: blocks/view.js:748
 msgid "Clear all"
 msgstr "Tout effacer"
 
-#: blocks/view.js:722
+#: blocks/view.js:753
 msgid "Search"
 msgstr "Rechercher"
 
-#: blocks/view.js:723
-#: blocks/view.js:854
+#: blocks/view.js:754
+#: blocks/view.js:885
 msgid "Line"
 msgstr "Ligne"
 
-#: blocks/view.js:760
+#: blocks/view.js:791
 msgid "Grade:"
 msgstr "Cotation :"
 
-#: blocks/view.js:771
+#: blocks/view.js:802
 msgid "Lowest grade"
 msgstr "Cotation la plus basse"
 
-#: blocks/view.js:771
+#: blocks/view.js:802
 msgid "Highest grade"
 msgstr "Cotation la plus haute"
 
 #. translators: what the slider of the grades keeps: all the grades.
-#: blocks/view.js:775
+#: blocks/view.js:806
 msgid "all"
 msgstr "toutes"
 
-#: blocks/view.js:803
+#: blocks/view.js:834
 msgid "Steepest profile"
 msgstr "Profil max de la voie"
 
-#: blocks/view.js:803
+#: blocks/view.js:834
 msgid "The steepest part of the route"
 msgstr "La partie la plus raide de la voie"
 
 #. translators: %s: a number of routes.
-#: blocks/view.js:824
+#: blocks/view.js:855
 #, js-format
 msgid "%s route"
 msgid_plural "%s routes"
@@ -654,93 +654,63 @@ msgstr[0] "%s voie"
 msgstr[1] "%s voies"
 
 #. translators: 1: a number of routes, 2: the number of routes of the wall.
-#: blocks/view.js:827
+#: blocks/view.js:858
 #, js-format
 msgid "%1$s route out of %2$s"
 msgid_plural "%1$s routes out of %2$s"
 msgstr[0] "%1$s voie sur %2$s"
 msgstr[1] "%1$s voies sur %2$s"
 
-#: blocks/view.js:831
+#: blocks/view.js:862
 msgid "no grade possible"
 msgstr "aucune cotation possible"
 
 #. translators: %s: a grade, such as 6a.
-#: blocks/view.js:835
+#: blocks/view.js:866
 #, js-format
 msgid "%s and up"
 msgstr "%s et plus"
 
 #. translators: %s: a grade, such as 6a.
-#: blocks/view.js:838
+#: blocks/view.js:869
 #, js-format
 msgid "up to %s"
 msgstr "jusqu’à %s"
 
 #. translators: %s: the number of a line of a wall, such as 12.
-#: blocks/view.js:843
+#: blocks/view.js:874
 #, js-format
 msgid "line %s"
 msgstr "ligne %s"
 
 #. translators: %s: profiles, such as "slab or vertical".
-#: blocks/view.js:846
+#: blocks/view.js:877
 #, js-format
 msgid "steepest profile: %s"
 msgstr "profil max : %s"
 
-#: blocks/view.js:854
+#: blocks/view.js:885
 msgid "Profile"
 msgstr "Profil"
 
-#: blocks/view.js:860
-msgid "Select all the routes shown"
-msgstr "Sélectionner toutes les voies affichées"
-
-#: blocks/view.js:875
+#: blocks/view.js:906
 msgid "No routes match these choices."
 msgstr "Aucune voie ne correspond à ces critères."
 
-#: blocks/view.js:878
-msgid "See on the plan"
-msgstr "Voir sur le plan"
-
-#: blocks/view.js:880
-msgid "Clear the selection"
-msgstr "Effacer la sélection"
-
-#: blocks/view.js:889
-msgid "Select all"
-msgstr "Tout cocher"
-
-#: blocks/view.js:890
+#: blocks/view.js:921
 msgid "Sort by"
 msgstr "Trier par"
 
-#: blocks/view.js:912
+#: blocks/view.js:943
 msgid "Ascending order (reverse it)"
 msgstr "Ordre croissant (inverser)"
 
-#: blocks/view.js:912
+#: blocks/view.js:943
 msgid "Descending order (reverse it)"
 msgstr "Ordre décroissant (inverser)"
 
-#. translators: %s: a number of routes.
-#: blocks/view.js:916
-#, js-format
-msgid "%s route selected"
-msgid_plural "%s routes selected"
-msgstr[0] "%s voie sélectionnée"
-msgstr[1] "%s voies sélectionnées"
-
-#. translators: 1: a grade, such as 6a, 2: colours, such as yellow, 3: the number of a line.
-#: blocks/view.js:927
-#, js-format
-msgid "Select the route %1$s %2$s of line %3$s"
-msgstr "Sélectionner la voie %1$s %2$s de la ligne %3$s"
-
 #. translators: %s: the number of a line of a wall, such as 12.
-#: blocks/view.js:934
+#: blocks/view.js:969
 #, js-format
 msgid "See line %s on the plan"
 msgstr "Voir la ligne %s sur le plan"
@@ -766,13 +736,13 @@ msgid "The table of the routes of a wall sent in the Quickdrawn menu: a row for 
 msgstr "Le tableau des voies d’un mur envoyé dans le menu Quickdrawn : une rangée par voie, triée d’un clic sur un titre."
 
 #. translators: 1: the rank of a pitch in its route, from the bottom, such as 2, 2: its grade, such as 6a.
-#: blocks/view.js:448
+#: blocks/view.js:478
 #, js-format
 msgid "P%1$s %2$s"
 msgstr "L%1$s %2$s"
 
 #. translators: %s: an instruction for all the routes of a line.
-#: blocks/view.js:937
+#: blocks/view.js:972
 #, js-format
 msgid "Line: %s"
 msgstr "Ligne : %s"
@@ -800,3 +770,41 @@ msgstr "le nombre de lignes du mur"
 #: inc/shortcodes.php:54
 msgid "the number of routes of the wall, counted as a climber does: a multi-pitch route counts once"
 msgstr "le nombre de voies du mur, comptées comme le fait un grimpeur : une grande voie compte une fois"
+
+#: blocks/view.js:909
+msgid "Go to the plan"
+msgstr "Aller au plan"
+
+#: blocks/view.js:911
+msgid "Untick all"
+msgstr "Tout décocher"
+
+#. translators: %s: a number of routes.
+#: blocks/view.js:948
+#, js-format
+msgid "%s route shown on the plan"
+msgid_plural "%s routes shown on the plan"
+msgstr[0] "%s voie affichée sur le plan"
+msgstr[1] "%s voies affichées sur le plan"
+
+#. translators: %s: a number of routes.
+#: blocks/view.js:949
+#, js-format
+msgid "%s route ticked"
+msgid_plural "%s routes ticked"
+msgstr[0] "%s voie cochée"
+msgstr[1] "%s voies cochées"
+
+#: blocks/view.js:891
+msgid "Tick all the routes of the table"
+msgstr "Cocher toutes les voies du tableau"
+
+#: blocks/view.js:920
+msgid "Tick all"
+msgstr "Tout cocher"
+
+#. translators: 1: a grade, such as 6a, 2: colours, such as yellow, 3: the number of a line.
+#: blocks/view.js:962
+#, js-format
+msgid "Tick the route %1$s %2$s of line %3$s"
+msgstr "Cocher la voie %1$s %2$s de la ligne %3$s"

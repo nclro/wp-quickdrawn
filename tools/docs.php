@@ -117,7 +117,8 @@ foreach ( QUICKDRAWN_DOCS_GUIDES as $guide => $words ) {
 	}
 
 	$file    = "$root/docs/$guide";
-	$written = file_get_contents( $file );
+	// A clone on Windows may have CRLF ends of lines: the tables are made with LF.
+	$written = str_replace( "\r\n", "\n", file_get_contents( $file ) );
 	$made    = $written;
 	foreach ( $tables as $name => $table ) {
 		$made = preg_replace_callback(
