@@ -195,7 +195,7 @@ git config --local core.hooksPath tools/git-hooks
 
 ## La CI de GitHub
 
-À chaque envoi sur GitHub, la CI (`.github/workflows/ci.yml`) :
+À chaque envoi sur GitHub (`git push -u origin <branche>`), la CI (`.github/workflows/ci.yml`) :
 
 - lance `tools/check.sh` : PHP 7.4 et la dernière version, les tests du JS et des crochets git, et le même
   numéro de version aux trois endroits où il est écrit ;
@@ -211,6 +211,9 @@ dépôt est public : avec le compte gratuit de GitHub, Pages ne sert pas un dép
 captures du guide, refaites à chaque fois (`tools/captures.mjs`) : une capture qui échoue arrête la
 publication.
 
+GitHub n'empêche pas de fusionner une branche qui échoue : avant de la fusionner dans `main`, vérifier
+dans l'onglet Actions que son passage a réussi.
+
 **Quand une nouvelle version de WordPress sort**, Plugin Check échoue à chaque envoi (« Tested up to ») :
 l'aperçu et les versions ne sont plus publiés. Il faut essayer l'extension avec elle (le WordPress d'essai
 prend toujours la dernière), puis changer `Tested up to` dans `quickdrawn/readme.txt`.
@@ -223,8 +226,10 @@ prend toujours la dernière), puis changer `Tested up to` dans `quickdrawn/readm
    `docs/bonnes-pratiques.md`.
 2. Écrire en anglais ce qui change, dans `quickdrawn/readme.txt`, sous `== Changelog ==`, dans une section
    `= X.Y.Z =` placée en tête.
-3. Le commit « chore(release): passer à la version X.Y.Z ».
-4. La fusion dans `main`, à la demande de la personne qui tient le projet.
+3. Le commit « chore(release): passer à la version X.Y.Z », puis l'envoi de la branche et sa CI passée,
+   comme pour tout changement (« La CI de GitHub »).
+4. La fusion dans `main` en avance rapide (`git merge --ff-only <branche>`), à la demande de la personne
+   qui tient le projet, puis son envoi : `git push origin main`.
 5. L'étiquette, depuis `main` : `git tag vX.Y.Z`, puis `git push origin vX.Y.Z`.
 
 La CI refait alors tous les contrôles. Elle vérifie que l'étiquette est sur `main`, qu'elle est bien le

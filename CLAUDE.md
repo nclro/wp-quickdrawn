@@ -101,7 +101,9 @@ interdits, abandonnée ici le 11/12/2026 :
   4. **la revue de code (`/code-review`) est proposée à la fin de chaque développement**, avant le commit
      (décidé le 09/12/2026) ;
   5. le commit ;
-  6. rien n'est fusionné dans `main`, et aucune release n'est faite, sans la demande de l'utilisateur.
+  6. l'envoi de la branche, à la demande de l'utilisateur ;
+  7. rien n'est fusionné dans `main`, et aucune release n'est faite, sans la demande de l'utilisateur, ni
+     fusionné avant que la CI de la branche passe (`docs/contribuer.md`, « La CI de GitHub »).
      Avant une release, Claude propose le numéro de version avec sa raison (`docs/bonnes-pratiques.md`) et
      attend l'accord avant de l'écrire (`tools/version.sh`) ou de poser l'étiquette, même si un numéro est
      déjà écrit (décidé le 11/12/2026). La version, sa publication et sa mise en service ne se notent pas
