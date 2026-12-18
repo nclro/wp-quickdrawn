@@ -4,7 +4,7 @@ Tags: climbing, climbing wall, topo, routes, map
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,11 @@ holds no data of the site; GitHub only sees, as for any connection, the address 
 of GitHub.
 
 == Changelog ==
+
+= 1.3.0 =
+* On the plan, the traits of the routes are wider (4.5 instead of 3.5) and less see-through (95% instead of
+  85%): they show better on a dark wall.
+* A theme can set the width of the traits, with the CSS variable --quickdrawn-trait-width.
 
 = 1.2.1 =
 * Clearer texts for the ticked routes: over the table, "3 routes shown on the plan" ("3 routes ticked"
