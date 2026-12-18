@@ -56,29 +56,34 @@ Ce CSS s'écrit à l'un de ces endroits :
 - **dans le fichier `style.css` du thème**, quand on le maintient soi-même. Il vaut mieux alors un thème
   enfant, que les mises à jour du thème n'effacent pas.
 
-## L'écart entre les traits
+## L'épaisseur et l'écart des traits
 
 Sur le plan, les voies d'une ligne sont dessinées côte à côte : chacune par un trait de ses couleurs, bordé de
-sombre. Une autre variable, `--quickdrawn-trait-gap`, règle l'écart entre les bords de deux traits voisins.
-Elle s'écrit au même endroit que les couleurs :
+sombre. Deux autres variables les règlent : `--quickdrawn-trait-width`, la largeur d'un trait sans son bord, et
+`--quickdrawn-trait-gap`, l'écart entre les bords de deux traits voisins. Elles s'écrivent au même endroit que
+les couleurs :
 
 ```css
 :root {
+  --quickdrawn-trait-width: 5.5;
   --quickdrawn-trait-gap: 1;
 }
 ```
 
-C'est un nombre sans unité, à l'échelle des traits : il suit la taille du plan comme eux, quels que soient le
-mur et l'écran. Un trait est large de 3,5, et de 5,3 avec son bord :
+Ce sont des nombres sans unité : ils suivent la taille du plan, quels que soient le mur et l'écran. Dans le
+CSS, les décimales s'écrivent avec un point : `5.5`, et non `5,5`, qui serait lu comme 5. Le bord ajoute 0,9
+de chaque côté du trait :
 
+- sans réglage, un trait est large de 4,5 ; une largeur de 0 ou moins est ignorée ;
 - sans réglage, l'écart vaut 2 ;
 - à 0, les bords des traits se touchent ;
 - en dessous de 0, ils se chevauchent, jusqu'à −1,8, où leurs couleurs se touchent : l'écart ne descend pas plus
   bas.
 
-Contrairement aux couleurs, l'écart n'est lu qu'une fois, quand le plan est dessiné. Il doit donc être écrit
-dans une feuille de style chargée normalement : une extension qui retarde le chargement du CSS peut le faire
-ignorer. Il ne change pas non plus dans une règle `@media`, par exemple quand on tourne le téléphone.
+Contrairement aux couleurs, la largeur et l'écart ne sont lus qu'une fois, quand le plan est dessiné. Ils
+doivent donc être écrits dans une feuille de style chargée normalement : une extension qui retarde le
+chargement du CSS peut les faire ignorer. Ils ne changent pas non plus dans une règle `@media`, par exemple
+quand on tourne le téléphone.
 
 ## Aller plus loin : les classes
 

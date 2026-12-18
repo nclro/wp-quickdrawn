@@ -7,8 +7,9 @@
  * own colours, in its style.css for instance:
  *   :root { --quickdrawn-accent: var(--wp--preset--color--accent-1); }
  * and can restyle the classes (docs/variables-css.md; preview/example-theme.css does both).
- * --quickdrawn-trait-gap, a number, sets the gap between the edges of two traits side by side on the
- * plan: view.js reads it when it draws a plan.
+ * --quickdrawn-trait-width and --quickdrawn-trait-gap, numbers, set the width of the traits of the routes
+ * on the plan and the gap between the edges of two traits side by side: view.js reads them when it draws a
+ * plan.
  * --quickdrawn-scale is not one of the variables: view.js sets it on each plan, from the spacing of its
  * lines; --quickdrawn-route neither: the colour of a route, on its grade.
  */
@@ -59,7 +60,7 @@
 .quickdrawn-line:is(:hover, :focus-visible, .quickdrawn-line--hovered) .quickdrawn-line__path { stroke: var(--quickdrawn-accent-colour); stroke-width: calc(4 * var(--quickdrawn-scale)); opacity: .75; }
 
 /* The traits of the routes: those of the line chosen, and those of the routes selected in the table. */
-.quickdrawn-line__routes { display: none; opacity: .85; }
+.quickdrawn-line__routes { display: none; opacity: .95; }
 .quickdrawn-line:is(.quickdrawn-line--chosen, .quickdrawn-line--selected) .quickdrawn-line__routes { display: inline; }
 .quickdrawn-line--selected:not(.quickdrawn-line--chosen) .quickdrawn-line__routes > :not(.quickdrawn-trait--selected) { display: none; }
 .quickdrawn-trait__edge { stroke: rgba(0, 0, 0, .55); }

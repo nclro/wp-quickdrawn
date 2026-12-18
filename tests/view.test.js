@@ -106,6 +106,16 @@ test('the traits are as far apart as the theme sets, never closer than the width
   near(view.routeSizes(wall, -5).traitSpacing, traitWidth);
 });
 
+test('the traits are as wide as the theme sets, 4.5 without it: their edge stays, their spacing follows', () => {
+  const { traitWidth, edgeWidth, scale } = view.routeSizes(wall);
+  near(traitWidth, 4.5 * scale);
+  const wider = view.routeSizes(wall, NaN, 6);
+  near(wider.traitWidth, 6 * scale);
+  near(wider.edgeWidth - wider.traitWidth, edgeWidth - traitWidth);
+  near(wider.traitSpacing, wider.edgeWidth + 2 * scale);
+  for (const refused of [NaN, 0, -1, Infinity]) near(view.routeSizes(wall, NaN, refused).traitWidth, traitWidth);
+});
+
 test('a trait goes from the disc, over its stretches, to its anchor, where the traits side by side meet', () => {
   const stretches = view.routedStretches(wall);
   const [route, other] = lineOf(22).routes;
